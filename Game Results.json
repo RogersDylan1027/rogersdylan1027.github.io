@@ -261,7 +261,7 @@
     },
     "outcome": "DET, DET: 0.64869 v CGY: 0.53962      Expected difference: 0.10907, (DET: 3.10908 v CGY: 2.41816) (DET: 60.4% , CGY: 39.6%)",
     "startingTime": "19:05:00",
-    "timeLastRun": "13:53:32",
+    "timeLastRun": "14:30:13",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -301,7 +301,7 @@
       "Aleksander Barkov": ["0.1067", "11.1%", "1.6538"],
       "Sam Bennett": ["0.2949", "30.92%", "2.0792"],
       "Lars Eller": ["0.0391", "18.91%", "1.0504"],
-      "Bokondji Imama": ["9e-04", "1.17%", "0.542"],
+      "Bokondji Imama": ["9e-04", "1.18%", "0.5422"],
       "Anton Lundell": ["0.2464", "33.27%", "2.0992"],
       "Eetu Luostarinen": ["0.0513", "17.93%", "1.0233"],
       "Brad Marchand": ["0.1677", "31.36%", "2.212"],
@@ -314,7 +314,7 @@
       "Aaron Ekblad": ["0.0493", "21.63%", "1.2585"],
       "Gustav Forsling": ["0.0557", "18.57%", "1.3677"],
       "Seth Jones": ["0.1106", "42.21%", "1.9521"],
-      "Dmitry Kulikov": ["0.0101", "10.5%", "0.5907"],
+      "Dmitry Kulikov": ["0.007", "9.69%", "0.5886"],
       "Niko Mikkola": ["0.057", "18.14%", "1.2148"]
     },
     "allHomeShotChances": {
@@ -441,9 +441,9 @@
         "4+": "2.89%"
       },
       "Bokondji Imama": {
-        "1+": "33.78%",
-        "2+": "8.88%",
-        "3+": "2.16%",
+        "1+": "33.85%",
+        "2+": "8.9%",
+        "3+": "2.17%",
         "4+": "0.49%"
       },
       "Anton Lundell": {
@@ -519,9 +519,9 @@
         "4+": "13.68%"
       },
       "Dmitry Kulikov": {
-        "1+": "37.63%",
-        "2+": "10.4%",
-        "3+": "2.6%",
+        "1+": "37.98%",
+        "2+": "10.51%",
+        "3+": "2.63%",
         "4+": "0.61%"
       },
       "Niko Mikkola": {
@@ -531,9 +531,9 @@
         "4+": "4.18%"
       }
     },
-    "outcome": "FLA, NYI: 0.67168 v FLA: 0.87174      Expected difference: 0.20006, (NYI: 2.89318 v FLA: 2.92418) (NYI: 45.37% , FLA: 54.63%)",
+    "outcome": "FLA, NYI: 0.67168 v FLA: 0.87074      Expected difference: 0.19906, (NYI: 2.89318 v FLA: 2.9238) (NYI: 45.38% , FLA: 54.62%)",
     "startingTime": "19:05:00",
-    "timeLastRun": "13:53:52",
+    "timeLastRun": "14:30:34",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -578,7 +578,7 @@
       "Ty Mueller": ["0.0205", "11.18%", "1.3079"],
       "Drew O'Connor": ["0.0725", "23.22%", "1.3583"],
       "Liam Ohgren": ["0.1521", "25.59%", "1.8308"],
-      "Jacob Quillan": ["0.0097", "16.62%", "0.9359"],
+      "Jacob Quillan": ["0.0098", "14.01%", "0.9348"],
       "Cole Reinhardt": ["0.0187", "12.32%", "1.2813"],
       "Marco Rossi": ["0.1729", "31.02%", "1.9016"],
       "Chase Wouters": ["0.0373", "1.84%", "1.2337"],
@@ -742,9 +742,9 @@
         "4+": "11.93%"
       },
       "Jacob Quillan": {
-        "1+": "54.08%",
-        "2+": "20.49%",
-        "3+": "6.62%",
+        "1+": "54%",
+        "2+": "20.43%",
+        "3+": "6.6%",
         "4+": "1.9%"
       },
       "Cole Reinhardt": {
@@ -796,9 +796,9 @@
         "4+": "1.67%"
       }
     },
-    "outcome": "WSH, WSH: 0.94869 v VAN: 0.46853      Expected difference: 0.48016, (WSH: 4.00517 v VAN: 2.41166) (WSH: 76.06% , VAN: 23.94%)",
+    "outcome": "WSH, WSH: 0.94869 v VAN: 0.46856      Expected difference: 0.48013, (WSH: 4.00517 v VAN: 2.41167) (WSH: 76.06% , VAN: 23.94%)",
     "startingTime": "19:05:00",
-    "timeLastRun": "13:53:59",
+    "timeLastRun": "14:30:39",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -1077,7 +1077,7 @@
     },
     "outcome": "NJD, NJD: 1.12156 v SJS: 0.6186      Expected difference: 0.50296, (NJD: 3.74945 v SJS: 2.46638) (NJD: 73.54% , SJS: 26.46%)",
     "startingTime": "19:35:00",
-    "timeLastRun": "13:54:11",
+    "timeLastRun": "14:30:49",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -1349,7 +1349,7 @@
     },
     "outcome": "COL, BOS: 0.51786 v COL: 0.78802      Expected difference: 0.27016, (BOS: 2.87091 v COL: 3.15479) (BOS: 42.74% , COL: 57.26%)",
     "startingTime": "20:05:00",
-    "timeLastRun": "13:54:16",
+    "timeLastRun": "14:31:00",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -1621,7 +1621,7 @@
     },
     "outcome": "EDM, EDM: 1.05579 v BUF: 0.8271      Expected difference: 0.22869, (EDM: 3.47421 v BUF: 2.97472) (EDM: 58% , BUF: 42%)",
     "startingTime": "20:05:00",
-    "timeLastRun": "13:54:26",
+    "timeLastRun": "14:31:07",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -1673,7 +1673,7 @@
       "Miro Heiskanen": ["0.2322", "42.6%", "1.6647"],
       "Esa Lindell": ["0.0065", "7.94%", "0.9814"],
       "Nils Lundkvist": ["0.017", "17.82%", "0.8954"],
-      "Tyler Myers": ["0.003", "6.57%", "0.6497"]
+      "Tyler Myers": ["0", "7%", "0.65"]
     },
     "allHomeShotChances": {
       "Matty Beniers": {
@@ -1871,15 +1871,15 @@
         "4+": "1.86%"
       },
       "Tyler Myers": {
-        "1+": "41.32%",
-        "2+": "12.17%",
-        "3+": "3.19%",
+        "1+": "41.5%",
+        "2+": "12.24%",
+        "3+": "3.21%",
         "4+": "0.78%"
       }
     },
-    "outcome": "DAL, SEA: 0.48106 v DAL: 0.69685      Expected difference: 0.21579, (SEA: 2.67354 v DAL: 3.01602) (SEA: 39.9% , DAL: 60.1%)",
+    "outcome": "DAL, SEA: 0.48106 v DAL: 0.69589      Expected difference: 0.21483, (SEA: 2.67354 v DAL: 3.01566) (SEA: 39.91% , DAL: 60.09%)",
     "startingTime": "21:45:00",
-    "timeLastRun": "13:54:36",
+    "timeLastRun": "14:31:18",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -1903,12 +1903,11 @@
       "Mikael Granlund": ["0.2687", "57.94%", "2.0752"],
       "Alex Killorn": ["0.1179", "33.36%", "1.5898"],
       "Jeff Malott": ["0.0596", "21.72%", "1.396"],
-      "Roger McQueen": ["0.0596", "17.2%", "1.3356"],
       "Nikita Nesterenko": ["0.0489", "14.46%", "1.1752"],
       "Ryan Poehling": ["0.0704", "21.28%", "1.6444"],
       "Beckett Sennecke": ["0.5237", "55.56%", "2.2928"],
       "Troy Terry": ["0.031", "16.45%", "1.6696"],
-      "Tim Washe": ["0.0477", "22.29%", "0.9603"],
+      "Tim Washe": ["0.0478", "21.04%", "0.9596"],
       "Drew Helleson": ["0.003", "10.58%", "1.0852"],
       "Jackson LaCombe": ["0.0195", "33.63%", "0.9556"],
       "Tristan Luneau": ["0.13", "41.24%", "1.5546"],
@@ -1973,12 +1972,6 @@
         "3+": "16.82%",
         "4+": "6.06%"
       },
-      "Roger McQueen": {
-        "1+": "71.64%",
-        "2+": "37.09%",
-        "3+": "15.22%",
-        "4+": "5.33%"
-      },
       "Nikita Nesterenko": {
         "1+": "67.12%",
         "2+": "31.62%",
@@ -2004,10 +1997,10 @@
         "4+": "8.73%"
       },
       "Tim Washe": {
-        "1+": "58.98%",
-        "2+": "23.73%",
-        "3+": "7.82%",
-        "4+": "2.29%"
+        "1+": "58.93%",
+        "2+": "23.69%",
+        "3+": "7.81%",
+        "4+": "2.28%"
       },
       "Drew Helleson": {
         "1+": "63.36%",
@@ -2156,9 +2149,9 @@
         "4+": "3.33%"
       }
     },
-    "outcome": "MIN, ANA: 1.01744 v MIN: 0.95338      Expected difference: -0.06406, (ANA: 3.12839 v MIN: 3.33892) (ANA: 47.82% , MIN: 52.18%)",
+    "outcome": "MIN (OTW), ANA: 0.99842 v MIN: 0.95338      Expected difference: -0.0450399999999999, (ANA: 3.12118 v MIN: 3.33892) (ANA: 47.55% , MIN: 52.45%)",
     "startingTime": "22:05:00",
-    "timeLastRun": "13:54:41",
+    "timeLastRun": "14:31:27",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -2437,7 +2430,7 @@
     },
     "outcome": "VGK (OTW), LAK: 0.71976 v VGK: 0.74445      Expected difference: 0.0246899999999998, (LAK: 2.83503 v VGK: 3.04467) (LAK: 47.78% , VGK: 52.22%)",
     "startingTime": "22:05:00",
-    "timeLastRun": "13:54:46",
+    "timeLastRun": "14:31:31",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
