@@ -36,7 +36,7 @@
       "Martin Pospisil": ["0.0847", "29.7%", "1.3545"],
       "Yegor Sharangovich": ["0.1281", "33.51%", "1.5657"],
       "Ryan Strome": ["0.1231", "28.65%", "1.6922"],
-      "Aydar Suniev": ["0.072", "21.64%", "1.4753"],
+      "Aydar Suniev": ["0.0723", "20.31%", "1.4756"],
       "Maxim Tsyplakov": ["0.0217", "16.21%", "0.9471"],
       "Joel Hanley": ["0.0241", "9.41%", "0.6457"],
       "Yan Kuznetsov": ["0.0026", "9.8%", "0.9934"],
@@ -259,9 +259,9 @@
         "4+": "1.98%"
       }
     },
-    "outcome": "DET, DET: 0.64869 v CGY: 0.53955      Expected difference: 0.10914, (DET: 3.10908 v CGY: 2.41813) (DET: 60.4% , CGY: 39.6%)",
+    "outcome": "DET, DET: 0.64869 v CGY: 0.53962      Expected difference: 0.10907, (DET: 3.10908 v CGY: 2.41816) (DET: 60.4% , CGY: 39.6%)",
     "startingTime": "19:05:00",
-    "timeLastRun": "16:00:17",
+    "timeLastRun": "16:30:14",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -533,7 +533,7 @@
     },
     "outcome": "FLA, NYI: 0.67168 v FLA: 0.87074      Expected difference: 0.19906, (NYI: 2.89318 v FLA: 2.9238) (NYI: 45.38% , FLA: 54.62%)",
     "startingTime": "19:05:00",
-    "timeLastRun": "16:00:38",
+    "timeLastRun": "16:30:29",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -798,7 +798,7 @@
     },
     "outcome": "WSH, WSH: 0.94869 v VAN: 0.46853      Expected difference: 0.48016, (WSH: 4.00517 v VAN: 2.41166) (WSH: 76.06% , VAN: 23.94%)",
     "startingTime": "19:05:00",
-    "timeLastRun": "16:00:44",
+    "timeLastRun": "16:30:39",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -1077,7 +1077,7 @@
     },
     "outcome": "NJD, NJD: 1.12156 v SJS: 0.6186      Expected difference: 0.50296, (NJD: 3.74945 v SJS: 2.46638) (NJD: 73.54% , SJS: 26.46%)",
     "startingTime": "19:35:00",
-    "timeLastRun": "16:00:54",
+    "timeLastRun": "16:30:46",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -1127,7 +1127,7 @@
       "Jaden Schwartz": ["0.1808", "34.28%", "1.8728"],
       "Fedor Svechkov": ["0.0281", "16.94%", "0.8872"],
       "Brent Burns": ["0.0128", "15.79%", "1.1967"],
-      "Noah Juulsen": ["0.0012", "8.26%", "0.5174"],
+      "Noah Juulsen": ["0.0011", "8.69%", "0.5135"],
       "Brett Kulak": ["0.0045", "10.92%", "1.0271"],
       "Cale Makar": ["0.2783", "54.27%", "2.6365"],
       "Sam Malinski": ["0.0067", "16.64%", "1.5773"],
@@ -1317,9 +1317,9 @@
         "4+": "4%"
       },
       "Noah Juulsen": {
-        "1+": "31.4%",
-        "2+": "7.91%",
-        "3+": "1.87%",
+        "1+": "31.41%",
+        "2+": "7.88%",
+        "3+": "1.86%",
         "4+": "0.41%"
       },
       "Brett Kulak": {
@@ -1347,9 +1347,9 @@
         "4+": "11.66%"
       }
     },
-    "outcome": "COL, BOS: 0.51786 v COL: 0.78804      Expected difference: 0.27018, (BOS: 2.87091 v COL: 3.1548) (BOS: 42.74% , COL: 57.26%)",
+    "outcome": "COL, BOS: 0.51786 v COL: 0.78802      Expected difference: 0.27016, (BOS: 2.87091 v COL: 3.15479) (BOS: 42.74% , COL: 57.26%)",
     "startingTime": "20:05:00",
-    "timeLastRun": "16:01:04",
+    "timeLastRun": "16:30:57",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -1388,7 +1388,7 @@
     },
     "allAwayPoints": {
       "Sam Carrick": ["0.0054", "9.63%", "0.7725"],
-      "Justin Danforth": ["0.0043", "1.16%", "0.6881"],
+      "Justin Danforth": ["0.0046", "1.17%", "0.8081"],
       "Josh Doan": ["0.0989", "27.6%", "1.5779"],
       "Peyton Krebs": ["0.0164", "26.17%", "0.807"],
       "Jiri Kulich": ["0.2347", "32.95%", "1.8287"],
@@ -1523,10 +1523,10 @@
         "4+": "1.21%"
       },
       "Justin Danforth": {
-        "1+": "40.45%",
-        "2+": "12.19%",
-        "3+": "3.34%",
-        "4+": "0.83%"
+        "1+": "47.12%",
+        "2+": "15.9%",
+        "3+": "4.73%",
+        "4+": "1.27%"
       },
       "Josh Doan": {
         "1+": "77.55%",
@@ -1619,9 +1619,9 @@
         "4+": "3.76%"
       }
     },
-    "outcome": "EDM, EDM: 1.05579 v BUF: 0.8271      Expected difference: 0.22869, (EDM: 3.47421 v BUF: 2.97472) (EDM: 58% , BUF: 42%)",
+    "outcome": "EDM, EDM: 1.05579 v BUF: 0.82722      Expected difference: 0.22857, (EDM: 3.47421 v BUF: 2.97476) (EDM: 58% , BUF: 42%)",
     "startingTime": "20:05:00",
-    "timeLastRun": "16:01:11",
+    "timeLastRun": "16:31:07",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -1886,7 +1886,7 @@
     },
     "outcome": "DAL, SEA: 0.48106 v DAL: 0.75665      Expected difference: 0.27559, (SEA: 2.67354 v DAL: 3.03868) (SEA: 38.95% , DAL: 61.05%)",
     "startingTime": "21:45:00",
-    "timeLastRun": "16:01:25",
+    "timeLastRun": "16:31:12",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -2158,7 +2158,7 @@
     },
     "outcome": "MIN (OTW), ANA: 0.99837 v MIN: 0.95338      Expected difference: -0.0449899999999999, (ANA: 3.12117 v MIN: 3.33892) (ANA: 47.55% , MIN: 52.45%)",
     "startingTime": "22:05:00",
-    "timeLastRun": "16:01:31",
+    "timeLastRun": "16:31:27",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -2437,7 +2437,7 @@
     },
     "outcome": "VGK (OTW), LAK: 0.71976 v VGK: 0.74445      Expected difference: 0.0246899999999998, (LAK: 2.83503 v VGK: 3.04467) (LAK: 47.78% , VGK: 52.22%)",
     "startingTime": "22:05:00",
-    "timeLastRun": "16:01:35",
+    "timeLastRun": "16:31:32",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
