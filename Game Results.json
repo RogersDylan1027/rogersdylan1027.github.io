@@ -261,7 +261,7 @@
     },
     "outcome": "DET, DET: 0.64869 v CGY: 0.53962      Expected difference: 0.10907, (DET: 3.10908 v CGY: 2.41816) (DET: 60.4% , CGY: 39.6%)",
     "startingTime": "19:05:00",
-    "timeLastRun": "18:00:14",
+    "timeLastRun": "18:30:10",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -533,7 +533,7 @@
     },
     "outcome": "FLA, NYI: 0.67168 v FLA: 0.87074      Expected difference: 0.19906, (NYI: 2.89318 v FLA: 2.9238) (NYI: 45.38% , FLA: 54.62%)",
     "startingTime": "19:05:00",
-    "timeLastRun": "18:00:27",
+    "timeLastRun": "18:30:30",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -575,7 +575,7 @@
       "Jake DeBrusk": ["0.2965", "36.8%", "2.091"],
       "Linus Karlsson": ["0.1389", "30.74%", "1.7292"],
       "Jonathan Lekkerimäki": ["0.1364", "33.11%", "1.5094"],
-      "Ty Mueller": ["0.0209", "11.18%", "1.3063"],
+      "Ty Mueller": ["0.0205", "11.18%", "1.3079"],
       "Drew O'Connor": ["0.0725", "23.22%", "1.3583"],
       "Liam Ohgren": ["0.1521", "25.59%", "1.8308"],
       "Jacob Quillan": ["0.0097", "16.62%", "0.9359"],
@@ -724,10 +724,10 @@
         "4+": "7.44%"
       },
       "Ty Mueller": {
-        "1+": "66.92%",
-        "2+": "32.4%",
-        "3+": "12.88%",
-        "4+": "4.41%"
+        "1+": "67.03%",
+        "2+": "32.51%",
+        "3+": "12.93%",
+        "4+": "4.43%"
       },
       "Drew O'Connor": {
         "1+": "72.83%",
@@ -796,9 +796,9 @@
         "4+": "1.67%"
       }
     },
-    "outcome": "WSH, WSH: 0.94869 v VAN: 0.46864      Expected difference: 0.48005, (WSH: 4.00517 v VAN: 2.4117) (WSH: 76.06% , VAN: 23.94%)",
+    "outcome": "WSH, WSH: 0.94869 v VAN: 0.46853      Expected difference: 0.48016, (WSH: 4.00517 v VAN: 2.41166) (WSH: 76.06% , VAN: 23.94%)",
     "startingTime": "19:05:00",
-    "timeLastRun": "18:00:41",
+    "timeLastRun": "18:30:36",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -1077,7 +1077,7 @@
     },
     "outcome": "NJD, NJD: 1.12156 v SJS: 0.6186      Expected difference: 0.50296, (NJD: 3.74945 v SJS: 2.46638) (NJD: 73.54% , SJS: 26.46%)",
     "startingTime": "19:35:00",
-    "timeLastRun": "18:00:49",
+    "timeLastRun": "18:30:48",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -1349,7 +1349,7 @@
     },
     "outcome": "COL, BOS: 0.51786 v COL: 0.78802      Expected difference: 0.27016, (BOS: 2.87091 v COL: 3.15479) (BOS: 42.74% , COL: 57.26%)",
     "startingTime": "20:05:00",
-    "timeLastRun": "18:00:59",
+    "timeLastRun": "18:30:59",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -1373,7 +1373,7 @@
       "Trent Frederic": ["0.0112", "1.84%", "0.7274"],
       "Isaac Howard": ["0.0395", "17.61%", "1.0883"],
       "Max Jones": ["0.0041", "1.31%", "0.6524"],
-      "Mathieu Joseph": ["0.0429", "25.65%", "0.8602"],
+      "Mathieu Joseph": ["0.0434", "24.37%", "0.8584"],
       "Kasperi Kapanen": ["0.1268", "34.66%", "1.3566"],
       "Connor McDavid": ["0.5608", "72.2%", "2.5733"],
       "Owen Michaels": ["0.0207", "11.79%", "0.6042"],
@@ -1387,7 +1387,7 @@
       "Ryan Shea": ["0.016", "21.6%", "1.0053"]
     },
     "allAwayPoints": {
-      "Sam Carrick": ["0.0054", "9.63%", "0.7725"],
+      "Sam Carrick": ["0.0054", "8.65%", "0.7545"],
       "Justin Danforth": ["0.0043", "1.16%", "0.6881"],
       "Josh Doan": ["0.0989", "27.6%", "1.5779"],
       "Peyton Krebs": ["0.0164", "26.17%", "0.807"],
@@ -1443,10 +1443,10 @@
         "4+": "0.75%"
       },
       "Mathieu Joseph": {
-        "1+": "54.3%",
-        "2+": "20.05%",
-        "3+": "6.19%",
-        "4+": "1.71%"
+        "1+": "54.16%",
+        "2+": "19.95%",
+        "3+": "6.15%",
+        "4+": "1.7%"
       },
       "Kasperi Kapanen": {
         "1+": "72.79%",
@@ -1517,10 +1517,10 @@
     },
     "allAwayShotChances": {
       "Sam Carrick": {
-        "1+": "47.44%",
-        "2+": "15.81%",
-        "3+": "4.59%",
-        "4+": "1.21%"
+        "1+": "46.34%",
+        "2+": "15.16%",
+        "3+": "4.35%",
+        "4+": "1.13%"
       },
       "Justin Danforth": {
         "1+": "40.45%",
@@ -1619,9 +1619,9 @@
         "4+": "3.76%"
       }
     },
-    "outcome": "EDM, EDM: 1.05579 v BUF: 0.8271      Expected difference: 0.22869, (EDM: 3.47421 v BUF: 2.97472) (EDM: 58% , BUF: 42%)",
+    "outcome": "EDM, EDM: 1.05596 v BUF: 0.8271      Expected difference: 0.22886, (EDM: 3.47428 v BUF: 2.97472) (EDM: 58% , BUF: 42%)",
     "startingTime": "20:05:00",
-    "timeLastRun": "18:01:10",
+    "timeLastRun": "18:31:11",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -1644,7 +1644,7 @@
       "Frederick Gaudreau": ["0.1308", "33.4%", "1.1485"],
       "Kaapo Kakko": ["0.1029", "34.33%", "1.3526"],
       "Jacob Melanson": ["0.0105", "11.47%", "1.1439"],
-      "Ben Meyers": ["0.0261", "18.69%", "0.9404"],
+      "Ben Meyers": ["0.0254", "19.94%", "0.9426"],
       "Mackie Samoskevich": ["0.1933", "42.42%", "1.8254"],
       "Chandler Stephenson": ["0.0313", "32.06%", "1.0138"],
       "Ryan Winterton": ["0.0548", "20.36%", "1.3637"],
@@ -1708,10 +1708,10 @@
         "4+": "3.21%"
       },
       "Ben Meyers": {
-        "1+": "57.31%",
-        "2+": "22.49%",
-        "3+": "7.31%",
-        "4+": "2.11%"
+        "1+": "57.48%",
+        "2+": "22.62%",
+        "3+": "7.36%",
+        "4+": "2.13%"
       },
       "Mackie Samoskevich": {
         "1+": "81.52%",
@@ -1884,9 +1884,9 @@
         "4+": "0.78%"
       }
     },
-    "outcome": "DAL, SEA: 0.48128 v DAL: 0.75665      Expected difference: 0.27537, (SEA: 2.67363 v DAL: 3.03868) (SEA: 38.96% , DAL: 61.04%)",
+    "outcome": "DAL, SEA: 0.48106 v DAL: 0.75665      Expected difference: 0.27559, (SEA: 2.67354 v DAL: 3.03868) (SEA: 38.95% , DAL: 61.05%)",
     "startingTime": "21:45:00",
-    "timeLastRun": "18:01:16",
+    "timeLastRun": "18:31:22",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -2158,7 +2158,7 @@
     },
     "outcome": "MIN (OTW), ANA: 0.99837 v MIN: 0.95338      Expected difference: -0.0449899999999999, (ANA: 3.12117 v MIN: 3.33892) (ANA: 47.55% , MIN: 52.45%)",
     "startingTime": "22:05:00",
-    "timeLastRun": "18:01:29",
+    "timeLastRun": "18:31:28",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -2437,7 +2437,7 @@
     },
     "outcome": "VGK (OTW), LAK: 0.71976 v VGK: 0.74445      Expected difference: 0.0246899999999998, (LAK: 2.83503 v VGK: 3.04467) (LAK: 47.78% , VGK: 52.22%)",
     "startingTime": "22:05:00",
-    "timeLastRun": "18:01:35",
+    "timeLastRun": "18:31:39",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
