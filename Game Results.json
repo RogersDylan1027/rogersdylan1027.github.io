@@ -19,7 +19,7 @@
       "Michael Rasmussen": ["0.0192", "12.29%", "1.3253"],
       "Lucas Raymond": ["0.4102", "52.02%", "2.4681"],
       "Ben Chiarot": ["0.0034", "15.66%", "1.1197"],
-      "Andreas Englund": ["0.0062", "1.43%", "0.4674"],
+      "Andreas Englund": ["0.0062", "1.43%", "0.4692"],
       "Justin Faulk": ["0.0799", "24.16%", "1.5462"],
       "Albert Johansson": ["0.0055", "11.51%", "1.5064"],
       "Anton Johansson": ["0.0255", "15.44%", "1.0825"],
@@ -36,7 +36,7 @@
       "Martin Pospisil": ["0.0847", "29.7%", "1.3545"],
       "Yegor Sharangovich": ["0.1281", "33.51%", "1.5657"],
       "Ryan Strome": ["0.1231", "28.65%", "1.6922"],
-      "Aydar Suniev": ["0.072", "21.64%", "1.4753"],
+      "Aydar Suniev": ["0.0723", "20.31%", "1.4756"],
       "Maxim Tsyplakov": ["0.0217", "16.21%", "0.9471"],
       "Joel Hanley": ["0.0241", "9.41%", "0.6457"],
       "Yan Kuznetsov": ["0.0026", "9.8%", "0.9934"],
@@ -119,9 +119,9 @@
         "4+": "3.36%"
       },
       "Andreas Englund": {
-        "1+": "27.88%",
-        "2+": "6.61%",
-        "3+": "1.49%",
+        "1+": "28.11%",
+        "2+": "6.68%",
+        "3+": "1.51%",
         "4+": "0.32%"
       },
       "Justin Faulk": {
@@ -259,9 +259,9 @@
         "4+": "1.98%"
       }
     },
-    "outcome": "DET, DET: 0.6487 v CGY: 0.53955      Expected difference: 0.10915, (DET: 3.10908 v CGY: 2.41813) (DET: 60.4% , CGY: 39.6%)",
+    "outcome": "DET, DET: 0.64869 v CGY: 0.53962      Expected difference: 0.10907, (DET: 3.10908 v CGY: 2.41816) (DET: 60.4% , CGY: 39.6%)",
     "startingTime": "19:05:00",
-    "timeLastRun": "17:00:08",
+    "timeLastRun": "17:30:19",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -275,7 +275,7 @@
     "homeABV": "NYI",
     "awayABV": "FLA",
     "homeGoalie": "NYI: Ilya Sorokin",
-    "awayGoalie": {},
+    "awayGoalie": "FLA: Jacob Markstrom",
     "homeScorers": {},
     "awayScorers": {},
     "allHomePoints": {
@@ -533,7 +533,7 @@
     },
     "outcome": "FLA, NYI: 0.67168 v FLA: 0.87074      Expected difference: 0.19906, (NYI: 2.89318 v FLA: 2.9238) (NYI: 45.38% , FLA: 54.62%)",
     "startingTime": "19:05:00",
-    "timeLastRun": "17:00:23",
+    "timeLastRun": "17:30:35",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -585,7 +585,7 @@
       "Zeev Buium": ["0.0518", "25.54%", "0.9138"],
       "Filip Hronek": ["0.0676", "34.81%", "1.6231"],
       "Jamie Oleksiak": ["0.0245", "18.21%", "0.6445"],
-      "Luke Schenn": ["0.0023", "10.11%", "0.6329"],
+      "Luke Schenn": ["0.0022", "11.17%", "0.6267"],
       "Tom Willander": ["0.0044", "10.05%", "0.8609"]
     },
     "allHomeShotChances": {
@@ -784,10 +784,10 @@
         "4+": "0.77%"
       },
       "Luke Schenn": {
-        "1+": "39.28%",
-        "2+": "11.27%",
-        "3+": "2.92%",
-        "4+": "0.7%"
+        "1+": "38.95%",
+        "2+": "11.11%",
+        "3+": "2.87%",
+        "4+": "0.69%"
       },
       "Tom Willander": {
         "1+": "54.05%",
@@ -796,9 +796,9 @@
         "4+": "1.67%"
       }
     },
-    "outcome": "WSH, WSH: 0.94869 v VAN: 0.46856      Expected difference: 0.48013, (WSH: 4.00517 v VAN: 2.41167) (WSH: 76.06% , VAN: 23.94%)",
+    "outcome": "WSH, WSH: 0.94869 v VAN: 0.46853      Expected difference: 0.48016, (WSH: 4.00517 v VAN: 2.41166) (WSH: 76.06% , VAN: 23.94%)",
     "startingTime": "19:05:00",
-    "timeLastRun": "17:00:37",
+    "timeLastRun": "17:30:44",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -1077,7 +1077,7 @@
     },
     "outcome": "NJD, NJD: 1.12156 v SJS: 0.6186      Expected difference: 0.50296, (NJD: 3.74945 v SJS: 2.46638) (NJD: 73.54% , SJS: 26.46%)",
     "startingTime": "19:35:00",
-    "timeLastRun": "17:00:45",
+    "timeLastRun": "17:30:52",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -1349,7 +1349,7 @@
     },
     "outcome": "COL, BOS: 0.51786 v COL: 0.78802      Expected difference: 0.27016, (BOS: 2.87091 v COL: 3.15479) (BOS: 42.74% , COL: 57.26%)",
     "startingTime": "20:05:00",
-    "timeLastRun": "17:00:51",
+    "timeLastRun": "17:31:06",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -1387,7 +1387,7 @@
       "Ryan Shea": ["0.016", "21.6%", "1.0053"]
     },
     "allAwayPoints": {
-      "Sam Carrick": ["0.0054", "9.63%", "0.7725"],
+      "Sam Carrick": ["0.0054", "8.65%", "0.7545"],
       "Justin Danforth": ["0.0043", "1.16%", "0.6881"],
       "Josh Doan": ["0.0989", "27.6%", "1.5779"],
       "Peyton Krebs": ["0.0164", "26.17%", "0.807"],
@@ -1517,10 +1517,10 @@
     },
     "allAwayShotChances": {
       "Sam Carrick": {
-        "1+": "47.44%",
-        "2+": "15.81%",
-        "3+": "4.59%",
-        "4+": "1.21%"
+        "1+": "46.34%",
+        "2+": "15.16%",
+        "3+": "4.35%",
+        "4+": "1.13%"
       },
       "Justin Danforth": {
         "1+": "40.45%",
@@ -1621,7 +1621,7 @@
     },
     "outcome": "EDM, EDM: 1.05579 v BUF: 0.8271      Expected difference: 0.22869, (EDM: 3.47421 v BUF: 2.97472) (EDM: 58% , BUF: 42%)",
     "startingTime": "20:05:00",
-    "timeLastRun": "17:01:06",
+    "timeLastRun": "17:31:13",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -1886,7 +1886,7 @@
     },
     "outcome": "DAL, SEA: 0.48106 v DAL: 0.75665      Expected difference: 0.27559, (SEA: 2.67354 v DAL: 3.03868) (SEA: 38.95% , DAL: 61.05%)",
     "startingTime": "21:45:00",
-    "timeLastRun": "17:01:11",
+    "timeLastRun": "17:31:22",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -2158,7 +2158,7 @@
     },
     "outcome": "MIN (OTW), ANA: 0.99837 v MIN: 0.95338      Expected difference: -0.0449899999999999, (ANA: 3.12117 v MIN: 3.33892) (ANA: 47.55% , MIN: 52.45%)",
     "startingTime": "22:05:00",
-    "timeLastRun": "17:01:21",
+    "timeLastRun": "17:31:33",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -2205,7 +2205,7 @@
       "Tomas Hertl": ["0.3121", "41.87%", "2.2897"],
       "Brett Howden": ["0.1459", "22.4%", "1.4267"],
       "William Karlsson": ["0.2306", "32.77%", "1.9345"],
-      "Raphael Lavoie": ["0.0204", "12.79%", "0.9784"],
+      "Raphael Lavoie": ["0.021", "12.92%", "0.9981"],
       "Mitch Marner": ["0.1588", "52.07%", "2.1739"],
       "Victor Olofsson": ["0.4015", "38.48%", "2.1907"],
       "Rasmus Andersson": ["0.0786", "21.79%", "1.4897"],
@@ -2381,10 +2381,10 @@
         "4+": "13.6%"
       },
       "Raphael Lavoie": {
-        "1+": "57.83%",
-        "2+": "23.11%",
-        "3+": "7.68%",
-        "4+": "2.26%"
+        "1+": "58.65%",
+        "2+": "23.8%",
+        "3+": "8.01%",
+        "4+": "2.38%"
       },
       "Mitch Marner": {
         "1+": "85.96%",
@@ -2435,9 +2435,9 @@
         "4+": "1.73%"
       }
     },
-    "outcome": "VGK (OTW), LAK: 0.71976 v VGK: 0.74445      Expected difference: 0.0246899999999998, (LAK: 2.83503 v VGK: 3.04467) (LAK: 47.78% , VGK: 52.22%)",
+    "outcome": "VGK (OTW), LAK: 0.71976 v VGK: 0.74463      Expected difference: 0.0248699999999997, (LAK: 2.83503 v VGK: 3.04473) (LAK: 47.78% , VGK: 52.22%)",
     "startingTime": "22:05:00",
-    "timeLastRun": "17:01:31",
+    "timeLastRun": "17:31:38",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
