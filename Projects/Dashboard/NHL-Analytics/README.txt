@@ -315,6 +315,24 @@ Current-day source:
 - Shows matchup, predicted outcome, starting goalies, expected point scorers,
   betting lines, start time, and the model's most recent run time.
 
+Roster Simulation source:
+- /NHL Matchups/index.json and /NHL Matchups/{HOME}.json
+- Pre-run predictions for every team pairing, published by the NHL-Predictions
+  pipeline with each team's current roster and likely starting goalie.
+- Each game uses the same shape as a Game Results.json entry (no betting or
+  grading fields). Loaded only when Roster Simulation is opened.
+- Replaces the embedded shinyapps.io NHL Game Simulator.
+
+Player Comparison source:
+- /NHL Player Comparison/index.json and /NHL Player Comparison/players/{shard}.json
+- Precomputed player comparisons (similar NHL players, blends, expected lines,
+  prospect jump-now lines and NHL chances), published by the NHL-Predictions
+  pipeline. Loaded only when Player Comparison is opened.
+
+Both sources hold results only. NHL Analytics does no model math for them, so
+the model's formulas stay in the private NHL-Predictions repository. Until the
+pipeline publishes the files, both views show a "not published yet" message.
+
 Not used:
 - /All Results2.json
 - This was a troubleshooting copy and is intentionally not used by NHL
