@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.3.14
+0.4.0
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -290,6 +290,27 @@ VERSION 0.3.14 CHANGES
 - Betting charts continue to use the signed-in user's full selected-pick history.
 - Recent Windows, grouped betting history, expandable Games, Expected Shots,
   overtime-win display, and existing bet tracking remain unchanged.
+
+Version 0.4.0: Published Matchups & Player Comparison
+
+Replaces the embedded Shiny simulator with Roster Simulation built from the model's daily pre-run matchups, and adds a Player Comparison page with similar players, blends, expected lines and prospect outlooks, both read from published results for signed-in NHL Analytics users only.
+
+VERSION 0.4.0 CHANGES
+=====================
+- Roster Simulation no longer embeds the shinyapps.io NHL Game Simulator. It
+  shows the model's published pre-run prediction for any away @ home pairing:
+  winner and confidence, overtime-win flag, expected difference, starting
+  goalies, expected point scorers and the expandable player predictions.
+- New Player Comparison tab (#compare): accent-insensitive name search, then the
+  most similar NHL players, blends, expected lines, prospect jump-now lines,
+  NHL chances and similar prospects. Skaters only, with the Hockey Databank
+  credit.
+- Both read Supabase tables nhl_sim_teams, nhl_matchup_sims and
+  nhl_player_comparisons, readable only by signed-in accounts that can open NHL
+  Analytics. Signed-out visitors are asked to sign in.
+- Both views show a "not published yet" message until results are published.
+- Today's player-prediction toggles no longer risk binding twice.
+- Today, Overview, Games, Betting and Model Diagnostics are unchanged.
 
 PURPOSE
 =======
