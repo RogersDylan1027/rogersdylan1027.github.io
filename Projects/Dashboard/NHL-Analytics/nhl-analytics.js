@@ -304,27 +304,44 @@
     document.querySelectorAll("[data-admin-only='true']").forEach(el => el.classList.toggle("hidden", !state.isAdmin));
     if (!state.isAdmin && location.hash === "#model") switchView("overview");
   }
-  // Roster Simulation: reads matchups the NHL-Predictions pipeline pre-runs and publishes.
+  // Roster Simulation: reads matchups the NHL model pre-runs and publishes to Supabase
+  // (nhl_sim_teams, nhl_matchup_sims). Signed-in NHL Analytics users only, enforced by RLS.
   // The page only displays published results; it does no model math.
-  const MATCHUP_DIR = "/NHL%20Matchups/";
-  const COMPARE_DIR = "/NHL%20Player%20Comparison/";
   const TEAM_CODE = /^[A-Z]{2,4}$/;
-  const SHARD_CODE = /^[a-z0-9_-]{1,12}$/;
-  const sim = { index: null, error: null, loading: null, files: new Map(), lastKey: "" };
-  const compare = { index: null, error: null, loading: null, shards: new Map(), selectedId: "" };
+  const sim = { teams: null, error: null, loading: null, games: new Map(), lastKey: "", generatedAt: null };
+  const compare = { total: null, error: null, loading: null, rows: new Map(), selectedId: "", generatedAt: null, searchTimer: 0, searchSeq: 0 };
+  const SIM_EMPTY = 'Matchups haven\'t been published yet. They will appear here once the daily pre-run matchups are published.';
+  const COMPARE_EMPTY = 'Player comparisons haven\'t been published yet. They will appear here once they are published.';
+  const SIGN_IN = 'Sign in to your dashboard account to see this page.';
+  function isMissingTable(error) { return !!error && (error.code === "42P01" || error.code === "PGRST205" || /does not exist|schema cache/i.test(String(error.message || ""))); }
+  async function publishedClient() {
+    const client = dashboardSupabaseClient();
+    if (!client?.from) return { error: "signed-out" };
+    const user = await currentDashboardUser();
+    return user ? { client } : { error: "signed-out" };
+  }
+  function publishedError(error) { return isMissingTable(error) ? "empty" : String(error?.message || error || "unknown error"); }
   function formatPublishedTime(value) {
     if (!value) return "Unknown";
     const d = new Date(value);
     return Number.isNaN(d.getTime()) ? String(value) : d.toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", hour12: true });
   }
+  function latestTime(rows) { const times = (rows || []).map(r => new Date(r?.generated_at || 0).getTime()).filter(t => t > 0); return times.length ? new Date(Math.max(...times)).toISOString() : null; }
   function matchupTeams() {
-    const teams = Array.isArray(sim.index?.teams) ? sim.index.teams : [];
-    return teams.map(t => typeof t === "string" ? { abv: t } : t).filter(t => t && TEAM_CODE.test(String(t.abv || ""))).sort((a, b) => a.abv.localeCompare(b.abv));
+    return (Array.isArray(sim.teams) ? sim.teams : []).filter(t => t && TEAM_CODE.test(String(t.abv || ""))).sort((a, b) => a.abv.localeCompare(b.abv));
   }
   async function loadMatchupIndex(force=false) {
     if (sim.loading && !force) return sim.loading;
-    if (force) sim.files.clear();
-    sim.loading = fetchJson(MATCHUP_DIR + "index.json").then(data => { sim.index = data && typeof data === "object" ? data : null; sim.error = sim.index ? null : "empty"; }).catch(error => { sim.index = null; sim.error = error.message; });
+    if (force) sim.games.clear();
+    sim.loading = (async () => {
+      const { client, error: authError } = await publishedClient();
+      if (!client) { sim.teams = null; sim.error = authError; return; }
+      const { data, error } = await client.from("nhl_sim_teams").select("abv,name,generated_at").order("abv", { ascending: true });
+      if (error) { sim.teams = null; sim.error = publishedError(error); return; }
+      sim.teams = Array.isArray(data) && data.length ? data : null;
+      sim.generatedAt = latestTime(data);
+      sim.error = sim.teams ? null : "empty";
+    })().catch(error => { sim.teams = null; sim.error = publishedError(error); });
     await sim.loading; renderSimControls(); return runSimulation();
   }
   function renderSimControls() {
@@ -337,26 +354,33 @@
     away.value = codes.includes(keepAway) ? keepAway : (codes[0] || "");
     home.value = codes.includes(keepHome) ? keepHome : (codes.find(c => c !== away.value) || "");
     away.disabled = home.disabled = $("simSwap").disabled = !teams.length;
-    $("simSourceNote").textContent = sim.index?.generatedAt ? "Model run: " + formatPublishedTime(sim.index.generatedAt) : "Source: NHL Matchups/";
+    $("simSourceNote").textContent = sim.generatedAt ? "Model run: " + formatPublishedTime(sim.generatedAt) : "Source: published matchups";
   }
   async function runSimulation() {
     const target = $("simResult"); if (!target) return;
-    if (!sim.index) { target.innerHTML = '<div class="panel empty">Matchups haven\'t been published yet. They will appear here once the NHL model publishes its daily pre-run matchups.</div>'; return; }
+    if (!sim.teams) {
+      target.innerHTML = '<div class="panel empty">' + (sim.error === "signed-out" ? SIGN_IN : sim.error && sim.error !== "empty" ? 'Matchups could not be loaded (' + esc(sim.error) + ').' : SIM_EMPTY) + '</div>';
+      return;
+    }
     const away = $("simAway").value, home = $("simHome").value;
     if (!TEAM_CODE.test(away) || !TEAM_CODE.test(home)) { target.innerHTML = '<div class="panel empty">No teams are listed in the published matchups.</div>'; return; }
     if (away === home) { target.innerHTML = '<div class="panel empty">Pick two different teams.</div>'; return; }
     const key = away + "@" + home; sim.lastKey = key;
-    target.innerHTML = '<div class="panel empty">Loading ' + esc(away) + ' @ ' + esc(home) + '…</div>';
-    let file = sim.files.get(home);
-    if (!file) {
-      try { file = await fetchJson(MATCHUP_DIR + encodeURIComponent(home) + ".json"); sim.files.set(home, file); }
-      catch (error) { if (sim.lastKey === key) target.innerHTML = '<div class="panel empty">The ' + esc(home) + ' home matchups could not be loaded (' + esc(error.message) + ').</div>'; return; }
+    let row = sim.games.get(key);
+    if (row === undefined) {
+      target.innerHTML = '<div class="panel empty">Loading ' + esc(away) + ' @ ' + esc(home) + '…</div>';
+      try {
+        const { client } = await publishedClient();
+        if (!client) throw new Error("not signed in");
+        const { data, error } = await client.from("nhl_matchup_sims").select("game,generated_at").eq("home_abv", home).eq("away_abv", away).maybeSingle();
+        if (error) throw error;
+        row = data || null; sim.games.set(key, row);
+      } catch (error) { if (sim.lastKey === key) target.innerHTML = '<div class="panel empty">The ' + esc(away) + ' @ ' + esc(home) + ' matchup could not be loaded (' + esc(error.message || error) + ').</div>'; return; }
     }
     if (sim.lastKey !== key) return;
-    const games = Array.isArray(file?.games) ? file.games : [];
-    const raw = games.find(g => String(g?.awayABV || "") === away && String(g?.homeABV || "") === home);
+    const raw = row && row.game && typeof row.game === "object" ? row.game : null;
     if (!raw) { target.innerHTML = '<div class="panel empty">No published prediction for ' + esc(away) + ' @ ' + esc(home) + '.</div>'; return; }
-    target.innerHTML = simCard(normalizeGame(raw, ""), file.generatedAt || sim.index.generatedAt);
+    target.innerHTML = simCard(normalizeGame(raw, ""), row.generated_at || sim.generatedAt);
     setupPlayerPredictionToggles();
   }
   function simCard(g, generatedAt) {
@@ -364,42 +388,74 @@
     return '<article class="game-card sim-card"><div class="matchup"><div class="club"><strong>' + esc(g.away) + '</strong><span>' + esc(g.awayGoalie) + '</span></div><span class="at">@</span><div class="club" style="text-align:right"><strong>' + esc(g.home) + '</strong><span>' + esc(g.homeGoalie) + '</span></div></div><div class="prediction"><strong>Prediction: ' + esc(g.outcome.winner || "Unavailable") + (g.outcome.overtimeWin ? " — Overtime Win" : "") + (Number.isFinite(confidence) ? " · " + pct(confidence) : "") + '</strong></div><div class="game-details"><div class="detail"><label>Expected Difference</label><p>' + esc(Number.isFinite(g.outcome.expectedDifference) ? fixed(g.outcome.expectedDifference / GOAL_VALUE, 2) + " goals" : "—") + '</p></div><div class="detail"><label>Model Run</label><p>' + esc(formatPublishedTime(generatedAt)) + '</p></div><div class="detail scorers"><label>Expected Point Scorers</label>' + (scorers.length ? '<div class="chips">' + scorers.map(s => '<span class="chip">' + esc(expectedScorerDisplayName(s)) + '</span>').join("") + '</div>' : '<p>No expected point scorers in this matchup.</p>') + '</div></div>' + playerPredictionsBlock(g, "sim") + '<p class="sim-meta">Simulated with each team\'s current roster and likely starting goalie, as published by the NHL model. No betting picks are tracked here.</p></article>';
   }
 
-  // Player Comparison: reads comparisons the NHL-Predictions pipeline precomputes and publishes.
+  // Player Comparison: reads comparisons the NHL model precomputes and publishes to Supabase
+  // (nhl_player_comparisons). Signed-in NHL Analytics users only, enforced by RLS.
   const foldText = value => String(value ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  // Only letters, digits, spaces, apostrophes, dots and hyphens reach the search filter.
+  const searchText = value => foldText(value).replace(/[^a-z0-9 .'-]/g, " ").replace(/\s+/g, " ").trim().slice(0, 40);
   async function loadCompareIndex(force=false) {
     if (compare.loading && !force) return compare.loading;
-    if (force) compare.shards.clear();
-    compare.loading = fetchJson(COMPARE_DIR + "index.json").then(data => { compare.index = data && Array.isArray(data.players) ? data : null; compare.error = compare.index ? null : "empty"; }).catch(error => { compare.index = null; compare.error = error.message; });
+    if (force) compare.rows.clear();
+    compare.loading = (async () => {
+      const { client, error: authError } = await publishedClient();
+      if (!client) { compare.total = null; compare.error = authError; return; }
+      const { data, count, error } = await client.from("nhl_player_comparisons").select("generated_at", { count: "exact" }).order("generated_at", { ascending: false }).limit(1);
+      if (error) { compare.total = null; compare.error = publishedError(error); return; }
+      compare.total = Number.isFinite(count) && count > 0 ? count : null;
+      compare.generatedAt = latestTime(data);
+      compare.error = compare.total ? null : "empty";
+    })().catch(error => { compare.total = null; compare.error = publishedError(error); });
     await compare.loading;
-    $("compareSourceNote").textContent = compare.index?.generatedAt ? "Updated: " + formatPublishedTime(compare.index.generatedAt) : "Source: NHL Player Comparison/";
-    renderCompareMatches();
+    $("compareSourceNote").textContent = compare.generatedAt ? "Updated: " + formatPublishedTime(compare.generatedAt) : "Source: published comparisons";
+    await searchCompare();
     if (compare.selectedId) selectComparePlayer(compare.selectedId);
   }
   function playerLabel(p) { return [p.pos, Number.isFinite(num(p.age)) ? "age " + num(p.age) : "", p.team || p.league].filter(Boolean).join(" · "); }
   function renderCompareMatches() {
+    clearTimeout(compare.searchTimer);
+    compare.searchTimer = setTimeout(searchCompare, 200);
+  }
+  async function searchCompare() {
     const target = $("compareMatches"); if (!target) return;
-    if (!compare.index) { target.innerHTML = ''; $("compareResult").innerHTML = '<div class="panel empty">Player comparisons haven\'t been published yet. They will appear here once the NHL model publishes them.</div>'; return; }
-    const q = foldText($("compareSearch").value.trim());
-    if (!q) { target.innerHTML = '<span class="panel-note">' + compare.index.players.length.toLocaleString() + ' players available. Start typing a name.</span>'; if (!compare.selectedId) $("compareResult").innerHTML = ''; return; }
-    const hits = compare.index.players.filter(p => foldText([p.name, p.team, p.league].join(" ")).includes(q)).slice(0, 12);
-    target.innerHTML = hits.length ? hits.map(p => '<button class="compare-match' + (String(p.id) === compare.selectedId ? ' active' : '') + '" type="button" data-compare-id="' + esc(p.id) + '">' + esc(p.name) + '<span>' + esc(playerLabel(p)) + '</span></button>').join("") : '<span class="panel-note">No player matches that search.</span>';
+    if (!compare.total) {
+      target.innerHTML = '';
+      $("compareResult").innerHTML = '<div class="panel empty">' + (compare.error === "signed-out" ? SIGN_IN : compare.error && compare.error !== "empty" ? 'Player comparisons could not be loaded (' + esc(compare.error) + ').' : COMPARE_EMPTY) + '</div>';
+      return;
+    }
+    const q = searchText($("compareSearch").value);
+    const seq = ++compare.searchSeq;
+    if (!q) { target.innerHTML = '<span class="panel-note">' + compare.total.toLocaleString() + ' players available. Start typing a name.</span>'; if (!compare.selectedId) $("compareResult").innerHTML = ''; return; }
+    let hits;
+    try {
+      const { client } = await publishedClient();
+      if (!client) throw new Error("not signed in");
+      const { data, error } = await client.from("nhl_player_comparisons").select("player_id,name,pos,age,team,league,kind").ilike("name_search", "%" + q + "%").order("name", { ascending: true }).limit(12);
+      if (error) throw error;
+      hits = Array.isArray(data) ? data : [];
+    } catch (error) { if (seq === compare.searchSeq) target.innerHTML = '<span class="panel-note">Search failed (' + esc(error.message || error) + ').</span>'; return; }
+    if (seq !== compare.searchSeq) return;
+    target.innerHTML = hits.length ? hits.map(p => '<button class="compare-match' + (String(p.player_id) === compare.selectedId ? ' active' : '') + '" type="button" data-compare-id="' + esc(p.player_id) + '">' + esc(p.name) + '<span>' + esc(playerLabel(p)) + '</span></button>').join("") : '<span class="panel-note">No player matches that search.</span>';
     target.querySelectorAll("[data-compare-id]").forEach(button => button.addEventListener("click", () => selectComparePlayer(button.dataset.compareId)));
   }
   async function selectComparePlayer(id) {
-    const entry = compare.index?.players.find(p => String(p.id) === String(id)), target = $("compareResult");
-    if (!entry) return;
-    compare.selectedId = String(entry.id); renderCompareMatches();
-    const shard = String(entry.shard || "").toLowerCase();
-    if (!SHARD_CODE.test(shard)) { target.innerHTML = '<div class="panel empty">This player\'s comparison file is not listed correctly.</div>'; return; }
-    target.innerHTML = '<div class="panel empty">Loading ' + esc(entry.name) + '…</div>';
-    let data = compare.shards.get(shard);
-    if (!data) {
-      try { data = await fetchJson(COMPARE_DIR + "players/" + encodeURIComponent(shard) + ".json"); compare.shards.set(shard, data); }
-      catch (error) { if (compare.selectedId === String(entry.id)) target.innerHTML = '<div class="panel empty">The comparison for ' + esc(entry.name) + ' could not be loaded (' + esc(error.message) + ').</div>'; return; }
+    const target = $("compareResult"), key = String(id || "");
+    if (!key || key.length > 64) return;
+    compare.selectedId = key;
+    $("compareMatches").querySelectorAll("[data-compare-id]").forEach(button => button.classList.toggle("active", button.dataset.compareId === key));
+    let row = compare.rows.get(key);
+    if (row === undefined) {
+      target.innerHTML = '<div class="panel empty">Loading…</div>';
+      try {
+        const { client } = await publishedClient();
+        if (!client) throw new Error("not signed in");
+        const { data, error } = await client.from("nhl_player_comparisons").select("player_id,name,data").eq("player_id", key).maybeSingle();
+        if (error) throw error;
+        row = data || null; compare.rows.set(key, row);
+      } catch (error) { if (compare.selectedId === key) target.innerHTML = '<div class="panel empty">The comparison could not be loaded (' + esc(error.message || error) + ').</div>'; return; }
     }
-    if (compare.selectedId !== String(entry.id)) return;
-    const player = Array.isArray(data?.players) ? data.players.find(p => String(p.id) === String(entry.id)) : null;
-    target.innerHTML = player ? comparisonView(player) : '<div class="panel empty">No comparison is stored for ' + esc(entry.name) + '.</div>';
+    if (compare.selectedId !== key) return;
+    const player = row && row.data && typeof row.data === "object" ? { name: row.name, ...row.data } : null;
+    target.innerHTML = player ? comparisonView(player) : '<div class="panel empty">No comparison is stored for this player.</div>';
   }
   function statLine(line) {
     if (!line || typeof line !== "object") return "—";

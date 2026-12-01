@@ -315,23 +315,32 @@ Current-day source:
 - Shows matchup, predicted outcome, starting goalies, expected point scorers,
   betting lines, start time, and the model's most recent run time.
 
-Roster Simulation source:
-- /NHL Matchups/index.json and /NHL Matchups/{HOME}.json
-- Pre-run predictions for every team pairing, published by the NHL-Predictions
-  pipeline with each team's current roster and likely starting goalie.
-- Each game uses the same shape as a Game Results.json entry (no betting or
-  grading fields). Loaded only when Roster Simulation is opened.
+Roster Simulation source (Supabase, signed-in only):
+- Tables nhl_sim_teams (team list) and nhl_matchup_sims (one row per away @ home
+  pairing, column game).
+- Pre-run predictions for every team pairing with each team's current roster and
+  likely starting goalie, published by the NHL model.
+- game uses the same shape as a Game Results.json entry (no betting or grading
+  fields). Read only when Roster Simulation is opened, one matchup at a time.
 - Replaces the embedded shinyapps.io NHL Game Simulator.
 
-Player Comparison source:
-- /NHL Player Comparison/index.json and /NHL Player Comparison/players/{shard}.json
+Player Comparison source (Supabase, signed-in only):
+- Table nhl_player_comparisons (one row per player; column data holds the
+  comparison; name_search is the lower-case, accent-free name, team and league).
 - Precomputed player comparisons (similar NHL players, blends, expected lines,
-  prospect jump-now lines and NHL chances), published by the NHL-Predictions
-  pipeline. Loaded only when Player Comparison is opened.
+  prospect jump-now lines and NHL chances). Read only when Player Comparison is
+  opened: search returns at most 12 names, and one player's comparison is read
+  when picked.
+
+Access: row level security lets signed-in accounts read these tables only when
+they can open NHL Analytics (can_access_dashboard_project('nhl-analytics')).
+Signed-out visitors get nothing, and no browser account can write. Only the
+server-side publisher writes rows.
 
 Both sources hold results only. NHL Analytics does no model math for them, so
 the model's formulas stay in the private NHL-Predictions repository. Until the
-pipeline publishes the files, both views show a "not published yet" message.
+results are published, both views show a "not published yet" message, and a
+signed-out visitor is asked to sign in.
 
 Not used:
 - /All Results2.json
