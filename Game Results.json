@@ -36,7 +36,7 @@
       "Sam O'Reilly": ["0.0684", "14.68%", "1.1004"],
       "Brayden Point": ["0.1733", "42.14%", "1.8521"],
       "Scott Sabourin": ["0.013", "10.23%", "0.8364"],
-      "Jeffrey Viel": ["0.0039", "9.58%", "0.9666"],
+      "Jeffrey Viel": ["0.004", "8.92%", "0.9655"],
       "John Carlson": ["0.2588", "39.4%", "2.0009"],
       "Max Crozier": ["0.0113", "16.25%", "1.5709"],
       "Charle-Edouard D'Astous": ["0.0597", "23.34%", "1.2651"],
@@ -210,10 +210,10 @@
         "4+": "1.44%"
       },
       "Jeffrey Viel": {
-        "1+": "58.68%",
-        "2+": "23.58%",
-        "3+": "7.8%",
-        "4+": "2.29%"
+        "1+": "58.6%",
+        "2+": "23.51%",
+        "3+": "7.77%",
+        "4+": "2.28%"
       },
       "John Carlson": {
         "1+": "84.2%",
@@ -252,9 +252,9 @@
         "4+": "3.17%"
       }
     },
-    "outcome": "MTL, MTL: 0.60051 v TBL: 0.4576      Expected difference: 0.14291, (MTL: 2.89853 v TBL: 2.97421) (MTL: 50.84% , TBL: 49.16%)",
+    "outcome": "MTL, MTL: 0.60051 v TBL: 0.45762      Expected difference: 0.14289, (MTL: 2.89853 v TBL: 2.97422) (MTL: 50.84% , TBL: 49.16%)",
     "startingTime": "19:35:00",
-    "timeLastRun": "12:30:13",
+    "timeLastRun": "13:00:09",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -273,7 +273,6 @@
     "awayScorers": {},
     "allHomePoints": {
       "Jonatan Berggren": ["0.1325", "33.21%", "1.6105"],
-      "Pavel Buchnevich": ["0.1921", "37.98%", "1.5286"],
       "Dylan Holloway": ["0.3945", "54.69%", "2.5283"],
       "Ross Johnston": ["0.0027", "6.66%", "0.9967"],
       "Aleksanteri Kaskimaki": ["0.072", "32.36%", "1.4992"],
@@ -317,12 +316,6 @@
         "2+": "46.31%",
         "3+": "21.81%",
         "4+": "8.6%"
-      },
-      "Pavel Buchnevich": {
-        "1+": "76.46%",
-        "2+": "43.83%",
-        "3+": "19.87%",
-        "4+": "7.58%"
       },
       "Dylan Holloway": {
         "1+": "88.96%",
@@ -531,9 +524,9 @@
         "4+": "2.65%"
       }
     },
-    "outcome": "STL, STL: 0.7253 v PIT: 0.79697      Expected difference: -0.07167, (STL: 3.11068 v PIT: 3.06108) (STL: 51.75% , PIT: 48.25%)",
+    "outcome": "STL, STL: 0.66384 v PIT: 0.79697      Expected difference: -0.13313, (STL: 3.08739 v PIT: 3.06108) (STL: 50.7% , PIT: 49.3%)",
     "startingTime": "20:05:00",
-    "timeLastRun": "12:30:33",
+    "timeLastRun": "13:00:29",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -546,7 +539,7 @@
   {
     "homeABV": "UTA",
     "awayABV": "WPG",
-    "homeGoalie": {},
+    "homeGoalie": "UTA: Karel Vejmelka",
     "awayGoalie": {},
     "homeScorers": {},
     "awayScorers": {},
@@ -812,7 +805,7 @@
     },
     "outcome": "WPG, UTA: 0.54401 v WPG: 1.14652      Expected difference: 0.60251, (UTA: 3.26193 v WPG: 2.86943) (UTA: 48.18% , WPG: 51.82%)",
     "startingTime": "21:35:00",
-    "timeLastRun": "12:30:39",
+    "timeLastRun": "13:00:34",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
