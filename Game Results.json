@@ -1221,44 +1221,188 @@
     "homeScorers": {},
     "awayScorers": {},
     "allHomePoints": {
-      "Jesper Boqvist": ["0.0884", "25.06%", "1.3003"],
-      "Jesper Bratt": ["0.1309", "47.59%", "2.2095"],
-      "Connor Brown": ["0.3098", "46.83%", "1.9029"],
-      "Luke Evangelista": ["0.1752", "32.36%", "2.4879"],
-      "Cody Glass": ["0.0351", "21.52%", "1.3737"],
-      "Arseny Gritsyuk": ["0.2714", "41.65%", "2.4371"],
-      "Nico Hischier": ["0.3598", "46.25%", "2.341"],
-      "Jack Hughes": ["0.7552", "68.18%", "4.074"],
-      "Amadeus Lombardi": ["0.0098", "17.93%", "1.3537"],
-      "Timo Meier": ["0.5139", "46.5%", "3.951"],
-      "Stefan Noesen": ["0.0599", "20.24%", "1.346"],
-      "Evan Rodrigues": ["0.1914", "36.48%", "1.8516"],
-      "Declan Chisholm": ["0.0359", "17.29%", "0.7816"],
-      "Dougie Hamilton": ["0.105", "35.08%", "2.8873"],
-      "Luke Hughes": ["0.4088", "44.94%", "2.4099"],
-      "Brett Pesce": ["0.0276", "29.2%", "1.1407"],
-      "Jonas Siegenthaler": ["0.0022", "11.95%", "1.0159"],
-      "Anton Silaev": ["0.0246", "1.79%", "1.7773"]
+      "Jesper Boqvist": [
+        "0.0884",
+        "25.06%",
+        "1.3003"
+      ],
+      "Jesper Bratt": [
+        "0.1309",
+        "47.59%",
+        "2.2095"
+      ],
+      "Connor Brown": [
+        "0.3098",
+        "46.83%",
+        "1.9029"
+      ],
+      "Luke Evangelista": [
+        "0.1752",
+        "32.36%",
+        "2.4879"
+      ],
+      "Cody Glass": [
+        "0.0351",
+        "21.52%",
+        "1.3737"
+      ],
+      "Arseny Gritsyuk": [
+        "0.2714",
+        "41.65%",
+        "2.4371"
+      ],
+      "Nico Hischier": [
+        "0.3598",
+        "46.25%",
+        "2.341"
+      ],
+      "Jack Hughes": [
+        "0.7552",
+        "68.18%",
+        "4.074"
+      ],
+      "Amadeus Lombardi": [
+        "0.0098",
+        "17.93%",
+        "1.3537"
+      ],
+      "Timo Meier": [
+        "0.5139",
+        "46.5%",
+        "3.951"
+      ],
+      "Stefan Noesen": [
+        "0.0599",
+        "20.24%",
+        "1.346"
+      ],
+      "Evan Rodrigues": [
+        "0.1914",
+        "36.48%",
+        "1.8516"
+      ],
+      "Declan Chisholm": [
+        "0.0359",
+        "17.29%",
+        "0.7816"
+      ],
+      "Dougie Hamilton": [
+        "0.105",
+        "35.08%",
+        "2.8873"
+      ],
+      "Luke Hughes": [
+        "0.4088",
+        "44.94%",
+        "2.4099"
+      ],
+      "Brett Pesce": [
+        "0.0276",
+        "29.2%",
+        "1.1407"
+      ],
+      "Jonas Siegenthaler": [
+        "0.0022",
+        "11.95%",
+        "1.0159"
+      ],
+      "Anton Silaev": [
+        "0.0246",
+        "1.79%",
+        "1.7773"
+      ]
     },
     "allAwayPoints": {
-      "Macklin Celebrini": ["0.7166", "61.22%", "3.3342"],
-      "Ty Dellandrea": ["0.0097", "12.11%", "0.9098"],
-      "Adam Gaudette": ["0.0838", "23.78%", "1.2284"],
-      "Barclay Goodrow": ["0.0048", "7.76%", "0.7316"],
-      "Collin Graf": ["0.0502", "22.61%", "1.101"],
-      "Mason Marchment": ["0.1292", "31.6%", "1.6769"],
-      "Michael Misa": ["0.1091", "29.93%", "1.4231"],
-      "Zack Ostapchuk": ["0.0212", "2.01%", "0.9394"],
-      "Will Smith": ["0.197", "31.71%", "1.5817"],
-      "Ivar Stenberg": ["0.2049", "37.37%", "1.5636"],
-      "Tyler Toffoli": ["0.1249", "28.02%", "1.756"],
-      "Alexander Wennberg": ["0.0476", "23.37%", "1.4524"],
-      "Nolan Allan": ["0.0687", "12.82%", "1.0489"],
-      "Luca Cagnoni": ["0.0653", "14.39%", "1.5428"],
-      "Sam Dickinson": ["0.0115", "9.21%", "0.8209"],
-      "Michael Kesselring": ["0.0062", "11.59%", "1.3296"],
-      "Darnell Nurse": ["0.0348", "17.5%", "1.4377"],
-      "Dmitry Orlov": ["0.0476", "28.71%", "1.1283"]
+      "Macklin Celebrini": [
+        "0.7166",
+        "61.22%",
+        "3.3342"
+      ],
+      "Ty Dellandrea": [
+        "0.0097",
+        "12.11%",
+        "0.9098"
+      ],
+      "Adam Gaudette": [
+        "0.0838",
+        "23.78%",
+        "1.2284"
+      ],
+      "Barclay Goodrow": [
+        "0.0048",
+        "7.76%",
+        "0.7316"
+      ],
+      "Collin Graf": [
+        "0.0502",
+        "22.61%",
+        "1.101"
+      ],
+      "Mason Marchment": [
+        "0.1292",
+        "31.6%",
+        "1.6769"
+      ],
+      "Michael Misa": [
+        "0.1091",
+        "29.93%",
+        "1.4231"
+      ],
+      "Zack Ostapchuk": [
+        "0.0212",
+        "2.01%",
+        "0.9394"
+      ],
+      "Will Smith": [
+        "0.197",
+        "31.71%",
+        "1.5817"
+      ],
+      "Ivar Stenberg": [
+        "0.2049",
+        "37.37%",
+        "1.5636"
+      ],
+      "Tyler Toffoli": [
+        "0.1249",
+        "28.02%",
+        "1.756"
+      ],
+      "Alexander Wennberg": [
+        "0.0476",
+        "23.37%",
+        "1.4524"
+      ],
+      "Nolan Allan": [
+        "0.0687",
+        "12.82%",
+        "1.0489"
+      ],
+      "Luca Cagnoni": [
+        "0.0653",
+        "14.39%",
+        "1.5428"
+      ],
+      "Sam Dickinson": [
+        "0.0115",
+        "9.21%",
+        "0.8209"
+      ],
+      "Michael Kesselring": [
+        "0.0062",
+        "11.59%",
+        "1.3296"
+      ],
+      "Darnell Nurse": [
+        "0.0348",
+        "17.5%",
+        "1.4377"
+      ],
+      "Dmitry Orlov": [
+        "0.0476",
+        "28.71%",
+        "1.1283"
+      ]
     },
     "allHomeShotChances": {
       "Jesper Boqvist": {
@@ -1754,7 +1898,7 @@
     },
     "outcome": "COL, BOS: 0.51786 v COL: 0.78802      Expected difference: 0.27016, (BOS: 2.87091 v COL: 3.15479) (BOS: 42.74% , COL: 57.26%)",
     "startingTime": "20:05:00",
-    "timeLastRun": "19:30:33",
+    "timeLastRun": "20:00:09",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -1793,7 +1937,7 @@
     },
     "allAwayPoints": {
       "Sam Carrick": ["0.0054", "9.63%", "0.7725"],
-      "Justin Danforth": ["0.0043", "1.16%", "0.6881"],
+      "Justin Danforth": ["0.0046", "1.17%", "0.8081"],
       "Josh Doan": ["0.0989", "27.6%", "1.5779"],
       "Peyton Krebs": ["0.0164", "26.17%", "0.807"],
       "Jiri Kulich": ["0.2347", "32.95%", "1.8287"],
@@ -1928,10 +2072,10 @@
         "4+": "1.21%"
       },
       "Justin Danforth": {
-        "1+": "40.45%",
-        "2+": "12.19%",
-        "3+": "3.34%",
-        "4+": "0.83%"
+        "1+": "47.12%",
+        "2+": "15.9%",
+        "3+": "4.73%",
+        "4+": "1.27%"
       },
       "Josh Doan": {
         "1+": "77.55%",
@@ -2024,9 +2168,9 @@
         "4+": "3.76%"
       }
     },
-    "outcome": "EDM, EDM: 1.05579 v BUF: 0.8271      Expected difference: 0.22869, (EDM: 3.47421 v BUF: 2.97472) (EDM: 58% , BUF: 42%)",
+    "outcome": "EDM, EDM: 1.05579 v BUF: 0.82722      Expected difference: 0.22857, (EDM: 3.47421 v BUF: 2.97476) (EDM: 58% , BUF: 42%)",
     "startingTime": "20:05:00",
-    "timeLastRun": "19:30:45",
+    "timeLastRun": "20:00:24",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -2291,7 +2435,7 @@
     },
     "outcome": "DAL, SEA: 0.48106 v DAL: 0.75665      Expected difference: 0.27559, (SEA: 2.67354 v DAL: 3.03868) (SEA: 38.95% , DAL: 61.05%)",
     "startingTime": "21:45:00",
-    "timeLastRun": "19:30:55",
+    "timeLastRun": "20:00:39",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -2563,7 +2707,7 @@
     },
     "outcome": "MIN (OTW), ANA: 0.99837 v MIN: 0.95338      Expected difference: -0.0449899999999999, (ANA: 3.12117 v MIN: 3.33892) (ANA: 47.55% , MIN: 52.45%)",
     "startingTime": "22:05:00",
-    "timeLastRun": "19:31:00",
+    "timeLastRun": "20:00:46",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -2842,7 +2986,7 @@
     },
     "outcome": "VGK (OTW), LAK: 0.71976 v VGK: 0.74445      Expected difference: 0.0246899999999998, (LAK: 2.83503 v VGK: 3.04467) (LAK: 47.78% , VGK: 52.22%)",
     "startingTime": "22:05:00",
-    "timeLastRun": "19:31:12",
+    "timeLastRun": "20:00:54",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
