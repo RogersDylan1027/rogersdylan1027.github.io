@@ -2474,7 +2474,7 @@
   {
     "homeABV": "SEA",
     "awayABV": "DAL",
-    "homeGoalie": {},
+    "homeGoalie": "SEA: Joey Daccord",
     "awayGoalie": "DAL: Jake Oettinger",
     "homeScorers": {},
     "awayScorers": {},
@@ -2726,7 +2726,7 @@
     },
     "outcome": "DAL, SEA: 0.48106 v DAL: 0.75665      Expected difference: 0.27559, (SEA: 2.67354 v DAL: 3.03868) (SEA: 38.95% , DAL: 61.05%)",
     "startingTime": "21:45:00",
-    "timeLastRun": "21:00:30",
+    "timeLastRun": "21:30:32",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -2998,7 +2998,7 @@
     },
     "outcome": "MIN (OTW), ANA: 0.99837 v MIN: 0.95338      Expected difference: -0.0449899999999999, (ANA: 3.12117 v MIN: 3.33892) (ANA: 47.55% , MIN: 52.45%)",
     "startingTime": "22:05:00",
-    "timeLastRun": "21:00:50",
+    "timeLastRun": "21:30:52",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -3049,7 +3049,7 @@
       "Mitch Marner": ["0.1588", "52.07%", "2.1739"],
       "Victor Olofsson": ["0.4015", "38.48%", "2.1907"],
       "Rasmus Andersson": ["0.0786", "21.79%", "1.4897"],
-      "Dylan Coghlan": ["0.007", "8.8%", "1.4586"],
+      "Dylan Coghlan": ["0.0072", "8.15%", "1.4591"],
       "Jeremy Lauzon": ["0.0167", "10.08%", "0.9994"],
       "Brayden McNabb": ["0.0059", "19.98%", "1.0748"],
       "Shea Theodore": ["0.0687", "27.04%", "1.3977"],
@@ -3245,10 +3245,10 @@
         "4+": "7.08%"
       },
       "Dylan Coghlan": {
-        "1+": "74.61%",
-        "2+": "40.92%",
-        "3+": "17.69%",
-        "4+": "6.53%"
+        "1+": "74.58%",
+        "2+": "40.88%",
+        "3+": "17.68%",
+        "4+": "6.52%"
       },
       "Jeremy Lauzon": {
         "1+": "60.9%",
@@ -3275,9 +3275,9 @@
         "4+": "1.73%"
       }
     },
-    "outcome": "VGK (OTW), LAK: 0.71976 v VGK: 0.74445      Expected difference: 0.0246899999999998, (LAK: 2.83503 v VGK: 3.04467) (LAK: 47.78% , VGK: 52.22%)",
+    "outcome": "VGK (OTW), LAK: 0.71976 v VGK: 0.74449      Expected difference: 0.0247299999999998, (LAK: 2.83503 v VGK: 3.04468) (LAK: 47.78% , VGK: 52.22%)",
     "startingTime": "22:05:00",
-    "timeLastRun": "21:00:55",
+    "timeLastRun": "21:30:58",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
