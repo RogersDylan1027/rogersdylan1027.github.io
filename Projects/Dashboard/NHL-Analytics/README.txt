@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.4.0
+0.4.1
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -311,6 +311,24 @@ VERSION 0.4.0 CHANGES
 - Both views show a "not published yet" message until results are published.
 - Today's player-prediction toggles no longer risk binding twice.
 - Today, Overview, Games, Betting and Model Diagnostics are unchanged.
+
+Version 0.4.1: Dashboard-Style Roster Simulation & Player Comparison
+
+Restyles Roster Simulation and Player Comparison with the same panels, summary tiles and chips used across NHL Analytics and the rest of the Dashboard. No data, access or model change.
+
+VERSION 0.4.1 CHANGES
+=====================
+- Roster Simulation: team pickers sit in a titled "Choose a matchup" panel with
+  the swap button between them; a four-tile summary row (predicted winner, win
+  chance, expected difference, model run) sits above the game card, like Today.
+- The Roster Simulation game card drops its half-empty details grid and keeps
+  the prediction line, expected point scorers and player predictions.
+- Player Comparison: titled "Find a player" panel; the player header and every
+  section are their own panels with a title and note; stat lines show as tiles
+  (goals, assists, points, shots, TOI, PIM per 82 games, ~ for estimated);
+  similarity shows as a chip.
+- Phone widths: pickers stack, stat tiles wrap to three a row.
+- Same Supabase tables and sign-in rule as 0.4.0. Other tabs unchanged.
 
 PURPOSE
 =======
