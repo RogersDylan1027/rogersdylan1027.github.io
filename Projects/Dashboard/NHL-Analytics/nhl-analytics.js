@@ -355,9 +355,12 @@
     home.value = codes.includes(keepHome) ? keepHome : (codes.find(c => c !== away.value) || "");
     away.disabled = home.disabled = $("simSwap").disabled = !teams.length;
     $("simSourceNote").textContent = sim.generatedAt ? "Model run: " + formatPublishedTime(sim.generatedAt) : "Source: published matchups";
+    $("simTeamsNote").textContent = teams.length ? teams.length + " teams, every home and away pairing" : "";
   }
+  function setSimSummary(html) { const el = $("simSummary"); if (!el) return; el.innerHTML = html || ""; el.classList.toggle("hidden", !html); }
   async function runSimulation() {
     const target = $("simResult"); if (!target) return;
+    setSimSummary("");
     if (!sim.teams) {
       target.innerHTML = '<div class="panel empty">' + (sim.error === "signed-out" ? SIGN_IN : sim.error && sim.error !== "empty" ? 'Matchups could not be loaded (' + esc(sim.error) + ').' : SIM_EMPTY) + '</div>';
       return;
@@ -380,12 +383,22 @@
     if (sim.lastKey !== key) return;
     const raw = row && row.game && typeof row.game === "object" ? row.game : null;
     if (!raw) { target.innerHTML = '<div class="panel empty">No published prediction for ' + esc(away) + ' @ ' + esc(home) + '.</div>'; return; }
-    target.innerHTML = simCard(normalizeGame(raw, ""), row.generated_at || sim.generatedAt);
+    const game = normalizeGame(raw, ""), runAt = row.generated_at || sim.generatedAt;
+    setSimSummary(simSummary(game, runAt));
+    target.innerHTML = simCard(game);
     setupPlayerPredictionToggles();
   }
-  function simCard(g, generatedAt) {
-    const confidence = g.outcome.winner === g.home ? g.outcome.homeWinPct : g.outcome.winner === g.away ? g.outcome.awayWinPct : null, scorers = [...g.awayScorersList, ...g.homeScorersList];
-    return '<article class="game-card sim-card"><div class="matchup"><div class="club"><strong>' + esc(g.away) + '</strong><span>' + esc(g.awayGoalie) + '</span></div><span class="at">@</span><div class="club" style="text-align:right"><strong>' + esc(g.home) + '</strong><span>' + esc(g.homeGoalie) + '</span></div></div><div class="prediction"><strong>Prediction: ' + esc(g.outcome.winner || "Unavailable") + (g.outcome.overtimeWin ? " — Overtime Win" : "") + (Number.isFinite(confidence) ? " · " + pct(confidence) : "") + '</strong></div><div class="game-details"><div class="detail"><label>Expected Difference</label><p>' + esc(Number.isFinite(g.outcome.expectedDifference) ? fixed(g.outcome.expectedDifference / GOAL_VALUE, 2) + " goals" : "—") + '</p></div><div class="detail"><label>Model Run</label><p>' + esc(formatPublishedTime(generatedAt)) + '</p></div><div class="detail scorers"><label>Expected Point Scorers</label>' + (scorers.length ? '<div class="chips">' + scorers.map(s => '<span class="chip">' + esc(expectedScorerDisplayName(s)) + '</span>').join("") + '</div>' : '<p>No expected point scorers in this matchup.</p>') + '</div></div>' + playerPredictionsBlock(g, "sim") + '<p class="sim-meta">Simulated with each team\'s current roster and likely starting goalie, as published by the NHL model. No betting picks are tracked here.</p></article>';
+  function simConfidence(g) { return g.outcome.winner === g.home ? g.outcome.homeWinPct : g.outcome.winner === g.away ? g.outcome.awayWinPct : null; }
+  function simSummary(g, runAt) {
+    const confidence = simConfidence(g), diff = g.outcome.expectedDifference;
+    return metric("Predicted winner", g.outcome.winner || "—", g.outcome.overtimeWin ? "In overtime" : "") +
+      metric("Win chance", pct(confidence), g.outcome.winner ? "For " + g.outcome.winner : "") +
+      metric("Expected difference", Number.isFinite(diff) ? fixed(diff / GOAL_VALUE, 2) : "—", "Goals") +
+      metric("Model run", formatPublishedTime(runAt), "Current rosters and likely goalies");
+  }
+  function simCard(g) {
+    const confidence = simConfidence(g), scorers = [...g.awayScorersList, ...g.homeScorersList];
+    return '<article class="game-card sim-card"><div class="matchup"><div class="club"><strong>' + esc(g.away) + '</strong><span>' + esc(g.awayGoalie) + '</span></div><span class="at">@</span><div class="club" style="text-align:right"><strong>' + esc(g.home) + '</strong><span>' + esc(g.homeGoalie) + '</span></div></div><div class="prediction"><strong>Prediction: ' + esc(g.outcome.winner || "Unavailable") + (g.outcome.overtimeWin ? " — Overtime Win" : "") + (Number.isFinite(confidence) ? " · " + pct(confidence) : "") + '</strong></div><div class="scorers"><label>Expected Point Scorers</label>' + (scorers.length ? '<div class="chips">' + scorers.map(s => '<span class="chip">' + esc(expectedScorerDisplayName(s)) + '</span>').join("") + '</div>' : '<p>No expected point scorers in this matchup.</p>') + '</div>' + playerPredictionsBlock(g, "sim") + '<p class="sim-meta">Simulated with each team\'s current roster and likely starting goalie, as published by the NHL model. No betting picks are tracked here.</p></article>';
   }
 
   // Player Comparison: reads comparisons the NHL model precomputes and publishes to Supabase
@@ -464,6 +477,12 @@
     const parts = [part("g"," G"), part("a"," A"), part("p"," P"), part("shots"," shots"), part("toi"," min",1), part("pim"," PIM")].filter(Boolean);
     return parts.length ? parts.join(", ") + " per 82 games" : "—";
   }
+  function statStrip(line) {
+    if (!line || typeof line !== "object") return '<p class="compare-line">—</p>';
+    const est = new Set(Array.isArray(line.estimated) ? line.estimated : []);
+    const cells = [["g","Goals",0],["a","Assists",0],["p","Points",0],["shots","Shots",0],["toi","TOI (min)",1],["pim","PIM",0]].map(([k, label, digits]) => { const v = num(line[k]); return Number.isFinite(v) ? '<div class="stat"><label>' + label + '</label><strong>' + (est.has(k) ? "~" : "") + v.toFixed(digits) + '</strong></div>' : ""; }).join("");
+    return cells ? '<div class="stat-strip">' + cells + '</div><span class="stat-foot">Per 82 games' + (est.size ? " · ~ estimated" : "") + '</span>' : '<p class="compare-line">—</p>';
+  }
   function simPct(value) { const v = num(value); return Number.isFinite(v) ? (v * 100).toFixed(1) + "%" : "—"; }
   function compRows(rows) {
     if (!Array.isArray(rows) || !rows.length) return '<div class="player-empty">No comparison stored.</div>';
@@ -478,29 +497,28 @@
     if (!Array.isArray(blends) || !blends.length) return '';
     return '<div class="compare-list">' + blends.map(b => '<div class="compare-row"><div class="compare-sim">' + esc(simPct(b.similarity)) + '</div><div class="compare-blend"><strong>' + esc(b.label || "Blend") + ':</strong> ' + esc((Array.isArray(b.parts) ? b.parts : []).map(x => Math.round((num(x.share) || 0) * 100) + "% " + (x.name || "?") + (x.years ? " (" + x.years + ")" : "")).join(" + ")) + '</div></div>').join("") + '</div>';
   }
-  function section(title, note, body) { return body ? '<div class="compare-section"><h4>' + esc(title) + '</h4>' + (note ? '<span class="panel-note">' + esc(note) + '</span>' : '') + body + '</div>' : ''; }
+  function section(title, note, body) { return body ? '<section class="panel compare-section"><div class="panel-head"><h3>' + esc(title) + '</h3>' + (note ? '<span class="panel-note">' + esc(note) + '</span>' : '') + '</div>' + body + '</section>' : ''; }
   function prospectBlock(block, heading) {
     if (!block || typeof block !== "object") return "";
     const jump = block.jumpNow || {}, exp = block.expected || {};
     const chance = num(exp.nhlChance);
-    return '<section class="panel compare-player">' + (heading ? '<div class="compare-head"><h3>' + esc(heading) + '</h3>' + (block.summary ? '<p>' + esc(block.summary) + '</p>' : '') + '</div>' : '') +
-      section("If he jumped to the NHL now", jump.tablesOnly ? "Translation tables alone: " + statLine(jump.tablesOnly) : "", '<p class="compare-line">' + esc(statLine(jump.line)) + '</p>') +
+    return (heading ? '<section class="panel compare-head"><h3>' + esc(heading) + '</h3>' + (block.summary ? '<p>' + esc(block.summary) + '</p>' : '') + '</section>' : '') +
+      section("If he jumped to the NHL now", jump.tablesOnly ? "Translation tables alone: " + statLine(jump.tablesOnly) : "", statStrip(jump.line)) +
       section("Most similar NHL players at that stage", "", compRows(jump.comps)) +
       section("Ways to build him from NHL players", "", blendRows(jump.blends)) +
-      section("Expected to become", Number.isFinite(chance) ? "Chance of 100+ NHL games in the next 5 seasons: " + (chance * 100).toFixed(0) + "%" : (exp.nhlChanceNote || ""), exp.line ? '<p class="compare-line">' + esc((exp.ages ? "At ages " + exp.ages + ", if he plays in the NHL: " : "") + statLine(exp.line)) + '</p>' : "") +
+      section("Expected to become", Number.isFinite(chance) ? "Chance of 100+ NHL games in the next 5 seasons: " + (chance * 100).toFixed(0) + "%" : (exp.nhlChanceNote || ""), exp.line ? (exp.ages ? '<p class="compare-caption">At ages ' + esc(exp.ages) + ', if he plays in the NHL</p>' : '') + statStrip(exp.line) : "") +
       section("NHL players with the most similar line at those ages", "", exp.comps ? compRows(exp.comps) : "") +
       section("Ways to build that line", "", blendRows(exp.blends)) +
-      section("Prospects who looked most like him at his age", "And what came next", exp.similarProspects ? compRows(exp.similarProspects) : "") + '</section>';
+      section("Prospects who looked most like him at his age", "And what came next", exp.similarProspects ? compRows(exp.similarProspects) : "");
   }
   function comparisonView(p) {
-    const head = '<section class="panel compare-player"><div class="compare-head"><h3>' + esc(p.name) + '</h3><p>' + esc([p.pos, Number.isFinite(num(p.age)) ? "age " + num(p.age) : "", p.current?.label].filter(Boolean).join(" · ")) + '</p></div><p class="compare-line">' + esc(statLine(p.current?.line)) + '</p>' + (p.scoring ? '<span class="panel-note">Lines in ' + esc(p.scoring) + ' scoring</span>' : '') + '</section>';
+    const head = '<section class="panel compare-head"><div class="panel-head"><div><h3>' + esc(p.name) + '</h3><p>' + esc([p.pos, Number.isFinite(num(p.age)) ? "age " + num(p.age) : "", p.current?.label].filter(Boolean).join(" · ")) + '</p></div>' + (p.scoring ? '<span class="panel-note">Lines in ' + esc(p.scoring) + ' scoring</span>' : '') + '</div>' + statStrip(p.current?.line) + '</section>';
     if (p.kind === "prospect") return '<div class="compare-player">' + head + prospectBlock(p.prospect, "") + '</div>';
     const nhl = p.nhl || {};
-    const body = '<section class="panel compare-player">' +
-      section("His own NHL seasons", "Most similar first", compRows(nhl.ownSeasons)) +
+    const body = section("His own NHL seasons", "Most similar first", compRows(nhl.ownSeasons)) +
       section("Most similar other NHL players in history", "Each as a whole player, active careers included", compRows(nhl.comps)) +
       section("Ways to build him from other players", "Each way uses players the earlier ways don't", blendRows(nhl.blends)) +
-      section("Expected next season", "", nhl.expectedNext ? '<p class="compare-line">' + esc(statLine(nhl.expectedNext)) + '</p>' : "") + '</section>';
+      section("Expected next season", "", nhl.expectedNext ? statStrip(nhl.expectedNext) : "");
     const look = p.lookBack ? prospectBlock(p.lookBack, p.lookBack.label || "Before his NHL career") : "";
     return '<div class="compare-player">' + head + body + look + '</div>';
   }
