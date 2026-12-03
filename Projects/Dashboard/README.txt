@@ -20,6 +20,28 @@ Nova's direct-to-Supabase preparation pipeline and PDF export remain pending.
 Test authenticated desktop/iPhone/PWA behavior after cache refresh. Keep all
 existing integration capabilities and private Pi control access requirements.
 
+PROJECT CHANGELOG · 2026-10-31
+==============================
+Food Log · Version 0.5.3: Manual Water Entry
+
+Each day's Water card now includes a box for typing any amount in fluid ounces,
+with an Add button. Pressing Enter in the box also adds the amount.
+
+New features
+- Manual water amount box (fl oz, decimals allowed in 0.1 steps) on every day's
+  Water card, beside the existing size buttons.
+
+Improvements
+- Manual entries are saved to the same food_water_log records as the size
+  buttons, so Undo, Clear and the day's total treat them the same way.
+- The box clears after a successful add; empty, zero or invalid amounts are
+  ignored and the box is focused again.
+- The box keeps its input-and-button layout on narrow (phone) screens.
+
+Important changes or limitations
+- No Supabase schema or policy change is required.
+- My Dashboard remains Version 0.11.4 because this is a Food Log project update.
+
 PROJECT CHANGELOG · 2026-10-17
 ==============================
 Streaming · Version 0.7.2: .DD Playlist Sharing & Provider Fallback Reliability
