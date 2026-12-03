@@ -1298,6 +1298,8 @@ EARLIER RELEASE HISTORY FROM THE IN-APP CHANGELOG
 =================================================
 These releases were in the Dashboard changelog (Dashboard/index.html) but not in this file.
 Copied word for word from the in-app changelog on 2026-12-03, newest first.
+From 2026-12-03 the in-app changelog (Dashboard/index.html) is the source of truth.
+This file copies it; if the two ever differ, the in-app changelog wins.
 
 Streaming · Version 0.7.1: Streaming Loading Reliability
 
