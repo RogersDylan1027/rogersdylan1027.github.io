@@ -1293,3 +1293,138 @@ Version 0.6.2: Partial Application Form Inspections
 - Adds a Main Admin-only, version-checked correction action that labels earlier incomplete coverage as partial, preserves current fields and all draft/research text, clears approval and records the reason and snapshots in history.
 - Shows partial observations and unknown sections separately, retains earlier research, and fails closed when the matching backend is unavailable.
 - Keeps Dashboard 0.11.4, Streaming 0.7.2, disabled submissions and existing RLS boundaries. Matching function update installed; static publication approved. The revision-7 application correction remains a separate Main Admin action.
+
+EARLIER RELEASE HISTORY FROM THE IN-APP CHANGELOG
+=================================================
+These releases were in the Dashboard changelog (Dashboard/index.html) but not in this file.
+Copied word for word from the in-app changelog on 2026-12-03, newest first.
+From 2026-12-03 the in-app changelog (Dashboard/index.html) is the source of truth.
+This file copies it; if the two ever differ, the in-app changelog wins.
+
+Streaming · Version 0.7.1: Streaming Loading Reliability
+
+Introduces a full-screen branded loading experience with percentage progress calculated from completed tracked startup operations rather than a timer. Prevents partially built carousels from showing during initial load, adds a stalled-load retry path, and ensures search loading is dismissed after completion or failure. AirPlay is not included; cross-origin embedded players do not guarantee direct video AirPlay access.
+
+Version 0.1.1: Jobs · Private Jobs Interface
+
+Jobs project: Adds a private Pi-hosted job review interface with job creation, accept/decline decisions, and application tracking. The job records stay on the Raspberry Pi behind Tailscale; the Jobs tile links to the private HTTPS service. The Pi still needs the 0.1.1 source pulled and the dashboard-jobs service restarted. Nova integration and full Dashboard-account authentication remain future work.
+
+Version 0.10.7: Persistent Admin Notification Bell
+
+Keeps the notification bell permanently visible for administrators, preserves unread counts, uses a centered Dashboard-style notification popup on web and the installed Home Screen app, and keeps account-request approval and decline actions accessible inside the notification experience.
+
+Version 0.10.6: Reliable Admin Notifications & Notification Center
+
+Fixes admin push-device registration so enabled devices are saved and verified in Supabase, adds a visible Dashboard notification bell with unread counts and account-request links, and keeps approval requests accessible in-app even when a push notification is missed.
+
+Version 0.10.5: Account Request & Signup Initialization Fix
+
+Fixes the account request and signup initialization issue that could prevent the login flow from initializing correctly.
+
+Version 0.9.1: Connected Account Recovery & Account Selection
+
+Adds a Refresh Connected Accounts action in Settings to reload saved Google and Microsoft connections, re-fetch available account data, and repopulate Calendar-related account state after cache clears or stale sessions. OAuth account connections now request explicit account selection where supported so linking Google, Microsoft, and future providers is less likely to auto-sign into the wrong account. Also refreshes the PWA cache path so Home Screen installs pick up the corrected authentication files.
+
+Version 0.9.0: Reviews Library & Streaming Review Queue
+
+Introduces the Reviews project with automatic movie, TV, and book metadata, poster and cover artwork, and a personal review library backed by Supabase. Finished Streaming movies and completed TV seasons automatically appear in a review queue, while season reviews remain grouped under their parent show. Review data is private to each signed-in user and the original Google Form questions are retained as the opinion-focused review fields.
+
+Version 0.7.0: Dashboard Performance Optimization
+
+Optimizes My Dashboard without changing its existing features or workflows. Reduces startup and Streaming wait time with browser caching, shared in-flight request reuse, fewer duplicate Supabase/TMDB calls, batched availability processing, and smarter TV refresh checks while preserving current Dashboard, Streaming, Projects, Settings, account, and playback behavior.
+
+Version 0.5.5: Project Access Enforcement & Shared Auth Alignment
+
+Aligns protected Dashboard projects with the shared authentication layer introduced in 0.5.4. Project pages now use the centralized Dashboard session and project-access checks consistently, and accounts without permission for a requested project are returned to the Dashboard. Bug Fixes: sends project-access denials back to Dashboard/index.html, preserves same-origin login return routing, aligns protected projects with the shared auth/config files, keeps projects.json as the single project catalog, and corrects Login path wording.
+
+Version 0.5.4: Centralized Login & Shared Authentication
+
+Introduces a dedicated My Dashboard login screen and reusable authentication layer for the Dashboard and protected projects. Signed-in sessions are shared across Dashboard projects, direct project URLs send unauthenticated users to the centralized Login page and return them to the original same-origin page after login, and the shared authentication layer exposes the current Supabase user plus reusable project-access verification for future account-backed projects. Bug Fixes: replaces the Dashboard homepage as the primary login screen for protected projects, blocks external authentication return URLs, preserves existing Supabase sessions, and keeps projects.json as the single project catalog.
+
+Version 0.5.3: Projects JSON as Single Source
+
+Bug Fixes: Removes the hard-coded Projects fallback and makes Dashboard/projects.json the only source for project definitions. The Projects Hub loads ./projects.json directly, resolves project folders relative to the Dashboard directory, and shows a clear error if the JSON file is missing or invalid instead of silently recreating stale project tiles.
+
+Version 0.5.2: Project Groups & Access Controls
+
+Adds administrator-managed project permissions to the Projects Hub. Admin Settings includes group creation, account membership management, and per-project visibility controls for Everyone, Admins Only, or selected groups. Project visibility is stored in Supabase and the Projects launcher filters its tiles for the signed-in account while Admin View continues to show all projects for management and testing.
+
+Version 0.5.1: Dashboard Folder Migration Fix
+
+Bug Fixes: Updates My Dashboard for the live folder rename from Projects/Custom-UI to Projects/Dashboard while preserving the immutable 0.4.2 historical source path required by the Projects Hub loader. Live OAuth redirects derive from the current Dashboard URL and project loading resolves from Dashboard/projects.json.
+
+Version 0.5.0: Projects Hub & Project Launcher
+
+Introduces the Projects feature cycle with a new Projects dashboard tile and an in-dashboard project launcher while preserving the 0.4.2 Automatic Admin View behavior.
+
+Version 0.4.2: Automatic Admin View
+
+Automatically opens verified administrator accounts in Admin View after secure Supabase role verification, while keeping the Regular/Admin toggle available for previewing the standard-user experience. Also aligns shared tile-visibility reads and saves with the dashboard_settings table schema so Admin tile controls use the existing Supabase configuration correctly.
+
+Version 0.4.1: Admin Tile Visibility Controls
+
+Adds an Admin section to Settings for managing dashboard tile access without editing code. Verified administrators in Admin View can set each tile to Visible to All or Admin Only, with the shared visibility rules saved in Supabase so they apply consistently across users and devices. Admin-only tiles remain hidden in Regular View and for non-admin accounts.
+
+Version 0.4.0: Admin Controls & Role-Based Views
+
+Adds the first My Dashboard administrator system using secure Supabase account roles. Administrators can switch between Regular View and Admin View from the account bar to preview the dashboard as a standard user or reveal administrator-only tiles and controls. Admin status is verified through the authenticated Supabase account rather than trusted browser state, establishing the foundation for protected administrative features and future user management.
+
+Version 0.3.15: Floating File Selection Controls
+
+Moves the Services and Combined file-selection controls into a floating bottom overlay so selecting a file or folder no longer changes the height or shifts the Files layout, while keeping Open, Rename, Move, and Delete/Remove actions immediately available.
+
+Version 0.3.14: Combined Provider Folder Navigation
+
+Keeps provider-folder browsing inside Combined instead of switching to Services, and lets any folder shown in Combined be deleted virtually. Deleting a Google Drive, iCloud Drive, or Dashboard-created folder promotes its contents into the parent Combined layer while leaving the original provider folder and files untouched.
+
+Version 0.3.13: Persistent iCloud Device Connections
+
+Keeps iCloud Drive visible across My Dashboard devices by saving account-level iCloud connection state to the Dashboard account while keeping each browser’s actual folder permission local. New devices now show Connect on This Device and clear permission status instead of hiding iCloud, preserving live local access without copying iCloud files into Supabase.
+
+Version 0.3.12: Dashboard Performance Optimization
+
+Optimizes My Dashboard without changing its existing features or workflows. Adds cached static DOM lookups for frequently reused elements, reduces repeated Google Drive account filtering during Combined rendering, warms the Supabase CDN connection earlier, and removes overridden duplicate CSS to make the single-file dashboard cleaner and more efficient while preserving current Files, Calendar, Settings, and account behavior.
+
+Version 0.3.11: Services File Actions & Selection
+
+Brings the Combined click-to-select workflow into Services with Open, Rename, Move, and Delete controls for provider files and folders. Google Drive actions now support real provider changes through the dashboard backend, while iCloud uses Chrome file-system permissions where supported.
+
+Version 0.3.10: Combined Undo History
+
+Adds Command-Z undo plus universal click-to-select actions for Combined files and folders. Selecting any Google Drive, iCloud, or Dashboard-created item reveals Open, Rename, Move, and Remove/Delete controls, while Move supports the full virtual Combined hierarchy without changing real cloud paths.
+
+Version 0.3.9: Combined File System & Organization
+
+Adds a persistent virtual file system to Combined with Dashboard folders, working drag-and-drop movement and reordering for files and folders, nested folders, file-on-file folder creation, folder deletion, and Remove from Combined controls that never delete or move the original Google Drive or iCloud Drive items.
+
+Version 0.3.8: Services & Combined Files Views
+
+Simplifies Files navigation to two modes by renaming Provider to Services, renaming Unified: Mixed to Combined, and removing the separate Unified: Services view while preserving provider/account browsing and the cross-provider combined file view.
+
+Version 0.3.7: Connected Files Navigation
+
+Redesigns Files around connected provider accounts with per-account toggles, provider-level combined browsing, and Unified Mixed filtering so only enabled Google Drive, iCloud Drive, and future OneDrive sources contribute to the combined file system.
+
+Version 0.3.6: Persistent Multi-Account Google Drive
+
+Adds persistent Google Drive access through the existing Supabase Google backend, per-account Drive browsing, an All Google Drives combined view, automatic token refresh, and Unified Mixed loading across all connected Google Drive accounts while preserving live iCloud Drive behavior.
+
+Version 0.3.5: Built-in Changelog & Version Cleanup
+
+Adds the Changelog directly to My Dashboard with a reusable release table, version downloads, historical Run buttons, and synchronized version references throughout the dashboard.
+
+Version 0.3.4: Live iCloud Drive Integration
+
+Adds a working local iCloud Drive provider for supported Mac browsers, saved folder access, automatic live rescanning, iCloud folder navigation, and iCloud content in the Unified Mixed view.
+
+Version 0.3.3: Unified Files & Google Drive Integration
+
+Introduces the Files feature cycle with the temporary file manager, provider navigation, read-only Google Drive access, and the first Unified Services and Unified Mixed views.
+
+Version 0.2.1: Apple Music Access & Amazon Music Handling
+
+Improves provider-specific Music behavior by opening Apple Music web access and adding dedicated unsupported handling and clearer messaging for Amazon Music.
+
+Version 0.2.0: Music Integration & Dashboard Settings
+
+Begins the Music integration cycle with the Music sidebar proof of concept, provider settings, internal Settings, Microsoft beta account linking, Calendar account controls, and Calendar navigation improvements.
