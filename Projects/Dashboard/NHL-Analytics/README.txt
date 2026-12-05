@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.3.14
+0.4.1
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -291,6 +291,45 @@ VERSION 0.3.14 CHANGES
 - Recent Windows, grouped betting history, expandable Games, Expected Shots,
   overtime-win display, and existing bet tracking remain unchanged.
 
+Version 0.4.0: Published Matchups & Player Comparison
+
+Replaces the embedded Shiny simulator with Roster Simulation built from the model's daily pre-run matchups, and adds a Player Comparison page with similar players, blends, expected lines and prospect outlooks, both read from published results for signed-in NHL Analytics users only.
+
+VERSION 0.4.0 CHANGES
+=====================
+- Roster Simulation no longer embeds the shinyapps.io NHL Game Simulator. It
+  shows the model's published pre-run prediction for any away @ home pairing:
+  winner and confidence, overtime-win flag, expected difference, starting
+  goalies, expected point scorers and the expandable player predictions.
+- New Player Comparison tab (#compare): accent-insensitive name search, then the
+  most similar NHL players, blends, expected lines, prospect jump-now lines,
+  NHL chances and similar prospects. Skaters only, with the Hockey Databank
+  credit.
+- Both read Supabase tables nhl_sim_teams, nhl_matchup_sims and
+  nhl_player_comparisons, readable only by signed-in accounts that can open NHL
+  Analytics. Signed-out visitors are asked to sign in.
+- Both views show a "not published yet" message until results are published.
+- Today's player-prediction toggles no longer risk binding twice.
+- Today, Overview, Games, Betting and Model Diagnostics are unchanged.
+
+Version 0.4.1: Dashboard-Style Roster Simulation & Player Comparison
+
+Restyles Roster Simulation and Player Comparison with the same panels, summary tiles and chips used across NHL Analytics and the rest of the Dashboard. No data, access or model change.
+
+VERSION 0.4.1 CHANGES
+=====================
+- Roster Simulation: team pickers sit in a titled "Choose a matchup" panel with
+  the swap button between them; a four-tile summary row (predicted winner, win
+  chance, expected difference, model run) sits above the game card, like Today.
+- The Roster Simulation game card drops its half-empty details grid and keeps
+  the prediction line, expected point scorers and player predictions.
+- Player Comparison: titled "Find a player" panel; the player header and every
+  section are their own panels with a title and note; stat lines show as tiles
+  (goals, assists, points, shots, TOI, PIM per 82 games, ~ for estimated);
+  similarity shows as a chip.
+- Phone widths: pickers stack, stat tiles wrap to three a row.
+- Same Supabase tables and sign-in rule as 0.4.0. Other tabs unchanged.
+
 PURPOSE
 =======
 NHL Analytics is the Dashboard visualization and analysis layer for the existing
@@ -314,6 +353,33 @@ Current-day source:
 - Used for today's/current prediction cards.
 - Shows matchup, predicted outcome, starting goalies, expected point scorers,
   betting lines, start time, and the model's most recent run time.
+
+Roster Simulation source (Supabase, signed-in only):
+- Tables nhl_sim_teams (team list) and nhl_matchup_sims (one row per away @ home
+  pairing, column game).
+- Pre-run predictions for every team pairing with each team's current roster and
+  likely starting goalie, published by the NHL model.
+- game uses the same shape as a Game Results.json entry (no betting or grading
+  fields). Read only when Roster Simulation is opened, one matchup at a time.
+- Replaces the embedded shinyapps.io NHL Game Simulator.
+
+Player Comparison source (Supabase, signed-in only):
+- Table nhl_player_comparisons (one row per player; column data holds the
+  comparison; name_search is the lower-case, accent-free name, team and league).
+- Precomputed player comparisons (similar NHL players, blends, expected lines,
+  prospect jump-now lines and NHL chances). Read only when Player Comparison is
+  opened: search returns at most 12 names, and one player's comparison is read
+  when picked.
+
+Access: row level security lets signed-in accounts read these tables only when
+they can open NHL Analytics (can_access_dashboard_project('nhl-analytics')).
+Signed-out visitors get nothing, and no browser account can write. Only the
+server-side publisher writes rows.
+
+Both sources hold results only. NHL Analytics does no model math for them, so
+the model's formulas stay in the private NHL-Predictions repository. Until the
+results are published, both views show a "not published yet" message, and a
+signed-out visitor is asked to sign in.
 
 Not used:
 - /All Results2.json
