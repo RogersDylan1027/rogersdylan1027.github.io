@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const VERSION = "0.6.5";
+  const VERSION = "0.6.6";
   const HISTORY_URL = "/All%20Results.json";
   const TODAY_URL = "/Game%20Results.json";
   const PICKS_STORAGE_KEY = "nhlAnalyticsModelPicks:v1";
@@ -695,11 +695,45 @@
     $("ovMonthsNote").textContent = bySeason ? "Tap a season to open it" : "Tap a month to filter the page";
     $("ovMonths").innerHTML = monthTable(data.rows, data.pointDays || [], bySeason);
     const limits = OV.index?.limits || [];
-    $("ovMethod").innerHTML = '<p>Each season is predicted with coefficients refit on earlier seasons only, and every input (Elo, shot share, goalie save %, rest, rolling player rates) uses games before that date. Current main rules: no home ice at neutral-site games (the 2020 bubble, Global Series and outdoor games the NHL flags neutral), pick the higher win % (home at exactly 50%), toss-up when the favourite is under 52.5%, probabilities clipped at 0.1% / 99.9%, +1 point pick at a chance of ' + pickLabel(OV.pickCut) + ', the lowest cut-off (at least 60%) with 50 or more historical picks whose all-seasons accuracy meets the ' + (OV.targetAcc === TARGET_DEFAULT ? 'default' : 'saved') + ' target of ' + pickLabel(OV.targetAcc) + (OV.targetAcc === TARGET_DEFAULT ? '' : ' (default ' + pickLabel(TARGET_DEFAULT) + ')') + '.</p><p><strong>Known limits</strong></p><ul>' + limits.map(l => '<li>' + esc(l) + '</li>').join("") + '</ul><p class="panel-note">Generated ' + esc(OV.index?.generated || "") + ' by replay/refresh_replay.sh in NHL-Predictions.</p>';
+    $("ovMethod").innerHTML = '<p>Each season is predicted with coefficients refit on earlier seasons only, and every input (Elo, shot share, goalie save %, rest, rolling player rates) uses games before that date. Current main rules: no home ice at neutral-site games (the 2020 bubble, Global Series and outdoor games the NHL flags neutral), pick the higher win % (home at exactly 50%), toss-up when the favourite is under 52.5%, probabilities clipped at 0.1% / 99.9%, +1 point pick at a chance of ' + pickLabel(OV.pickCut) + ', converted from the ' + (OV.targetAcc === TARGET_DEFAULT ? 'default' : 'saved') + ' target accuracy of ' + pickLabel(OV.targetAcc) + (OV.targetAcc === TARGET_DEFAULT ? '' : ' (default ' + pickLabel(TARGET_DEFAULT) + ')') + ' by linear interpolation on a smoothed accuracy-vs-cut-off curve (weighted isotonic regression over every replayed 1+ point pick since 2013-14, from a 60% floor up to the last cut-off with 50 or more picks).</p><p><strong>Known limits</strong></p><ul>' + limits.map(l => '<li>' + esc(l) + '</li>').join("") + '</ul><p class="panel-note">Generated ' + esc(OV.index?.generated || "") + ' by replay/refresh_replay.sh in NHL-Predictions.</p>';
   }
   // ---- Target-accuracy control: Save keeps the target in this browser's localStorage until a different value is saved or Reset is pressed ----
+  function pavIncreasing(y, w) {
+    const blocks = [];
+    for (let i = 0; i < y.length; i++) {
+      blocks.push([w[i], w[i] * y[i], i, i]);
+      while (blocks.length >= 2 && blocks[blocks.length - 2][1] / blocks[blocks.length - 2][0] > blocks[blocks.length - 1][1] / blocks[blocks.length - 1][0] + 1e-15) {
+        const last = blocks.pop();
+        blocks[blocks.length - 1][0] += last[0];
+        blocks[blocks.length - 1][1] += last[1];
+        blocks[blocks.length - 1][3] = last[3];
+      }
+    }
+    const out = new Array(y.length);
+    blocks.forEach(([bw, by, start, end]) => { const v = by / bw; for (let i = start; i <= end; i++) out[i] = v; });
+    return out;
+  }
+  function finishConvTable(rows, games, method) {
+    if (!rows.length || !games) return null;
+    const lo = accPct(rows[0].smooth), hi = accPct(rows[rows.length - 1].smooth);
+    if (!(lo > 0) || hi < lo) return null;
+    return { games, rows, cutoff: rows.map(r => r.cut), smooth: rows.map(r => r.smooth), floorAcc: rows[0].smooth, maxRow: rows[rows.length - 1], lo, hi, method: method || "weighted-isotonic-pav" };
+  }
+  function tableFromShipped(c, games) {
+    if (!c?.cutoff?.length || !c.smooth?.length || c.cutoff.length !== c.smooth.length) return null;
+    const rows = c.cutoff.map((cut, i) => ({ cut, picks: c.picks[i], hits: c.hits ? c.hits[i] : Math.round((c.raw?.[i] || 0) * c.picks[i]), raw: c.raw[i], smooth: c.smooth[i], ppg: c.ppg[i], acc: c.raw[i] }));
+    return finishConvTable(rows, games || c.games, c.method);
+  }
+  function tableFromRaw(raw, games) {
+    const usable = raw.filter(r => r.picks >= MIN_PICKS && r.acc > 0);
+    if (!usable.length || !games) return null;
+    const pav = pavIncreasing(usable.map(r => r.acc), usable.map(r => r.picks));
+    const rows = usable.map((r, i) => ({ cut: r.cut, picks: r.picks, hits: r.hits, raw: r.acc, acc: r.acc, smooth: pav[i] + 1e-10 * (i + 1), ppg: r.picks / games }));
+    return finishConvTable(rows, games);
+  }
   function buildCutTable(index, files) {
-    const games = index?.games || (index?.seasons || []).reduce((n, s) => n + (s.games || 0), 0);
+    const games = index?.games || (index?.seasons || []).reduce((n, s) => n + (s.games || 0), 0) || index?.accuracyCuts?.games;
+    if (index?.accuracyCuts?.cutoff?.length) return tableFromShipped(index.accuracyCuts, games);
     let rows = [];
     if (index?.pointCuts?.picks && index.pointCuts.hits) {
       const from = Math.round((index.pointCuts.fromCut ?? CUT_FLOOR / 100) * 1000);
@@ -711,16 +745,26 @@
       for (let i = 1000; i >= Math.round(CUT_FLOOR * 10); i--) { N += n[i]; H += h[i]; rows.push({ cut: i / 10, picks: N, hits: H, acc: N ? H / N : 0 }); }
       rows.reverse();
     }
-    const usable = rows.filter(r => r.picks >= MIN_PICKS && r.acc > 0);
-    const maxRow = usable.reduce((a, r) => (!a || r.acc > a.acc) ? r : a, null);
-    const lo = accPct(usable[0]?.acc || 0), hi = accPct(maxRow?.acc || 0);
-    if (!games || !usable.length || !(lo > 0) || hi < lo) return null;
-    return { games, rows, floorAcc: usable[0].acc, maxRow, lo, hi };
+    return tableFromRaw(rows, games);
+  }
+  function interp(xs, ys, x) {
+    if (!xs.length) return null;
+    if (x <= xs[0]) return ys[0];
+    if (x >= xs[xs.length - 1]) return ys[xs.length - 1];
+    let lo = 0, hi = xs.length - 1;
+    while (hi - lo > 1) { const m = (lo + hi) >> 1; if (xs[m] <= x) lo = m; else hi = m; }
+    const span = xs[hi] - xs[lo];
+    const t = span ? (x - xs[lo]) / span : 0;
+    return ys[lo] + t * (ys[hi] - ys[lo]);
   }
   function invertTarget(target, table) {
-    if (!table) return null;
-    const t = target / 100;
-    return table.rows.find(r => r.picks >= MIN_PICKS && r.acc + 1e-12 >= t) || null;
+    if (!table?.rows?.length) return null;
+    if (target < table.lo - 1e-9 || target > table.hi + 1e-9) return null;
+    const exact = interp(table.smooth.map(s => s * 100), table.cutoff, target);
+    if (!Number.isFinite(exact)) return null;
+    const cut = Math.round(exact * 10) / 10;
+    const row = table.rows.find(r => r.cut === cut) || table.rows.reduce((best, r) => Math.abs(r.cut - cut) < Math.abs(best.cut - cut) ? r : best);
+    return Object.assign({}, row, { cut, cutExact: exact, acc: row.raw });
   }
   function estimateText(row, table) {
     if (!row || !table?.games) return "";
@@ -772,7 +816,54 @@
     OV.seasonBins.forEach(v => { for (let i = 0; i < v.length; i += 3) if (v[i] >= c) { n += v[i + 1]; h += v[i + 2]; } });
     return { picks: n, hits: h };
   }
-  function tableReady(table) { return !!(table && table.lo > 0 && table.hi >= table.lo && table.rows && table.maxRow); }
+  function renderPickConv() {
+    const box = $("pickConv"), host = $("pickConvTable");
+    if (!box || !host) return;
+    const table = tableReady(OV.cutTable) ? OV.cutTable : null;
+    if (!table) { box.hidden = true; return; }
+    box.hidden = false;
+    const sch = OV.schedule, active = OV.pickCut;
+    const show = table.rows.filter(r => Math.round(r.cut * 10) % 5 === 0);
+    const extras = [table.rows[0], table.rows[table.rows.length - 1]];
+    if (Number.isFinite(active)) extras.push(table.rows.find(r => r.cut === active));
+    extras.forEach(extra => { if (extra && !show.some(r => r.cut === extra.cut)) show.push(extra); });
+    show.sort((a, b) => a.cut - b.cut);
+    host.innerHTML = '<table class="data-table ov-table" id="pickConvGrid"><thead><tr><th>Target accuracy</th><th>Cut-off</th><th>Picks per game</th><th>Full season</th><th>Remaining</th></tr></thead><tbody>' +
+      show.map(r => {
+        const sel = r.cut === active ? ' class="ov-selected"' : "";
+        const full = sch?.seasonGames ? Math.round(r.ppg * sch.seasonGames).toLocaleString() : "—";
+        const rem = sch ? Math.round(r.ppg * sch.remaining).toLocaleString() : "—";
+        return "<tr" + sel + " data-cut=\"" + r.cut + "\"><td>" + pct(r.smooth) + "</td><td>" + pickLabel(r.cut) + "</td><td>" + r.ppg.toFixed(2) + "</td><td>" + full + "</td><td>" + rem + "</td></tr>";
+      }).join("") + "</tbody></table>";
+    if (box.open) renderPickConvChart();
+  }
+  function renderPickConvChart() {
+    const host = $("pickConvChart"), table = tableReady(OV.cutTable) ? OV.cutTable : null;
+    if (!host || !table) return;
+    const rows = table.rows, width = Math.max(300, Math.round(host.clientWidth || 640)), height = 200;
+    const pad = { l: 44, r: 12, t: 12, b: 28 }, x0 = rows[0].cut, x1 = rows[rows.length - 1].cut;
+    const ys = rows.flatMap(r => [r.raw * 100, r.smooth * 100]), y0 = Math.min(...ys) - 1, y1 = Math.max(...ys) + 1;
+    const X = c => pad.l + (c - x0) / (x1 - x0) * (width - pad.l - pad.r), Y = a => pad.t + (y1 - a) / (y1 - y0) * (height - pad.t - pad.b);
+    const path = key => rows.map((r, i) => (i ? "L" : "M") + X(r.cut).toFixed(1) + "," + Y(r[key] * 100).toFixed(1)).join(" ");
+    let svg = '<svg class="chart" viewBox="0 0 ' + width + " " + height + '" width="' + width + '" height="' + height + '" role="img" aria-label="Smoothed and raw 1+ point accuracy versus cut-off">';
+    [0, .25, .5, .75, 1].forEach(t => {
+      const a = y1 - t * (y1 - y0), yy = Y(a);
+      svg += '<line class="chart-grid" x1="' + pad.l + '" x2="' + (width - pad.r) + '" y1="' + yy + '" y2="' + yy + '"/>';
+      svg += '<text class="chart-label" text-anchor="end" x="' + (pad.l - 6) + '" y="' + (yy + 4) + '">' + Math.round(a) + "%</text>";
+    });
+    svg += '<path d="' + path("raw") + '" fill="none" style="stroke:var(--chart2)" stroke-width="2"/>';
+    svg += '<path d="' + path("smooth") + '" fill="none" style="stroke:var(--chart1)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
+    if (Number.isFinite(OV.pickCut)) {
+      const x = X(Math.min(x1, Math.max(x0, OV.pickCut)));
+      svg += '<line x1="' + x + '" x2="' + x + '" y1="' + pad.t + '" y2="' + (height - pad.b) + '" style="stroke:var(--accent)" stroke-dasharray="4 3" stroke-width="1.5"/>';
+    }
+    [60, 64, 68, 72, 76].filter(c => c >= x0 && c <= x1).forEach(c => {
+      svg += '<text class="chart-label" text-anchor="middle" x="' + X(c) + '" y="' + (height - 8) + '">' + c + "%</text>";
+    });
+    svg += '</svg><div class="panel-note"><span style="margin-right:12px"><b style="color:var(--chart1)">●</b> Smoothed accuracy</span><span><b style="color:var(--chart2)">●</b> Raw accuracy</span></div>';
+    host.innerHTML = svg;
+  }
+  function tableReady(table) { return !!(table && table.lo > 0 && table.hi >= table.lo && table.rows && table.maxRow && table.smooth); }
   async function ensureCutTable() {
     if (tableReady(OV.cutTable)) return OV.cutTable;
     OV.cutTable = null;
@@ -803,6 +894,7 @@
     const est = estimateText(row, table);
     el.textContent = note !== undefined ? note : saved !== null ? "Using your saved target, " + pickLabel(saved) + ". It stays until you save a different value or reset. " + est : OV.targetAcc === TARGET_DEFAULT ? "Using the default target, " + pickLabel(TARGET_DEFAULT) + ". " + est : "Using " + pickLabel(OV.targetAcc) + " for this visit only (browser storage is unavailable). " + est;
     input.setAttribute("aria-invalid", bad ? "true" : "false");
+    renderPickConv();
   }
   function applyTarget(v) {
     OV.targetAcc = v;
@@ -1170,6 +1262,8 @@
   $("pkFilter").addEventListener("change",event=>{OV.pkFilter=event.target.value;OV.pkShown=PK_PAGE;renderPickList();});
   $("pkSort").addEventListener("change",event=>{OV.pkSort=event.target.value;OV.pkShown=PK_PAGE;renderPickList();});
   $("pickSave").addEventListener("click",savePickCut);$("pickReset").addEventListener("click",resetPickCut);
+  $("pickConv")?.addEventListener("toggle",()=>{if($("pickConv").open){renderPickConv();$("pickConvGrid")?.querySelector(".ov-selected")?.scrollIntoView({block:"nearest"});}});
+  window.addEventListener("resize",()=>{if($("pickConv")?.open)renderPickConvChart();});
   $("pickInput").addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();savePickCut();}});
   $("pickInput").addEventListener("input",()=>{const v=accClean($("pickInput").value),table=tableReady(OV.cutTable)?OV.cutTable:null;if(!table){renderPickControl("Replay data is still loading. Try again in a moment.",false);return;}const bad=v===null||v<table.lo||v>table.hi;renderPickControl(bad?rangeMessage(v,table):v===OV.targetAcc?undefined:"Not saved yet. Press Save to use "+pickLabel(v)+".",bad);});
   renderPickControl();
