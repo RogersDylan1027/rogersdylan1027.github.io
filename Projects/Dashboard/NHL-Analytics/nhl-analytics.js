@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const VERSION = "0.6.4";
+  const VERSION = "0.6.5";
   const HISTORY_URL = "/All%20Results.json";
   const TODAY_URL = "/Game%20Results.json";
   const PICKS_STORAGE_KEY = "nhlAnalyticsModelPicks:v1";
@@ -344,6 +344,11 @@
   // "no-cache" = always revalidate (ETag / If-Modified-Since) but reuse the body on a 304. The old
   // "?t=" + "no-store" combination re-downloaded the full 3.7 MB All Results.json on every load and Refresh.
   async function fetchJson(url) { const response=await fetch(url,{cache:"no-cache"}); if(!response.ok) throw new Error(response.status+" "+response.statusText); return response.json(); }
+  // The dashboard service worker is cache-first for every GET under /Projects/Dashboard/, including replay JSON.
+  // fetch({cache:"no-cache"}) does not bypass it, so a phone that opened the app before 0.6.4 can still be served
+  // an index.json with no pointCuts (and season files with no pointBins). A versioned query string is a new cache key.
+  const dataUrl = url => url + (url.includes("?") ? "&" : "?") + "v=" + VERSION;
+
   async function loadData() {
     $("refreshBtn").disabled=true; setStatus("Loading NHL prediction data…","");
     const [historyResult,todayResult]=await Promise.allSettled([fetchJson(HISTORY_URL),fetchJson(TODAY_URL)]);
@@ -481,26 +486,26 @@
   }
   const accPct = v => Math.round(v * 1000) / 10; // 0.77607 → 77.6, 0.91666 → 91.7
   const REPLAY_BASE = "./data/replay/", RESULTS_BASE = "./data/results/";
-  const OV = { targetAcc: savedTargetAcc() ?? TARGET_DEFAULT, pickCut: 68, last: null, cutTable: null, season: currentSeasonKey(), month: "", index: null, files: new Map(), official: null, officialFiles: new Map(), seq: 0, rows: [], pkShown: 40, pkFilter: "all", pkSort: "new" };
+  const OV = { targetAcc: savedTargetAcc() ?? TARGET_DEFAULT, pickCut: 68, last: null, cutTable: null, schedule: null, seasonBins: null, season: currentSeasonKey(), month: "", index: null, files: new Map(), official: null, officialFiles: new Map(), seq: 0, rows: [], pkShown: 40, pkFilter: "all", pkSort: "new" };
   const ML_BUCKETS = [[0.5,0.525,"50–52.5% (toss-up)"],[0.525,0.55,"52.5–55%"],[0.55,0.6,"55–60%"],[0.6,0.65,"60–65%"],[0.65,0.7,"65–70%"],[0.7,1.0001,"70%+"]];
   const MONTH_NAMES = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const monthLabel = ym => { const [y,m] = String(ym).split("-"); return MONTH_NAMES[Number(m)-1] + " " + y; };
   const seasonFileKey = key => { const m = String(key).match(/^(\d{4})-\d{2}$/); return m ? m[1] + String(Number(m[1]) + 1) : ""; };
   const shiftDate = (dateText, days) => { const d = new Date(dateText + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + days); return d.toISOString().slice(0, 10); };
-  async function replayIndex() { if (!OV.index) OV.index = await fetchJson(REPLAY_BASE + "index.json"); return OV.index; }
+  async function replayIndex() { if (!OV.index) OV.index = await fetchJson(dataUrl(REPLAY_BASE + "index.json")); return OV.index; }
   function replaySeason(key) {
     const f = seasonFileKey(key);
-    if (!OV.files.has(f)) OV.files.set(f, fetchJson(REPLAY_BASE + "season-" + f + ".json").catch(e => { OV.files.delete(f); throw e; }));
+    if (!OV.files.has(f)) OV.files.set(f, fetchJson(dataUrl(REPLAY_BASE + "season-" + f + ".json")).catch(e => { OV.files.delete(f); throw e; }));
     return OV.files.get(f);
   }
   const replaySeasonKeys = () => (OV.index?.seasons || []).map(s => s.label).sort().reverse();
   const ovSeasonKeys = () => replaySeasonKeys();
   // One row per game: {date, home, away, pHome, pickHome, y (1 home won, 0 away won, null unknown), ot}
   const REPLAY_DAY = 864e5;
-  async function officialIndex() { if (!OV.official) OV.official = fetchJson(RESULTS_BASE + "index.json").catch(e => { OV.official = null; throw e; }); return OV.official; }
+  async function officialIndex() { if (!OV.official) OV.official = fetchJson(dataUrl(RESULTS_BASE + "index.json")).catch(e => { OV.official = null; throw e; }); return OV.official; }
   function officialSeason(key) {
     const f = seasonFileKey(key);
-    if (!OV.officialFiles.has(f)) OV.officialFiles.set(f, fetchJson(RESULTS_BASE + "season-" + f + ".json").catch(e => { OV.officialFiles.delete(f); throw e; }));
+    if (!OV.officialFiles.has(f)) OV.officialFiles.set(f, fetchJson(dataUrl(RESULTS_BASE + "season-" + f + ".json")).catch(e => { OV.officialFiles.delete(f); throw e; }));
     return OV.officialFiles.get(f);
   }
   // Replay rows: [date, home, away, pHome x10000, homeWon, overtimeOrShootout, homeGoals, awayGoals]; every replay game is regular season.
@@ -706,9 +711,11 @@
       for (let i = 1000; i >= Math.round(CUT_FLOOR * 10); i--) { N += n[i]; H += h[i]; rows.push({ cut: i / 10, picks: N, hits: H, acc: N ? H / N : 0 }); }
       rows.reverse();
     }
-    const usable = rows.filter(r => r.picks >= MIN_PICKS);
+    const usable = rows.filter(r => r.picks >= MIN_PICKS && r.acc > 0);
     const maxRow = usable.reduce((a, r) => (!a || r.acc > a.acc) ? r : a, null);
-    return { games, rows, floorAcc: rows[0]?.acc || 0, maxRow, lo: accPct(rows[0]?.acc || 0), hi: accPct(maxRow?.acc || 0) };
+    const lo = accPct(usable[0]?.acc || 0), hi = accPct(maxRow?.acc || 0);
+    if (!games || !usable.length || !(lo > 0) || hi < lo) return null;
+    return { games, rows, floorAcc: usable[0].acc, maxRow, lo, hi };
   }
   function invertTarget(target, table) {
     if (!table) return null;
@@ -717,22 +724,76 @@
   }
   function estimateText(row, table) {
     if (!row || !table?.games) return "";
-    return "Cut-off " + pickLabel(row.cut) + ". Historically " + pct(row.acc) + " (" + row.hits.toLocaleString() + " of " + row.picks.toLocaleString() + " picks). About " + (row.picks / table.games).toFixed(2) + " picks per game (" + row.picks.toLocaleString() + " over " + table.games.toLocaleString() + " games).";
+    const ppg = row.picks / table.games;
+    let t = "Cut-off " + pickLabel(row.cut) + ". Historically " + pct(row.acc) + " (" + row.hits.toLocaleString() + " of " + row.picks.toLocaleString() + " picks). About " + ppg.toFixed(2) + " picks per game (" + row.picks.toLocaleString() + " over " + table.games.toLocaleString() + " games).";
+    const sch = OV.schedule;
+    if (sch?.seasonGames) {
+      t += " About " + Math.round(ppg * sch.seasonGames).toLocaleString() + " picks over the full " + sch.label.replace("-", "–") + " season (" + sch.seasonGames.toLocaleString() + " games) and " + Math.round(ppg * sch.remaining).toLocaleString() + " over the " + sch.remaining.toLocaleString() + " games left";
+      const so = soFarPicks(row.cut);
+      if (so && so.picks) t += " (" + so.hits.toLocaleString() + " of " + so.picks.toLocaleString() + " so far this season)";
+      t += ".";
+    }
+    return t;
   }
+  async function ensureSeasonSchedule() {
+    if (OV.schedule) return OV.schedule;
+    try {
+      const idx = await fetchJson(dataUrl("./data/playoff-odds/index.json"));
+      const key = currentSeasonKey();
+      const entry = (idx.seasons || []).find(s => s.label === key) || [...(idx.seasons || [])].reverse().find(s => !s.complete);
+      if (!entry) return null;
+      const doc = await fetchJson(dataUrl("./data/playoff-odds/season-" + entry.season + ".json"));
+      const row = (doc.dates || []).at(-1);
+      if (!row || row.length < 2) return null;
+      let gp = 0, rem = 0;
+      for (let i = 1; i < row.length; i++) {
+        const t = row[i];
+        if (Array.isArray(t) && t.length >= 10) { gp += Number(t[1]) || 0; rem += Number(t[9]) || 0; }
+      }
+      if ((gp + rem) % 2 !== 0) return null;
+      // Per-team games played and remaining are team-games; each NHL game has two sides, so divide by 2.
+      // The latest playoff-odds date is the morning snapshot: that day's games are still in remaining, not played.
+      OV.schedule = { label: doc.label || entry.label, asOf: row[0], seasonGames: (gp + rem) / 2, played: gp / 2, remaining: rem / 2 };
+      return OV.schedule;
+    } catch { return null; }
+  }
+  async function ensureSeasonPicks() {
+    if (OV.seasonBins) return OV.seasonBins;
+    try {
+      const f = await replaySeason(currentSeasonKey());
+      OV.seasonBins = Object.values(f.pointBins || {});
+      return OV.seasonBins;
+    } catch { return null; }
+  }
+  function soFarPicks(cut) {
+    if (!OV.seasonBins) return null;
+    const c = Math.round(cut * 10);
+    let n = 0, h = 0;
+    OV.seasonBins.forEach(v => { for (let i = 0; i < v.length; i += 3) if (v[i] >= c) { n += v[i + 1]; h += v[i + 2]; } });
+    return { picks: n, hits: h };
+  }
+  function tableReady(table) { return !!(table && table.lo > 0 && table.hi >= table.lo && table.rows && table.maxRow); }
   async function ensureCutTable() {
-    if (OV.cutTable) return OV.cutTable;
+    if (tableReady(OV.cutTable)) return OV.cutTable;
+    OV.cutTable = null;
     const idx = await replayIndex();
-    if (idx.pointCuts?.picks) { OV.cutTable = buildCutTable(idx); return OV.cutTable; }
-    OV.cutTable = buildCutTable(idx, await Promise.all(ovSeasonKeys().map(replaySeason)));
+    if (idx.pointCuts?.picks?.length && idx.pointCuts.hits) OV.cutTable = buildCutTable(idx);
+    if (!tableReady(OV.cutTable)) {
+      const keys = ovSeasonKeys();
+      if (keys.length) OV.cutTable = buildCutTable(idx, await Promise.all(keys.map(replaySeason)));
+    }
+    if (!tableReady(OV.cutTable)) OV.cutTable = null;
     return OV.cutTable;
   }
   function rangeMessage(v, table) {
+    if (!tableReady(table)) return "Replay data is still loading. Try again in a moment.";
     return "Enter a target from " + pickLabel(table.lo) + " to " + pickLabel(table.hi) + ". " + (v != null && v < table.lo ? "The 60% chance floor has historically hit " + pickLabel(table.lo) + "." : v != null && v > table.hi ? "The highest accuracy with at least " + MIN_PICKS + " historical picks is " + pickLabel(table.hi) + " (cut-off " + pickLabel(table.maxRow.cut) + ")." : "One decimal at most.");
   }
   function renderPickControl(note, bad) {
-    const input = $("pickInput"), saved = savedTargetAcc(), table = OV.cutTable, row = invertTarget(OV.targetAcc, table);
+    const input = $("pickInput"), saved = savedTargetAcc(), table = tableReady(OV.cutTable) ? OV.cutTable : null, row = invertTarget(OV.targetAcc, table);
     if (row) OV.pickCut = row.cut;
     if (table) { input.min = table.lo; input.max = table.hi; }
+    else { input.min = 50; input.max = 99; }
     input.step = "0.1";
     if (document.activeElement !== input || note === undefined) input.value = String(OV.targetAcc);
     $("pickReset").textContent = "Reset to default (" + pickLabel(TARGET_DEFAULT) + ")";
@@ -751,9 +812,9 @@
     if (OV.last) renderOverviewBody(OV.last);
   }
   function savePickCut() {
-    const v = accClean($("pickInput").value), table = OV.cutTable;
-    if (v === null || !table) { renderPickControl(table ? rangeMessage(v, table) : "Replay data is still loading. Try again in a moment.", true); return; }
-    if (v < table.lo || v > table.hi) { renderPickControl(rangeMessage(v, table), true); return; }
+    const v = accClean($("pickInput").value), table = tableReady(OV.cutTable) ? OV.cutTable : null;
+    if (!table) { renderPickControl("Replay data is still loading. Try again in a moment.", true); return; }
+    if (v === null || v < table.lo || v > table.hi) { renderPickControl(rangeMessage(v, table), true); return; }
     try { localStorage.setItem(TARGET_STORAGE_KEY, String(v)); localStorage.removeItem(OLD_CUT_STORAGE_KEY); } catch { /* storage blocked: the value still applies for this visit */ }
     applyTarget(v);
   }
@@ -763,7 +824,7 @@
   }
   async function renderOverview() {
     const seq = ++OV.seq;
-    try { await replayIndex(); await ensureCutTable(); const row = invertTarget(OV.targetAcc, OV.cutTable); if (row) OV.pickCut = row.cut; } catch (e) { $("overviewMetrics").innerHTML = '<div class="empty">Replay data could not be loaded (' + esc(e.message) + ').</div>'; return; }
+    try { await replayIndex(); await Promise.all([ensureCutTable(), ensureSeasonSchedule(), ensureSeasonPicks()]); const row = invertTarget(OV.targetAcc, OV.cutTable); if (row) OV.pickCut = row.cut; } catch (e) { $("overviewMetrics").innerHTML = '<div class="empty">Replay data could not be loaded (' + esc(e.message) + ').</div>'; return; }
     populateOverviewControls();
     renderPickControl();
     $("ovLoading").classList.remove("hidden");
@@ -1110,7 +1171,7 @@
   $("pkSort").addEventListener("change",event=>{OV.pkSort=event.target.value;OV.pkShown=PK_PAGE;renderPickList();});
   $("pickSave").addEventListener("click",savePickCut);$("pickReset").addEventListener("click",resetPickCut);
   $("pickInput").addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();savePickCut();}});
-  $("pickInput").addEventListener("input",()=>{const v=accClean($("pickInput").value),table=OV.cutTable;if(!table){renderPickControl("Replay data is still loading. Try again in a moment.",true);return;}const bad=v===null||v<table.lo||v>table.hi;renderPickControl(bad?rangeMessage(v,table):v===OV.targetAcc?undefined:"Not saved yet. Press Save to use "+pickLabel(v)+".",bad);});
+  $("pickInput").addEventListener("input",()=>{const v=accClean($("pickInput").value),table=tableReady(OV.cutTable)?OV.cutTable:null;if(!table){renderPickControl("Replay data is still loading. Try again in a moment.",false);return;}const bad=v===null||v<table.lo||v>table.hi;renderPickControl(bad?rangeMessage(v,table):v===OV.targetAcc?undefined:"Not saved yet. Press Save to use "+pickLabel(v)+".",bad);});
   renderPickControl();
   $("pkMore").addEventListener("click",()=>{OV.pkShown+=PK_PAGE;renderPickList();});
   $("overviewMonth").addEventListener("change",event=>{OV.month=event.target.value;renderOverview();});

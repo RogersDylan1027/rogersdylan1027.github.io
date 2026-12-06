@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.6.4
+0.6.5
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -735,3 +735,34 @@ VERSION 0.6.4 CHANGES
   Written by replay/replay.py. Season files are unchanged. The live model's own cut
   (pointPickChanceMin 0.668 in Set Up.R) and everything outside the Overview tab are unchanged.
   No MoneyPuck data.
+
+Version 0.6.5: Season Pick Estimates And Range Fix
+
+The target-accuracy note now also estimates +1 point picks for the full current regular season and
+for the games still left. This release also fixes a live bug where a signed-in phone could show
+"Enter a target from 0% to 0%" and refuse a value such as 77.
+
+VERSION 0.6.5 CHANGES
+=====================
+- Expected picks for the full season = historical picks per game x regular-season games on the
+  current season's schedule. Expected picks remaining = the same rate x regular-season games not
+  yet played. Both are rounded to a whole number and shown next to picks per game, along with the
+  game counts and how many +1 point picks have already hit that cut-off this season.
+- Game counts come from the latest date in data/playoff-odds/season-YYYYYYYY.json (the same
+  schedule the Playoff Odds tab uses). Each team's games played and remaining are team-games, so
+  they are divided by 2. The latest date is a morning snapshot: that day's games are still in
+  remaining, not played. In-progress and later games count as remaining. Preseason and playoffs
+  are not included. As of 2026-12-06 that is 1,344 games in 2026-27 (84 per team, not 82) with
+  869 left and 475 played. These numbers update when the playoff-odds files are refreshed.
+- At the default 77.6% target (68% cut-off, 0.18 picks per game): about 246 picks over the full
+  2026-27 season and 159 over the 869 games left (120 of 154 so far this season).
+- Fixes the 0% to 0% target range on a signed-in phone. The dashboard service worker is cache-first
+  for every GET under /Projects/Dashboard/, including data/replay/index.json. fetch({cache:"no-cache"})
+  does not bypass it, so a device that opened the app before 0.6.4 could still be served a cached
+  index without pointCuts and season files without pointBins. The page then built a 0-0 range and
+  set the number input's max to 0, which is why 77 was refused. Replay, official, and playoff-odds
+  JSON fetches now append ?v= so they miss the stale cache. A table with no usable cuts is treated
+  as not ready: the box shows that data is still loading instead of a 0-0 range, and it never sets
+  the input min/max to 0. The range is computed after the data loads.
+- The live model's own cut (pointPickChanceMin 0.668 in Set Up.R) and everything outside the
+  Overview tab are unchanged. No MoneyPuck data.
