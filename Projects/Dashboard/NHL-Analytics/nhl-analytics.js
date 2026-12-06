@@ -555,16 +555,16 @@
     });
     return cumulativeAccuracySeries([...map.values()].sort((a, b) => a.date.localeCompare(b.date)).map(r => ({ ...r, accuracy: r.correct / r.total })));
   }
-  function monthTable(rows, pointDays, mode) {
-    const groups = new Map();
-    rows.forEach(r => { const k = r.date.slice(0, 7); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r); });
+  function monthTable(rows, pointDays, mode, bySeason) {
+    const groups = new Map(), keyOf = d => bySeason ? seasonKeyFromDate(d) : d.slice(0, 7);
+    rows.forEach(r => { const k = keyOf(r.date); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r); });
     const keys = [...groups.keys()].sort().reverse();
     if (!keys.length) return '<div class="empty">No games in this selection.</div>';
-    return '<div class="table-wrap"><table class="data-table ov-table"><thead><tr><th>Month</th><th>Games</th><th>Moneyline</th><th>Accuracy</th><th>Brier</th><th>Log loss</th><th>Player picks</th></tr></thead><tbody>' + keys.map(k => {
+    return '<div class="table-wrap"><table class="data-table ov-table"><thead><tr><th>' + (bySeason ? "Season" : "Month") + '</th><th>Games</th><th>Moneyline</th><th>Accuracy</th><th>Brier</th><th>Log loss</th><th>Player picks</th></tr></thead><tbody>' + keys.map(k => {
       const s = moneylineStats(groups.get(k));
-      const p = mode === "replay" ? pointStatsReplay(pointDays.filter(([d]) => d.startsWith(k)).map(([, v]) => v)) : pointStatsLive(groups.get(k));
-      const sel = OV.month === k ? ' class="ov-selected"' : '';
-      return '<tr' + sel + '><td class="nowrap"><button type="button" class="link-btn" data-month="' + k + '">' + esc(monthLabel(k)) + '</button></td><td>' + s.games + '</td><td>' + (s.scored ? s.correct + "–" + (s.scored - s.correct) : "—") + '</td><td><strong>' + pct(s.accuracy) + '</strong></td><td>' + fixed(s.brier, 4) + '</td><td>' + fixed(s.logLoss, 4) + '</td><td>' + (p.picks ? p.hits + " of " + p.picks + " (" + pct(p.hits / p.picks) + ")" : "—") + '</td></tr>';
+      const p = mode === "replay" ? pointStatsReplay(pointDays.filter(([d]) => keyOf(d) === k).map(([, v]) => v)) : pointStatsLive(groups.get(k));
+      const sel = !bySeason && OV.month === k ? ' class="ov-selected"' : '';
+      return '<tr' + sel + '><td class="nowrap"><button type="button" class="link-btn" ' + (bySeason ? 'data-season="' + k + '">' + esc(k.replace("-", "–")) : 'data-month="' + k + '">' + esc(monthLabel(k))) + '</button></td><td>' + s.games + '</td><td>' + (s.scored ? s.correct + "–" + (s.scored - s.correct) : "—") + '</td><td><strong>' + pct(s.accuracy) + '</strong></td><td>' + fixed(s.brier, 4) + '</td><td>' + fixed(s.logLoss, 4) + '</td><td>' + (p.picks ? p.hits + " of " + p.picks + " (" + pct(p.hits / p.picks) + ")" : "—") + '</td></tr>';
     }).join("") + '</tbody></table></div>';
   }
   function bucketTable(buckets, labelFn, note) {
@@ -610,7 +610,10 @@
     lineChart("accuracyChart", series, [{ label: "Cumulative moneyline accuracy", value: r => Number.isFinite(r.cumulativeAccuracy) ? r.cumulativeAccuracy * 100 : null }], 100, { percentAxis: true, dayAxis: true, allPoints: true, tickLabel: r => (!OV.season && !OV.month) ? monthLabel(r.date.slice(0, 7)) : r.date.slice(5) });
     $("overviewChartNote").textContent = (!OV.season && !OV.month) ? "Month by month, cumulative" : "Through each game day, cumulative";
     $("ovCalibration").innerHTML = s.scored ? bucketTable(s.buckets, b => b.label, "Confidence") : '<div class="empty">No scored moneyline picks.</div>';
-    $("ovMonths").innerHTML = monthTable(data.rows, data.pointDays || [], mode);
+    const bySeason = !OV.season;
+    $("ovMonthsTitle").textContent = bySeason ? "Season by Season" : "Month by Month";
+    $("ovMonthsNote").textContent = bySeason ? "Tap a season to open it" : "Tap a month to filter the page";
+    $("ovMonths").innerHTML = monthTable(data.rows, data.pointDays || [], mode, bySeason);
     const limits = OV.index?.limits || [];
     $("ovMethod").innerHTML = mode === "replay"
       ? '<p>Each season is predicted with coefficients refit on earlier seasons only, and every input (Elo, shot share, goalie save %, rest, rolling player rates) uses games before that date. Current main rules: pick the higher win % (home at exactly 50%), toss-up when the favourite is under 52.5%, probabilities clipped at 0.1% / 99.9%, +1 point pick at a 66.8% chance.</p><p><strong>Known limits</strong></p><ul>' + limits.map(l => '<li>' + esc(l) + '</li>').join("") + '</ul><p class="panel-note">Generated ' + esc(OV.index?.generated || "") + ' by replay/refresh_replay.sh in NHL-Predictions.</p>'
@@ -960,7 +963,7 @@
   $("gamesSeason").addEventListener("change",event=>setSelectedSeason(event.target.value));
   $("overviewSeason").addEventListener("change",event=>{OV.season=event.target.value;OV.month="";renderOverview();});
   $("overviewMonth").addEventListener("change",event=>{OV.month=event.target.value;renderOverview();});
-  $("ovMonths").addEventListener("click",event=>{const b=event.target.closest("[data-month]");if(!b)return;OV.month=OV.month===b.dataset.month?"":b.dataset.month;renderOverview();});
+  $("ovMonths").addEventListener("click",event=>{const b=event.target.closest("[data-month],[data-season]");if(!b)return;if(b.dataset.season){OV.season=b.dataset.season;OV.month="";}else OV.month=OV.month===b.dataset.month?"":b.dataset.month;renderOverview();});
   const ovModeButtons=[...document.querySelectorAll("#ovMode [data-mode]")];
   ovModeButtons.forEach(b=>b.addEventListener("click",()=>setOverviewMode(b.dataset.mode)));
   $("ovMode").addEventListener("keydown",event=>{if(!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(event.key))return;event.preventDefault();const next=ovModeButtons.find(b=>b.dataset.mode!==OV.mode);setOverviewMode(next.dataset.mode);next.focus();});
