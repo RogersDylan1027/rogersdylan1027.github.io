@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.5.2
+0.5.3
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -577,3 +577,17 @@ VERSION 0.5.2 CHANGES
 - Projected scores: matchupOutcome() in NHL-Predictions (a separate PR) writes no ties in new Game Results.json /
   All Results.json rows. The dashboard applies the same rule to already-published rows, including Today, Games
   history and the expected margin.
+
+Version 0.5.3: Projected Ties Get +0.01
+
+A projected score that would display as a tie is no longer given a full extra goal. The picked team
+gets +0.01 instead (3.00–3.00 OTW becomes 3.01–3.00), shown to two decimals so it is not a tie on
+screen. Official final scores stay whole numbers: the shootout winner still gets +1.
+
+VERSION 0.5.3 CHANGES
+=====================
+- matchupOutcome() in NHL-Predictions (a separate PR) writes +0.01 for a two-decimal projected tie in
+  new Game Results.json / All Results.json rows. The 0.525 OTW / toss-up rule is unchanged.
+- The dashboard applies the same rule to already-published rows (Today, Games history, expected margin),
+  including averaging scores that contradict the pick, and displays projected scores to two decimals.
+  Official finals and shootout scoring are unchanged.
