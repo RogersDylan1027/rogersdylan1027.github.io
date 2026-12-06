@@ -7,11 +7,121 @@ library(dplyr)
 # API Helper
 # ============================================================
 
-getAPI <- function(url)
+apiCache <- new.env(parent = emptyenv())
+
+# Fetch + parse JSON with a timeout, retries, HTTP status checking and a small
+# in-memory cache. The original version had none of these, so a single NHL API hiccup
+# (HTML error page, 429, timeout) crashed the whole Shiny session with an obscure
+# fromJSON() error. `ttl` is the cache lifetime in seconds (0 disables caching).
+getAPI <- function(url, ttl = 600, retries = 3)
 {
-  response <- GET(url)
-  raw_json <- content(response, "text", encoding = "UTF-8")
-  fromJSON(raw_json)
+  now <- as.numeric(Sys.time())
+  
+  if(ttl > 0 && exists(url, envir = apiCache, inherits = FALSE))
+  {
+    hit <- get(url, envir = apiCache, inherits = FALSE)
+    
+    if(now - hit$time < ttl)
+    {
+      return(hit$value)
+    }
+  }
+  
+  lastError <- NULL
+  
+  for(attempt in seq_len(retries))
+  {
+    result <- tryCatch({
+      response <- GET(url, timeout(20), user_agent("NHL-Game-Simulator (shinyapps.io)"))
+      stop_for_status(response)
+      fromJSON(content(response, "text", encoding = "UTF-8"))
+    }, error = function(e) e)
+    
+    if(!inherits(result, "error"))
+    {
+      if(ttl > 0)
+      {
+        assign(url, list(time = now, value = result), envir = apiCache)
+      }
+      
+      return(result)
+    }
+    
+    lastError <- result
+    Sys.sleep(attempt * 0.5)
+  }
+  
+  stop("NHL data request failed after ", retries, " attempts: ", url, " (", conditionMessage(lastError), ")")
+}
+
+# ============================================================
+# Season Helpers
+# ============================================================
+# The original code hard-coded 20252026 / 20242025. Once the 2026-27 season started,
+# the app silently kept using last season's rosters and stats as "current".
+
+seasonIdForDate <- function(date = Sys.time())
+{
+  eastern <- as.POSIXlt(date, tz = "America/New_York")
+  year <- eastern$year + 1900
+  month <- eastern$mon + 1
+  startYear <- if(month >= 7) year else year - 1
+  
+  paste0(startYear, startYear + 1)
+}
+
+previousSeasonId <- function(seasonId)
+{
+  startYear <- as.integer(substr(seasonId, 1, 4)) - 1
+  
+  paste0(startYear, startYear + 1)
+}
+
+thisSeasonId <- seasonIdForDate()
+lastSeasonId <- previousSeasonId(thisSeasonId)
+
+# Regular-season club stats. Falls back to the previous season when the new season has
+# no skaters yet (July through the first days of October).
+getClubStats <- function(teamABV)
+{
+  stats <- getAPI(paste0("https://api-web.nhle.com/v1/club-stats/", teamABV, "/", thisSeasonId, "/2"))
+  
+  if(is.null(stats$skaters) || NROW(stats$skaters) == 0)
+  {
+    stats <- getAPI(paste0("https://api-web.nhle.com/v1/club-stats/", teamABV, "/", lastSeasonId, "/2"))
+  }
+  
+  stats
+}
+
+# api.nhle.com/stats caps every response at 100 rows and ignores `limit=-1`, so the
+# original single request only ever returned 100 players. Page through all of them.
+getAllSkaterSummary <- function(seasonId)
+{
+  base <- paste0(
+    "https://api.nhle.com/stats/rest/en/skater/summary?sort=playerId",
+    "&cayenneExp=seasonId=", seasonId, "%20and%20gameTypeId=2"
+  )
+  
+  pages <- list()
+  start <- 0
+  total <- Inf
+  
+  while(start < total)
+  {
+    page <- getAPI(paste0(base, "&limit=100&start=", start), ttl = 6 * 3600)
+    
+    if(NROW(page$data) == 0)
+    {
+      break
+    }
+    
+    pages[[length(pages) + 1]] <- page$data
+    total <- page$total
+    start <- start + 100
+  }
+  
+  list(data = dplyr::bind_rows(pages))
 }
 
 # ============================================================
@@ -163,7 +273,83 @@ normalWithGoalieFromTeamData <- function(teamData, minDSI, maxDSI, goalieName)
   normalizeDSI(dsi, minDSI, maxDSI)
 }
 
-setUp <- function()
+setUpCache <- new.env(parent = emptyenv())
+
+# setUp() makes ~35 HTTP calls. The original ran it again on every single simulation;
+# the result is now reused for an hour.
+setUp <- function(maxAgeSeconds = 3600)
+{
+  if(!is.null(setUpCache$value) && as.numeric(Sys.time()) - setUpCache$time < maxAgeSeconds)
+  {
+    return(setUpCache$value)
+  }
+  
+  value <- buildSetUp()
+  setUpCache$value <- value
+  setUpCache$time <- as.numeric(Sys.time())
+  value
+}
+
+# Last names are not unique (Tkachuk, Aho, ...). Compare last name + first initial.
+playerKey <- function(first, last)
+{
+  clean <- function(x)
+  {
+    x <- iconv(as.character(x), to = "ASCII//TRANSLIT")
+    x[is.na(x)] <- ""
+    tolower(gsub("[^A-Za-z]", "", x))
+  }
+  
+  paste0(clean(last), "|", substr(clean(first), 1, 1))
+}
+
+injuredPlayerKeys <- function(inj)
+{
+  keys <- character(0)
+  
+  if(is.null(inj$injuries))
+  {
+    return(keys)
+  }
+  
+  for(t in seq_len(nrow(inj$injuries)))
+  {
+    injuryTable <- inj$injuries$injuries[[t]]
+    
+    if(is.null(injuryTable) || NROW(injuryTable) == 0)
+    {
+      next
+    }
+    
+    keys <- c(keys, playerKey(injuryTable$athlete$firstName, injuryTable$athlete$lastName))
+  }
+  
+  unique(keys)
+}
+
+# Active franchises from the current standings (so expansion/relocation needs no code
+# change). Falls back to the original hard-coded team-id rules if the call fails.
+activeTeamCodes <- function(teamsData)
+{
+  fromStandings <- tryCatch({
+    standings <- getAPI("https://api-web.nhle.com/v1/standings/now", ttl = 6 * 3600)$standings
+    codes <- standings$teamAbbrev$default
+    
+    if(length(codes) >= 30) codes else NULL
+  }, error = function(e) NULL)
+  
+  if(!is.null(fromStandings))
+  {
+    return(fromStandings)
+  }
+  
+  keep <- ((teamsData$id < 31) & (teamsData$id != 11) & (teamsData$id != 27)) |
+    teamsData$id %in% c(52, 54, 55, 59)
+  
+  teamsData$triCode[keep]
+}
+
+buildSetUp <- function()
 {
   thisYearWeight <- 0.7
   lastYearWeight <- 1 - thisYearWeight
@@ -171,35 +357,27 @@ setUp <- function()
   goalValue <- 0.6
   
   teamsData <- getAPI("https://api.nhle.com/stats/rest/en/team")$data
-  lastYear <- getAPI("https://api.nhle.com/stats/rest/en/skater/summary?limit=-1&start=17&sort=points&cayenneExp=seasonId=20242025")
-  inj <- getAPI("https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/injuries")
+  lastYear <- getAllSkaterSummary(lastSeasonId)
+  inj <- getAPI("https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/injuries", ttl = 900)
   
   maxDSI <- 0
   minDSI <- 100
   
-  for(x in 1:nrow(teamsData))
+  for(teamABV in activeTeamCodes(teamsData))
   {
-    if(((teamsData$id[x] < 31) && (teamsData$id[x] != 11) && (teamsData$id[x] != 27)) || 
-       (teamsData$id[x] == 52) || 
-       (teamsData$id[x] == 54) || 
-       (teamsData$id[x] == 55) || 
-       (teamsData$id[x] == 59))
+    team <- getClubStats(teamABV)
+    
+    dsi <- calculateDSIFromGoalies(team$goalies)
+    
+    if(!is.na(dsi))
     {
-      teamABV <- teamsData$triCode[x]
-      team <- getAPI(paste0("https://api-web.nhle.com/v1/club-stats/", teamABV, "/20252026/2"))
-      
-      dsi <- calculateDSIFromGoalies(team$goalies)
-      
-      if(!is.na(dsi))
+      if(dsi > maxDSI)
       {
-        if(dsi > maxDSI)
-        {
-          maxDSI <- dsi
-        }
-        if(dsi < minDSI)
-        {
-          minDSI <- dsi
-        }
+        maxDSI <- dsi
+      }
+      if(dsi < minDSI)
+      {
+        minDSI <- dsi
       }
     }
   }
@@ -212,45 +390,22 @@ setUp <- function()
     teams = teamsData,
     lastYear = lastYear,
     inj = inj,
+    injuredKeys = injuredPlayerKeys(inj),
     minDSI = minDSI,
     maxDSI = maxDSI
   ))
 }
 
-isInjuredPlayer <- function(skaters, p, inj)
+isInjuredPlayer <- function(skaters, p, injuredKeys)
 {
-  if(is.null(inj$injuries))
+  if(length(injuredKeys) == 0)
   {
     return(FALSE)
   }
   
-  skaterLast <- getDefault(skaters, "lastName", p)
+  key <- playerKey(getDefault(skaters, "firstName", p), getDefault(skaters, "lastName", p))
   
-  for(t in 1:nrow(inj$injuries))
-  {
-    injuryTable <- inj$injuries$injuries[[t]]
-    
-    if(is.null(injuryTable) || nrow(injuryTable) == 0)
-    {
-      next
-    }
-    
-    for(i in 1:nrow(injuryTable))
-    {
-      injuredLast <- injuryTable$athlete$lastName[i]
-      
-      if(length(injuredLast) > 0 &&
-         length(skaterLast) > 0 &&
-         !is.na(injuredLast) &&
-         !is.na(skaterLast) &&
-         injuredLast == skaterLast)
-      {
-        return(TRUE)
-      }
-    }
-  }
-  
-  return(FALSE)
+  key %in% injuredKeys
 }
 
 calculateSkaterResults <- function(teamObj, opponentDSI, setup)
@@ -263,7 +418,7 @@ calculateSkaterResults <- function(teamObj, opponentDSI, setup)
   playersExpectedGoalsMin <- setup$playersExpectedGoalsMin
   goalValue <- setup$goalValue
   lastYear <- setup$lastYear
-  inj <- setup$inj
+  injuredKeys <- setup$injuredKeys
   
   allPoints <- list()
   expectedPoints <- list()
@@ -282,7 +437,7 @@ calculateSkaterResults <- function(teamObj, opponentDSI, setup)
   
   for(p in 1:nrow(skaters))
   {
-    injured <- isInjuredPlayer(skaters, p, inj)
+    injured <- isInjuredPlayer(skaters, p, injuredKeys)
     
     if(injured == FALSE)
     {
@@ -291,7 +446,7 @@ calculateSkaterResults <- function(teamObj, opponentDSI, setup)
       
       playerID <- skaters$playerId[p]
       
-      for(z in 1:nrow(lastYear$data))
+      for(z in head(which(lastYear$data$playerId == playerID), 1))
       {
         if(playerID == lastYear$data$playerId[z])
         {
@@ -315,6 +470,11 @@ calculateSkaterResults <- function(teamObj, opponentDSI, setup)
             5
           )
         }
+      }
+      
+      if(is.na(pxG) || !is.finite(pxG))
+      {
+        pxG <- 0
       }
       
       if(pxG == 0 && skaters$gamesPlayed[p] > 0)
@@ -452,7 +612,7 @@ jerseySlot <- function(id, positionLabel)
 
 rosterPlayerTable <- function(teamABV, position)
 {
-  team <- getAPI(paste0("https://api-web.nhle.com/v1/club-stats/", teamABV, "/20252026/2"))
+  team <- getClubStats(teamABV)
   
   if(position == "goalie")
   {
@@ -513,7 +673,7 @@ buildCustomTeamData <- function(customRoster)
       next
     }
     
-    sourceTeam <- getAPI(paste0("https://api-web.nhle.com/v1/club-stats/", playerInfo$teamABV, "/20252026/2"))
+    sourceTeam <- getClubStats(playerInfo$teamABV)
     
     if(playerInfo$position == "goalie")
     {
@@ -561,7 +721,7 @@ getTeamObject <- function(teamName, customRosterList)
     ))
   }
   
-  teamData <- getAPI(paste0("https://api-web.nhle.com/v1/club-stats/", teamName, "/20252026/2"))
+  teamData <- getClubStats(teamName)
   
   return(list(
     name = teamName,
@@ -1014,7 +1174,7 @@ server <- function(input, output, session) {
       return()
     }
     
-    homeTeam <- getAPI(paste0("https://api-web.nhle.com/v1/club-stats/", input$home_team, "/20252026/2"))$goalies
+    homeTeam <- getClubStats(input$home_team)$goalies
     homeGoalies <- playerNamesFromDF(homeTeam)
     updateSelectInput(session, "home_goalie", choices = c("None", homeGoalies), selected = "None")
   })
@@ -1044,7 +1204,7 @@ server <- function(input, output, session) {
       return()
     }
     
-    awayTeam <- getAPI(paste0("https://api-web.nhle.com/v1/club-stats/", input$away_team, "/20252026/2"))$goalies
+    awayTeam <- getClubStats(input$away_team)$goalies
     awayGoalies <- playerNamesFromDF(awayTeam)
     updateSelectInput(session, "away_goalie", choices = c("None", awayGoalies), selected = "None")
   })
