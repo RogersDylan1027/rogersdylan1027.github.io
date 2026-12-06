@@ -4,7 +4,10 @@
   const HISTORY_URL = "/All%20Results.json";
   const TODAY_URL = "/Game%20Results.json";
   const PICKS_STORAGE_KEY = "nhlAnalyticsModelPicks:v1";
-  const GOAL_VALUE = 0.6;
+  // Goals per unit of the old printed "Expected difference" (xG / 0.6). Only a fallback now: the margin is read from the projected score.
+  const LEGACY_GOAL_VALUE = 0.6;
+  // Same cut as otwWinPctThreshold in NHL-Predictions (Set Up.R): a favourite under 52.5% is a toss-up (the model tags it "(OTW)").
+  const TOSS_UP_WIN_PCT = 0.525;
   const $ = id => document.getElementById(id);
   const state = { history: [], games: [], today: [], filtered: [], shown: 100, loadedAt: null, isAdmin: false, selectedPicks: new Map(), selectedSeason: "", pickHistory: [], openPlayerPanels: new Set() };
   const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
@@ -59,8 +62,10 @@
   function escapeReg(value){ return String(value||"").replace(/[-/\\^$*+?.()|[\]{}]/g,"\\$&"); }
   function parseOutcome(text, home, away) {
     const raw = typeof text === "string" ? text : "";
-    const overtimeWin = /\(OTW\)/i.test(raw.split(",")[0]||"");
-    const winner = raw.includes(",") ? raw.split(",")[0].trim().replace(/\s*\(OTW\)\s*/i,"") : "";
+    const overtimeWin = /\(OTW\)/i.test(raw.split(",")[0]||"") || /^The .* game is expected to go into overtime/i.test(raw);
+    // Old files could hold an exact-tie sentence ("The A v B game is expected to go into overtime ...") with no picked team.
+    const noPick = /^The .* game is expected to go into overtime/i.test(raw);
+    const winner = raw.includes(",") && !noPick ? raw.split(",")[0].trim().replace(/\s*\(OTW\)\s*/i,"") : "";
     const diff = raw.match(/Expected difference:\s*([-+]?\d*\.?\d+)/i);
     const first = raw.match(new RegExp(escapeReg(home)+":\\s*([-+]?\\d*\\.?\\d+)\\s*v\\s*"+escapeReg(away)+":\\s*([-+]?\\d*\\.?\\d+)","i"));
     // Shown (projected) goals, the second "(HOME: x v AWAY: y)" group: what the model prints as the game score.
@@ -524,9 +529,22 @@
   }
   function teamVars(prefix,abv){const t=teamInfo(abv);return '--'+prefix+':'+t.color+';--'+prefix+'-dark:'+t.dark+';';}
   // Honest labels for the stated win chance; the calibration panel shows these numbers run hot, so nothing under 55% is called a pick "lean".
+  // A game the model tags "(OTW)" is a toss-up whatever its number (new files tag exactly the favourites under TOSS_UP_WIN_PCT).
+  function gameTier(g,p){
+    const t=confidenceTier(p);
+    return g.outcome.overtimeWin&&Number.isFinite(p)?{label:"Toss-up",cls:"tier-0"}:t;
+  }
+  // Expected margin in goals for the picked team, from the same projected score shown beside it (never negative).
+  // Falls back to the printed "Expected difference" (old xG scale) only when a row has no projected score.
+  function expectedMargin(g){
+    const o=g.outcome,pickHome=o.winner===g.home,pickAway=o.winner===g.away;
+    if((pickHome||pickAway)&&Number.isFinite(o.homeShown)&&Number.isFinite(o.awayShown))return Math.max(0,pickHome?o.homeShown-o.awayShown:o.awayShown-o.homeShown);
+    return Number.isFinite(o.expectedDifference)?Math.max(0,o.expectedDifference/LEGACY_GOAL_VALUE):null;
+  }
   function confidenceTier(p){
     if(!Number.isFinite(p))return{label:"No forecast",cls:"tier-none"};
-    if(p<.55)return{label:"Toss-up",cls:"tier-0"};
+    if(p<TOSS_UP_WIN_PCT)return{label:"Toss-up",cls:"tier-0"};
+    if(p<.55)return{label:"Slight edge",cls:"tier-0"};
     if(p<.62)return{label:"Lean",cls:"tier-1"};
     if(p<.70)return{label:"Solid",cls:"tier-2"};
     return{label:"Strong",cls:"tier-3"};
@@ -584,13 +602,13 @@
   }
   function todayCard(g,index){
     const away=g.outcome.awayWinPct,home=g.outcome.homeWinPct,winnerPct=g.outcome.winner===g.home?home:g.outcome.winner===g.away?away:null;
-    const tier=confidenceTier(winnerPct),status=gameStatus(g),start=formatStartTimeForViewer(g.startingTime,g.gameDate||"");
+    const tier=gameTier(g,winnerPct),status=gameStatus(g),start=formatStartTimeForViewer(g.startingTime,g.gameDate||"");
     const hasBar=Number.isFinite(away)&&Number.isFinite(home)&&away+home>0,awayW=hasBar?away/(away+home)*100:50;
     const barLabel=hasBar?"Win chance: "+g.away+" "+Math.round(away*100)+"%, "+g.home+" "+Math.round(home*100)+"%":"No win chance stored";
     const projected=Number.isFinite(g.outcome.awayShown)&&Number.isFinite(g.outcome.homeShown)?esc(g.away)+' <b>'+g.outcome.awayShown.toFixed(1)+'</b> – <b>'+g.outcome.homeShown.toFixed(1)+'</b> '+esc(g.home):"—";
-    const diff=Number.isFinite(g.outcome.expectedDifference)?fixed(g.outcome.expectedDifference/GOAL_VALUE,2)+" goals":"—";
+    const margin=expectedMargin(g),diff=Number.isFinite(margin)?fixed(margin,2)+" goals":"—";
     return '<article class="game-card gc" style="'+teamVars("away",g.away)+teamVars("home",g.home)+'" aria-label="'+esc(g.away+" at "+g.home)+'">'+
-      '<header class="gc-top"><span class="gc-time">'+esc(start)+'</span><span class="gc-status '+status.cls+'">'+esc(status.label)+'</span>'+(g.outcome.winner?'<span class="tier '+tier.cls+'">'+esc(tier.label)+(g.outcome.overtimeWin?" · OT":"")+'</span>':'')+'</header>'+
+      '<header class="gc-top"><span class="gc-time">'+esc(start)+'</span><span class="gc-status '+status.cls+'">'+esc(status.label)+'</span>'+(g.outcome.winner?'<span class="tier '+tier.cls+'">'+esc(tier.label)+(g.outcome.overtimeWin?" · may go to OT":"")+'</span>':'')+'</header>'+
       '<div class="gc-teams">'+teamRow(g,"away")+teamRow(g,"home")+'</div>'+
       '<div class="winbar'+(hasBar?"":" empty")+'" role="img" aria-label="'+esc(barLabel)+'"><span class="wb-away" style="width:'+awayW.toFixed(1)+'%"></span><span class="wb-home" style="width:'+(100-awayW).toFixed(1)+'%"></span></div>'+
       '<dl class="gc-facts"><div><dt>Projected score</dt><dd>'+projected+'</dd></div><div><dt>Expected margin</dt><dd>'+esc(diff)+'</dd></div><div><dt>Last model run</dt><dd>'+esc(formatStartTimeForViewer(g.timeLastRun,g.gameDate||""))+'</dd></div></dl>'+
@@ -632,7 +650,7 @@
       const gameSummary=scoredBettingSummary([g]);
       const accuracyMeta=gameSummary.total?gameSummary.correct+' / '+gameSummary.total+' · '+pct(gameSummary.accuracy):'No scored picks';
       const confidence=g.outcome.winner===g.home?g.outcome.homeWinPct:g.outcome.winner===g.away?g.outcome.awayWinPct:null;
-      const prediction=(g.outcome.winner||"Unavailable")+(g.outcome.overtimeWin?" — Overtime Win":"")+(Number.isFinite(confidence)?" · "+pct(confidence):"");
+      const prediction=(g.outcome.winner||"Unavailable")+(g.outcome.overtimeWin?" — Toss-up, may go to OT":"")+(Number.isFinite(confidence)?" · "+pct(confidence):"");
       const scorers=[...g.awayScorersList,...g.homeScorersList].map(expectedScorerDisplayName).filter(Boolean);
       const picks=(g.bets||[]).map((pick,index)=>{
         const result=bettingPickResultLabel(g.correctBettingResults[index]);

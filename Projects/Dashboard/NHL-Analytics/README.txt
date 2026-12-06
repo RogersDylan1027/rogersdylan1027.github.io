@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.4.0
+0.4.1
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -480,3 +480,21 @@ Overview | Today | Games | Betting | Roster Simulation
 Main Admin navigation
 Overview | Today | Games | Betting | Roster Simulation | Model Diagnostics
 
+Version 0.4.1: Toss-up And Expected Margin Fix
+
+Makes the prediction card agree with the model's pick. A game the model tags "(OTW)", or whose favourite is under 52.5%, is labeled Toss-up, and the Expected margin is read from the same projected score shown beside it, so it can no longer be negative for the picked team.
+
+VERSION 0.4.1 CHANGES
+=====================
+- Toss-up: a favourite under 52.5% (TOSS_UP_WIN_PCT, the same cut the model uses for its "(OTW)" tag in
+  NHL-Predictions) or any game carrying the "(OTW)" tag. The card says "Toss-up · may go to OT"; the Games
+  history says "Toss-up, may go to OT" instead of "Overtime Win". The tag no longer claims an overtime win.
+- New label "Slight edge" for favourites from 52.5% to 55% (these were all "Toss-up" in 0.4.0).
+- Expected margin = the picked team's projected goals minus the other team's, never below 0. The old
+  value divided the printed "Expected difference" by 0.6, but the model prints goals with 0.32 and could
+  print a negative number for a picked team (MTL v FLA, 2026-12-05: -0.18 goals at 50.01%). The old
+  value is only a fallback for a row with no projected score.
+- A stored line that is the old "The A v B game is expected to go into overtime..." sentence no longer
+  shows that sentence as the winner; it shows "No forecast" with the overtime flag.
+- Works with the old and the new Game Results.json (the line format did not change). No Overview, Betting or
+  simulation changes.
