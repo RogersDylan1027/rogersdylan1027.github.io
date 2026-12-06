@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06T09:36:53-05:00",
+ "generated": "2026-12-06T13:01:00-05:00",
  "otwThreshold": 0.525,
  "pickMin": 0.668,
  "limits": [
@@ -20,7 +20,7 @@
    "accuracy": 0.5894,
    "brier": 0.2404,
    "logLoss": 0.6736,
-   "bytes": 86286
+   "bytes": 117760
   },
   {
    "season": "20142015",
@@ -31,7 +31,7 @@
    "accuracy": 0.5858,
    "brier": 0.2369,
    "logLoss": 0.666,
-   "bytes": 84811
+   "bytes": 111690
   },
   {
    "season": "20152016",
@@ -42,7 +42,7 @@
    "accuracy": 0.578,
    "brier": 0.2428,
    "logLoss": 0.6785,
-   "bytes": 85721
+   "bytes": 109576
   },
   {
    "season": "20162017",
@@ -53,7 +53,7 @@
    "accuracy": 0.5911,
    "brier": 0.2376,
    "logLoss": 0.6679,
-   "bytes": 84074
+   "bytes": 109911
   },
   {
    "season": "20172018",
@@ -64,7 +64,7 @@
    "accuracy": 0.5942,
    "brier": 0.2394,
    "logLoss": 0.6717,
-   "bytes": 88670
+   "bytes": 134672
   },
   {
    "season": "20182019",
@@ -75,7 +75,7 @@
    "accuracy": 0.5885,
    "brier": 0.2404,
    "logLoss": 0.6737,
-   "bytes": 97352
+   "bytes": 169555
   },
   {
    "season": "20192020",
@@ -86,7 +86,7 @@
    "accuracy": 0.5628,
    "brier": 0.2431,
    "logLoss": 0.6788,
-   "bytes": 88244
+   "bytes": 143665
   },
   {
    "season": "20202021",
@@ -97,7 +97,7 @@
    "accuracy": 0.6129,
    "brier": 0.2308,
    "logLoss": 0.6536,
-   "bytes": 68401
+   "bytes": 105552
   },
   {
    "season": "20212022",
@@ -108,7 +108,7 @@
    "accuracy": 0.6377,
    "brier": 0.2252,
    "logLoss": 0.6419,
-   "bytes": 106554
+   "bytes": 182009
   },
   {
    "season": "20222023",
@@ -119,7 +119,7 @@
    "accuracy": 0.6227,
    "brier": 0.2298,
    "logLoss": 0.6512,
-   "bytes": 114641
+   "bytes": 225347
   },
   {
    "season": "20232024",
@@ -130,7 +130,7 @@
    "accuracy": 0.6059,
    "brier": 0.2326,
    "logLoss": 0.6567,
-   "bytes": 116743
+   "bytes": 217384
   },
   {
    "season": "20242025",
@@ -141,7 +141,7 @@
    "accuracy": 0.585,
    "brier": 0.2357,
    "logLoss": 0.6637,
-   "bytes": 108187
+   "bytes": 190852
   },
   {
    "season": "20252026",
@@ -152,18 +152,18 @@
    "accuracy": 0.5412,
    "brier": 0.2465,
    "logLoss": 0.6864,
-   "bytes": 108683
+   "bytes": 199030
   },
   {
    "season": "20262027",
    "label": "2026-27",
-   "games": 463,
+   "games": 475,
    "first": "2026-09-29",
-   "last": "2026-12-04",
-   "accuracy": 0.6156,
-   "brier": 0.2345,
-   "logLoss": 0.6614,
-   "bytes": 40442
+   "last": "2026-12-05",
+   "accuracy": 0.6211,
+   "brier": 0.2331,
+   "logLoss": 0.6583,
+   "bytes": 71189
   }
  ]
 }

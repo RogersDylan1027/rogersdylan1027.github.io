@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.6.2
+0.6.3
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -670,3 +670,31 @@ VERSION 0.6.2 CHANGES
 - Season and month selectors still filter the page.
 - Official final scores on Games / Pick Results (from data/results/) and the rest of the dashboard
   (Today, Games, Playoff Odds, Betting, Roster, Model Diagnostics) are unchanged.
+
+Version 0.6.3: Adjustable +1 Point Pick Cut-off
+
+The Overview "+1 Point Picks" card used a hard-coded 66.8% chance cut. The default is now 68%, and each
+visitor can save their own cut-off (60% to 90%, one decimal) in a box above the card.
+
+VERSION 0.6.3 CHANGES
+=====================
+- Default cut-off 68%. Chosen by sweeping the cut from 50% to 90% over every replayed player-game
+  (2013-14 to 2026-12-05, 554,358 skater games, base rate of a 1+ point game 34.3%). Accuracy rises with
+  every step up and picks fall, so hits, net hits and hits above base all peak at the lowest cut; the choice
+  is the knee of accuracy vs volume, the peak of (accuracy - 50%) x ln(picks). That peak is 67.8%; a day-level
+  bootstrap puts the median optimum at 68.0% (middle half 67.8% to 69.5%), so the round 68% is used.
+  At 68%: 2,336 of 3,010 picks hit (77.6%) vs 3,014 of 3,964 at 67% and 3,898 of 5,211 at 66%.
+  Re-run with replay/sweep_pick_cut.py in NHL-Predictions.
+- Save stores the value in this browser (localStorage key nhlAnalytics.plusOnePointCutoff). It stays until a
+  different value is saved or Reset to default is pressed. Out-of-range or non-numeric input is refused with a
+  message and nothing is saved. Typing alone changes nothing until Save (or Enter).
+- The card, its "chance >= X%" caption, the "+1 point picks" column of the Season by Season / Month by Month
+  table, the "How These Numbers Are Made" note, and the +1 Point pick chips in Pick Results all follow the
+  active value. Player Brier, log loss, calibration and player games do not depend on it.
+- Data: each data/replay/season-*.json gains pointBins (per game day, flat [chance x1000, games, hits] triples
+  for chances of 60% and up), pointFloor, and playerPicks now lists every skater at 60% and up instead of 66.8%
+  and up. A cut is "chance rounded to 0.1% is at least X". The stored pointDays picks/hits (66.8%) are kept as
+  the fallback for a file without pointBins. Written by replay/replay.py; replay/refresh_replay.sh output
+  matches the previous files for every field except these.
+- The live model's own cut (pointPickChanceMin 0.668 in Set Up.R) and everything outside the Overview tab are
+  unchanged. No MoneyPuck data.
