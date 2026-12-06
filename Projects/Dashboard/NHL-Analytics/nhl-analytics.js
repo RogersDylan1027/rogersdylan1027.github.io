@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const VERSION = "0.5.3";
+  const VERSION = "0.5.4";
   const HISTORY_URL = "/All%20Results.json";
   const TODAY_URL = "/Game%20Results.json";
   const PICKS_STORAGE_KEY = "nhlAnalyticsModelPicks:v1";
@@ -754,7 +754,7 @@
     $("ovMonths").innerHTML = monthTable(data.rows, data.pointDays || [], mode, bySeason);
     const limits = OV.index?.limits || [];
     $("ovMethod").innerHTML = mode === "replay"
-      ? '<p>Each season is predicted with coefficients refit on earlier seasons only, and every input (Elo, shot share, goalie save %, rest, rolling player rates) uses games before that date. Current main rules: pick the higher win % (home at exactly 50%), toss-up when the favourite is under 52.5%, probabilities clipped at 0.1% / 99.9%, +1 point pick at a 66.8% chance.</p><p><strong>Known limits</strong></p><ul>' + limits.map(l => '<li>' + esc(l) + '</li>').join("") + '</ul><p class="panel-note">Generated ' + esc(OV.index?.generated || "") + ' by replay/refresh_replay.sh in NHL-Predictions.</p>'
+      ? '<p>Each season is predicted with coefficients refit on earlier seasons only, and every input (Elo, shot share, goalie save %, rest, rolling player rates) uses games before that date. Current main rules: no home ice at neutral-site games (the 2020 bubble, Global Series and outdoor games the NHL flags neutral), pick the higher win % (home at exactly 50%), toss-up when the favourite is under 52.5%, probabilities clipped at 0.1% / 99.9%, +1 point pick at a 66.8% chance.</p><p><strong>Known limits</strong></p><ul>' + limits.map(l => '<li>' + esc(l) + '</li>').join("") + '</ul><p class="panel-note">Generated ' + esc(OV.index?.generated || "") + ' by replay/refresh_replay.sh in NHL-Predictions.</p>'
       : '<p>Every number here is recomputed from the raw rows in All Results.json, not its stored summary. The moneyline pick and win % are the ones published before the game; the result is the official final score from api-web.nhle.com (regular season only; preseason games are listed but never scored), matching dates within a day because a few runs were filed under the next day. Player picks are the expected scorers each row listed next to the moneyline (published until March 2026; since then the rows carry the moneyline only), scored with the stored result. The replay’s +1 point picks use the current 66.8% chance cut instead, so the two player records are not the same set of picks. Before December 1, 2026 the live model ran with the 100-row stats cap, a hard-coded season and silent fallbacks, so its record there reflects those bugs.</p>';
   }
   async function renderOverview() {

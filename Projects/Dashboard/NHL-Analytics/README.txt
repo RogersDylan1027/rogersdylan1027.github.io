@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.5.3
+0.5.4
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -591,3 +591,19 @@ VERSION 0.5.3 CHANGES
 - The dashboard applies the same rule to already-published rows (Today, Games history, expected margin),
   including averaging scores that contradict the pick, and displays projected scores to two decimals.
   Official finals and shootout scoring are unchanged.
+
+Version 0.5.4: Neutral Sites, First Games, Postseason Model
+
+The current-model replay now matches the postseason-ready model in NHL-Predictions (PR #37). The replay files under
+data/replay/ were regenerated; nothing else on the dashboard changes.
+
+VERSION 0.5.4 CHANGES
+=====================
+- No home ice at neutral-site games: every game the NHL schedule API flags neutralSite (the 2020 bubble, regular-season
+  Global Series and outdoor games). Neutral games also stay out of the coefficient refits.
+- A team's first game of the season (and first playoff game) uses its top 12 forwards and 6 defencemen by ice time over its
+  last 5 games, so opening night no longer uses last season's final lineup.
+- Per season file: generated, coefficients, limits, games, pointDays and playerPicks change. The median change in a game's home
+  win % is 0.04 to 0.09 points; 6 to 17 games per season move by more than one point (opening games and neutral games mostly);
+  2 to 10 picks per season flip; no games added or dropped. Regular-season Brier moves from 0.23699 to 0.23696.
+- The replay still covers the regular season only (playoff games are evaluated in the playoff analysis, not shown here).
