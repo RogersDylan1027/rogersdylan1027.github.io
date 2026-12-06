@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.3.14
+0.3.15
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -290,6 +290,18 @@ VERSION 0.3.14 CHANGES
 - Betting charts continue to use the signed-in user's full selected-pick history.
 - Recent Windows, grouped betting history, expandable Games, Expected Shots,
   overtime-win display, and existing bet tracking remain unchanged.
+
+Version 0.3.15: Reliability, Accessibility & Model Calibration
+
+Revalidates data instead of re-downloading the 3.7 MB history file, sizes charts to their container (readable on phones), adds tab/ARIA/keyboard accessibility, and adds an admin Moneyline Calibration panel (hit rate vs claimed confidence, Brier score, log loss).
+
+VERSION 0.3.15 CHANGES
+======================
+- Data fetches use cache:"no-cache" (ETag revalidation) instead of ?t= + no-store.
+- Charts are drawn at container width and redrawn on resize and tab switch.
+- Charts have aria-label summaries; tabs use tablist/tab/tabpanel roles with arrow-key navigation.
+- Status message is an aria-live region; visible focus outlines added.
+- Model Diagnostics adds Moneyline Calibration.
 
 PURPOSE
 =======

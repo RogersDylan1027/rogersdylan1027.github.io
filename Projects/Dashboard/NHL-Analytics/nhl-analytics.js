@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const VERSION = "0.3.14";
+  const VERSION = "0.3.15";
   const HISTORY_URL = "/All%20Results.json";
   const TODAY_URL = "/Game%20Results.json";
   const PICKS_STORAGE_KEY = "nhlAnalyticsModelPicks:v1";
@@ -310,7 +310,9 @@
     frame.addEventListener("load", () => loading.classList.add("hidden"));
   }
 
-  async function fetchJson(url) { const response=await fetch(url+"?t="+Date.now(),{cache:"no-store"}); if(!response.ok) throw new Error(response.status+" "+response.statusText); return response.json(); }
+  // "no-cache" = always revalidate (ETag / If-Modified-Since) but reuse the body on a 304. The old
+  // "?t=" + "no-store" combination re-downloaded the full 3.7 MB All Results.json on every load and Refresh.
+  async function fetchJson(url) { const response=await fetch(url,{cache:"no-cache"}); if(!response.ok) throw new Error(response.status+" "+response.statusText); return response.json(); }
   async function loadData() {
     $("refreshBtn").disabled=true; setStatus("Loading NHL prediction data…","");
     const [historyResult,todayResult]=await Promise.allSettled([fetchJson(HISTORY_URL),fetchJson(TODAY_URL)]);
@@ -484,8 +486,10 @@
   function lineChart(containerId,series,accessors,yMaxOverride=null,options={}){
     const host=$(containerId),valid=series.filter(row=>accessors.some(a=>Number.isFinite(a.value(row))));
     if(!valid.length){host.innerHTML='<div class="chart-empty">Not enough stored data to draw this chart.</div>';return;}
-    const recent=valid.slice(-60),width=900,height=260,pad={l:options.percentAxis?52:36,r:14,t:16,b:options.dayAxis?36:28},vals=recent.flatMap(r=>accessors.map(a=>a.value(r)).filter(Number.isFinite)),min=Math.min(...vals),max=yMaxOverride??Math.max(...vals),low=yMaxOverride!==null?0:Math.max(0,min-(max-min)*.12),high=yMaxOverride!==null?max:(max===low?low+1:max+(max-low)*.08),x=i=>pad.l+(recent.length===1?0:(i/(recent.length-1))*(width-pad.l-pad.r)),y=v=>pad.t+(high-v)/(high-low)*(height-pad.t-pad.b);
-    let svg='<svg class="chart" viewBox="0 0 '+width+' '+height+'" role="img">';
+    const recent=valid.slice(-60),width=Math.max(300,Math.round(host.clientWidth||900)),height=260,pad={l:options.percentAxis?52:36,r:14,t:16,b:options.dayAxis?36:28},vals=recent.flatMap(r=>accessors.map(a=>a.value(r)).filter(Number.isFinite)),min=Math.min(...vals),max=yMaxOverride??Math.max(...vals),low=yMaxOverride!==null?0:Math.max(0,min-(max-min)*.12),high=yMaxOverride!==null?max:(max===low?low+1:max+(max-low)*.08),x=i=>pad.l+(recent.length===1?0:(i/(recent.length-1))*(width-pad.l-pad.r)),y=v=>pad.t+(high-v)/(high-low)*(height-pad.t-pad.b);
+    const first=recent[0],last=recent[recent.length-1],lead=accessors[0],fmtVal=v=>Number.isFinite(v)?(options.percentAxis?v.toFixed(1)+"%":v.toFixed(3)):"n/a";
+    const summary=lead.label+" chart, "+recent.length+" points"+(first.date&&last.date?" from "+first.date+" to "+last.date:"")+". First value "+fmtVal(lead.value(first))+", latest value "+fmtVal(lead.value(last))+".";
+    let svg='<svg class="chart" viewBox="0 0 '+width+' '+height+'" width="'+width+'" height="'+height+'" role="img" aria-label="'+esc(summary)+'"><title>'+esc(summary)+'</title>';
     [0,.25,.5,.75,1].forEach(t=>{
       const yy=pad.t+t*(height-pad.t-pad.b),value=high-(high-low)*t;
       svg+='<line class="chart-grid" x1="'+pad.l+'" x2="'+(width-pad.r)+'" y1="'+yy+'" y2="'+yy+'"/>';
@@ -562,7 +566,44 @@
   function renderGames(){const seasonGames=seasonFilteredGames();if(!state.filtered.length&&seasonGames.length)state.filtered=[...seasonGames];renderGamesTable();}
   function renderGamesTable(){const shown=state.filtered.slice(0,state.shown);$("gameCountNote").textContent=state.filtered.length.toLocaleString()+" matching games";$("gamesTable").innerHTML=expandableGameHistory(shown);$("loadMoreGames").classList.toggle("hidden",shown.length>=state.filtered.length);}
   function teamAggregates(){const map=new Map();state.games.forEach(g=>{[[g.home,g.homeMSE,g.homeLL],[g.away,g.awayMSE,g.awayLL]].forEach(([team,mse,ll])=>{if(!team||team==="?")return;const r=map.get(team)||{team,games:0,correct:0,total:0,mse:[],ll:[]};r.games++;if(Number.isFinite(g.correct))r.correct+=g.correct;if(Number.isFinite(g.total))r.total+=g.total;if(Number.isFinite(mse))r.mse.push(mse);if(Number.isFinite(ll))r.ll.push(ll);map.set(team,r);});});return[...map.values()].map(r=>({...r,accuracy:r.total?r.correct/r.total:null,mseAvg:avg(r.mse),llAvg:avg(r.ll)})).sort((a,b)=>a.team.localeCompare(b.team));}
+  // Moneyline calibration: does "confidence 62%" actually win ~62% of the time?
+  // Uses only the stored model output (predicted winner + confidence) and the stored moneyline result.
+  function moneylineCalibration(games){
+    const rows=[];
+    (games||[]).forEach(g=>{
+      if(!g.bets.length||!/money\s*line/i.test(g.bets[0]))return;
+      const hit=g.correctBettingResults[0];if(hit!==0&&hit!==1)return;
+      const p=g.outcome.winner===g.home?g.outcome.homeWinPct:g.outcome.winner===g.away?g.outcome.awayWinPct:null;
+      if(!Number.isFinite(p))return;
+      rows.push({p,hit,home:g.outcome.winner===g.home});
+    });
+    const n=rows.length,eps=1e-6;
+    const brier=n?sum(rows.map(r=>(r.p-r.hit)**2))/n:null;
+    const logLoss=n?sum(rows.map(r=>-(r.hit?Math.log(Math.max(r.p,eps)):Math.log(Math.max(1-r.p,eps)))))/n:null;
+    const buckets=[];
+    for(let lo=0.5;lo<0.95;lo+=0.05){
+      const inB=rows.filter(r=>r.p>=lo-1e-9&&(r.p<lo+0.05-1e-9||(lo>0.89&&r.p>=lo)));
+      if(inB.length)buckets.push({lo,n:inB.length,avgConf:sum(inB.map(r=>r.p))/inB.length,winRate:sum(inB.map(r=>r.hit))/inB.length});
+    }
+    return {n,accuracy:n?sum(rows.map(r=>r.hit))/n:null,avgConfidence:n?sum(rows.map(r=>r.p))/n:null,brier,logLoss,homePickShare:n?rows.filter(r=>r.home).length/n:null,buckets};
+  }
+  function renderCalibration(){
+    const host=$("calibrationPanel");if(!host)return;
+    const c=moneylineCalibration(state.games);
+    if(!c.n){host.innerHTML='<div class="empty">Not enough scored moneyline picks to measure calibration.</div>';return;}
+    const verdict=c.brier>0.25?"Brier above 0.250 means these probabilities scored worse than always saying 50/50.":"Brier below 0.250 means these probabilities scored better than always saying 50/50.";
+    host.innerHTML='<div class="metrics">'+
+      metric("Moneyline Picks",c.n.toLocaleString(),"Scored picks with a stored confidence")+
+      metric("Hit Rate vs Confidence",pct(c.accuracy)+" vs "+pct(c.avgConfidence),"Actual vs average claimed confidence")+
+      metric("Brier Score",fixed(c.brier,4),"Coin flip = 0.2500 (lower is better)")+
+      metric("Log Loss",fixed(c.logLoss,4),"Coin flip = 0.6931 (lower is better)")+
+      metric("Home Picks",pct(c.homePickShare),"Share of picks that were the home team")+
+    '</div><p class="panel-note" style="margin:10px 0">'+esc(verdict)+'</p>'+
+    '<div class="table-wrap"><table class="data-table" style="min-width:0"><thead><tr><th>Confidence</th><th>Picks</th><th>Avg claimed</th><th>Actual win rate</th></tr></thead><tbody>'+
+    c.buckets.map(b=>'<tr><td>'+Math.round(b.lo*100)+'–'+Math.round((b.lo+0.05)*100)+'%</td><td>'+b.n+'</td><td>'+pct(b.avgConf)+'</td><td><strong>'+pct(b.winRate)+'</strong></td></tr>').join("")+'</tbody></table></div>';
+  }
   function renderModel(){
+    renderCalibration();
     const mse=state.games.flatMap(g=>[g.homeMSE,g.awayMSE]).filter(Number.isFinite),ll=state.games.flatMap(g=>[g.homeLL,g.awayLL]).filter(Number.isFinite),all=aggregateLineAccuracy(state.games);
     $("modelMetrics").innerHTML=metric("Average MSE",fixed(avg(mse),4),mse.length.toLocaleString()+" team-game values")+metric("Average Log Loss",fixed(avg(ll),4),ll.length.toLocaleString()+" team-game values")+metric("Line Accuracy",pct(all.accuracy),all.correct+" of "+all.total+" lines")+metric("Games With MSE",state.games.filter(g=>Number.isFinite(g.homeMSE)||Number.isFinite(g.awayMSE)).length.toString(),"Historical games")+metric("Games With Log Loss",state.games.filter(g=>Number.isFinite(g.homeLL)||Number.isFinite(g.awayLL)).length.toString(),"Historical games");
     lineChart("modelChart",dailySeries(),[{label:"Average MSE",value:r=>r.mseAvg},{label:"Average Log Loss",value:r=>r.llAvg}]);
@@ -622,7 +663,16 @@
     $("bettingTable").innerHTML=personalPickTable(personalRecords);
   }
   function renderAll(){state.filtered=[...seasonFilteredGames()];renderOverview();renderToday();renderGames();renderBetting();if(state.isAdmin)renderModel();}
-  function switchView(id){if(id==="model"&&!state.isAdmin)id="overview";document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.view===id));history.replaceState(null,"","#"+id);window.scrollTo({top:0,behavior:"smooth"});}
+  function rerenderCharts(id){if(!state.games.length)return;if(id==="overview")renderOverview();else if(id==="betting")renderBetting();else if(id==="model"&&state.isAdmin)renderModel();}
+  function switchView(id){if(id==="model"&&!state.isAdmin)id="overview";document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll(".tab").forEach(b=>{const on=b.dataset.view===id;b.classList.toggle("active",on);b.setAttribute("aria-selected",on?"true":"false");b.tabIndex=on?0:-1;});history.replaceState(null,"","#"+id);rerenderCharts(id);window.scrollTo({top:0,behavior:"smooth"});}
+  let resizeTimer;window.addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>rerenderCharts(document.querySelector(".view.active")?.id),200);});
+  document.querySelector(".tabs")?.addEventListener("keydown",event=>{
+    if(!["ArrowLeft","ArrowRight","Home","End"].includes(event.key))return;
+    const tabs=[...document.querySelectorAll(".tab:not(.hidden)")],at=tabs.indexOf(document.activeElement);if(at<0)return;
+    event.preventDefault();
+    const next=event.key==="Home"?0:event.key==="End"?tabs.length-1:(at+(event.key==="ArrowRight"?1:-1)+tabs.length)%tabs.length;
+    tabs[next].focus();switchView(tabs[next].dataset.view);
+  });
   document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>switchView(btn.dataset.view)));
   $("backBtn").addEventListener("click",()=>location.href="../");$("refreshBtn").addEventListener("click",loadData);
   ["gameSearch","teamFilter","dateFrom","dateTo"].forEach(id=>$(id).addEventListener(id==="gameSearch"?"input":"change",applyGameFilters));
