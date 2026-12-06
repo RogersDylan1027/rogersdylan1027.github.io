@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.6.0
+0.6.1
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -627,3 +627,30 @@ VERSION 0.6.0 CHANGES
 - Caveats: head-to-head and goal-differential tiebreakers are not simulated (ties split at random); overtime and
   shootout rates are the previous season's league rates; 2019-20 counts the 24-team return-to-play field;
   2020-21 is the 56-game four-division season (top 4 per division).
+
+Version 0.6.1: Playoff Standings, Strength of Schedule, and History Says
+
+The Playoff Odds tab now leads with a conference wild-card standings view (automatic
+division berths, then WC1 and WC2, a cut line, then the teams chasing). Division and
+league views are a toggle. Each row has the record, points, points %, pace, regulation
+wins, the gap to the cut line, games in hand, remaining strength of schedule, the
+model's P(playoffs) and a walk-forward "History says" probability, plus clinch (x/y/z/p)
+and elimination (e) markers. On a phone the key columns are team, points, gap, Model %
+and History %; the rest is behind "Show more columns". 2019-20 and 2020-21 use the
+formats those seasons actually used.
+
+VERSION 0.6.1 CHANGES
+=====================
+- Standings are built from games before the chosen date (same walk-forward rule as the odds).
+- Remaining SOS is the average points % of remaining opponents, using their records before
+  that date; rank 1 is the hardest remaining schedule. Pace is the current points % over a
+  full season.
+- History says is a logistic regression of who made the playoffs, fit only on earlier seasons
+  of the same playoff format (points %, gap to the cut line, games remaining, remaining SOS,
+  goal differential per game). 2013-14 has no earlier wild-card season, and 2019-20 / 2020-21
+  are not mixed with the other years. A "teams in a similar spot" line uses those earlier seasons.
+- The accuracy panel compares History says with the model and the baselines on the seasons
+  where History says has a forecast.
+- Data: season files gain wins, regulation wins, remaining games, SOS and History says; plus
+  history-cases.json for the similar-spot line. Written by replay/enrich_standings.py after
+  playoff_odds.py. No MoneyPuck (or other third-party odds) data is included.
