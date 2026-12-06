@@ -1,0 +1,168 @@
+{
+ "generated": "2026-12-05T22:47:05-05:00",
+ "otwThreshold": 0.525,
+ "pickMin": 0.668,
+ "limits": [
+  "Inputs are rebuilt from public box scores (sportsdataverse), not the NHL API feeds the live model reads.",
+  "The goalie in each team's defence term is the one who actually started, known only after the fact (live uses the confirmed starter when one is announced, otherwise the team's goalies).",
+  "Lineups are the skaters who dressed in the team's previous game; injuries and AHL rookie translations are not rebuilt.",
+  "Coefficients are refit each season on earlier seasons only, but model settings (pooling weights, Elo and shot-share settings, the 0.525 and 0.668 cuts) were chosen with data through 2025-26.",
+  "The 1+ point chance is the pick chance (pointChance), not the shown % with line groups, measures and team terms."
+ ],
+ "seasons": [
+  {
+   "season": "20132014",
+   "label": "2013-14",
+   "games": 1212,
+   "first": "2013-10-04",
+   "last": "2014-04-13",
+   "accuracy": 0.5858,
+   "brier": 0.2407,
+   "logLoss": 0.6742,
+   "bytes": 75125
+  },
+  {
+   "season": "20142015",
+   "label": "2014-15",
+   "games": 1213,
+   "first": "2014-10-11",
+   "last": "2015-04-11",
+   "accuracy": 0.5862,
+   "brier": 0.2368,
+   "logLoss": 0.6658,
+   "bytes": 75195
+  },
+  {
+   "season": "20152016",
+   "label": "2015-16",
+   "games": 1211,
+   "first": "2015-10-10",
+   "last": "2016-04-10",
+   "accuracy": 0.5747,
+   "brier": 0.2433,
+   "logLoss": 0.6796,
+   "bytes": 75164
+  },
+  {
+   "season": "20162017",
+   "label": "2016-17",
+   "games": 1212,
+   "first": "2016-10-14",
+   "last": "2017-04-09",
+   "accuracy": 0.5908,
+   "brier": 0.2378,
+   "logLoss": 0.6683,
+   "bytes": 74475
+  },
+  {
+   "season": "20172018",
+   "label": "2017-18",
+   "games": 1252,
+   "first": "2017-10-07",
+   "last": "2018-04-08",
+   "accuracy": 0.5942,
+   "brier": 0.2394,
+   "logLoss": 0.6717,
+   "bytes": 76991
+  },
+  {
+   "season": "20182019",
+   "label": "2018-19",
+   "games": 1254,
+   "first": "2018-10-05",
+   "last": "2019-04-06",
+   "accuracy": 0.5901,
+   "brier": 0.2406,
+   "logLoss": 0.674,
+   "bytes": 77133
+  },
+  {
+   "season": "20192020",
+   "label": "2019-20",
+   "games": 1064,
+   "first": "2019-10-04",
+   "last": "2020-03-11",
+   "accuracy": 0.563,
+   "brier": 0.2431,
+   "logLoss": 0.6789,
+   "bytes": 66126
+  },
+  {
+   "season": "20202021",
+   "label": "2020-21",
+   "games": 851,
+   "first": "2021-01-14",
+   "last": "2021-05-19",
+   "accuracy": 0.6134,
+   "brier": 0.2311,
+   "logLoss": 0.654,
+   "bytes": 53587
+  },
+  {
+   "season": "20212022",
+   "label": "2021-22",
+   "games": 1289,
+   "first": "2021-10-16",
+   "last": "2022-05-01",
+   "accuracy": 0.6393,
+   "brier": 0.2251,
+   "logLoss": 0.6417,
+   "bytes": 80163
+  },
+  {
+   "season": "20222023",
+   "label": "2022-23",
+   "games": 1293,
+   "first": "2022-10-08",
+   "last": "2023-04-14",
+   "accuracy": 0.6218,
+   "brier": 0.2301,
+   "logLoss": 0.6518,
+   "bytes": 78852
+  },
+  {
+   "season": "20232024",
+   "label": "2023-24",
+   "games": 1293,
+   "first": "2023-10-12",
+   "last": "2024-04-18",
+   "accuracy": 0.6017,
+   "brier": 0.2329,
+   "logLoss": 0.6574,
+   "bytes": 79680
+  },
+  {
+   "season": "20242025",
+   "label": "2024-25",
+   "games": 1292,
+   "first": "2024-10-05",
+   "last": "2025-04-17",
+   "accuracy": 0.5859,
+   "brier": 0.2351,
+   "logLoss": 0.6626,
+   "bytes": 78711
+  },
+  {
+   "season": "20252026",
+   "label": "2025-26",
+   "games": 1292,
+   "first": "2025-10-09",
+   "last": "2026-04-16",
+   "accuracy": 0.5395,
+   "brier": 0.2468,
+   "logLoss": 0.6869,
+   "bytes": 77510
+  },
+  {
+   "season": "20262027",
+   "label": "2026-27",
+   "games": 442,
+   "first": "2026-10-01",
+   "last": "2026-12-04",
+   "accuracy": 0.6267,
+   "brier": 0.2331,
+   "logLoss": 0.6584,
+   "bytes": 28447
+  }
+ ]
+}
