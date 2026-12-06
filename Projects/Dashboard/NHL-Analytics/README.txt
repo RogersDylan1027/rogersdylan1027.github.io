@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.4.1
+0.4.2
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -498,3 +498,13 @@ VERSION 0.4.1 CHANGES
   shows that sentence as the winner; it shows "No forecast" with the overtime flag.
 - Works with the old and the new Game Results.json (the line format did not change). No Overview, Betting or
   simulation changes.
+
+Version 0.4.2: Games History Expected Margin Fix
+
+Fixes a crash that prevented NHL Analytics from initializing ("Can't find variable: GOAL_VALUE", seen on iPhone Safari). The Games history Expected Difference now uses the same expectedMargin helper as the Today cards.
+
+VERSION 0.4.2 CHANGES
+=====================
+- Games history Expected Difference uses expectedMargin(): the picked team's projected goals minus the other team's, never below 0. Rows with no projected score still fall back to the printed "Expected difference" divided by LEGACY_GOAL_VALUE (0.6).
+- Removes the leftover GOAL_VALUE identifier from 0.4.1, which was undefined and aborted renderAll() on load (renderAll renders the Games list during initialize).
+- No model, Overview, Betting, or simulation changes.
