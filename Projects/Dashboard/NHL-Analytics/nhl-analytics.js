@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const VERSION = "0.4.0";
+  const VERSION = "0.4.2";
   const HISTORY_URL = "/All%20Results.json";
   const TODAY_URL = "/Game%20Results.json";
   const PICKS_STORAGE_KEY = "nhlAnalyticsModelPicks:v1";
@@ -652,11 +652,12 @@
       const confidence=g.outcome.winner===g.home?g.outcome.homeWinPct:g.outcome.winner===g.away?g.outcome.awayWinPct:null;
       const prediction=(g.outcome.winner||"Unavailable")+(g.outcome.overtimeWin?" — Toss-up, may go to OT":"")+(Number.isFinite(confidence)?" · "+pct(confidence):"");
       const scorers=[...g.awayScorersList,...g.homeScorersList].map(expectedScorerDisplayName).filter(Boolean);
+      const margin=expectedMargin(g),diff=Number.isFinite(margin)?fixed(margin,2)+" goals":"—";
       const picks=(g.bets||[]).map((pick,index)=>{
         const result=bettingPickResultLabel(g.correctBettingResults[index]);
         return '<div class="game-history-pick"><span>'+esc(pick)+'</span><span class="bet-result '+result.className+'">'+esc(result.label)+'</span></div>';
       }).join("")||'<div class="empty">No model betting picks stored for this game.</div>';
-      return '<details class="game-history-item"><summary class="game-history-summary"><div class="game-history-main"><div class="game-history-match"><span class="bet-caret">›</span><span class="mini-match">'+teamLogo(g.away,20)+esc(g.away)+' <span class="at">@</span> '+teamLogo(g.home,20)+esc(g.home)+'</span></div><span class="game-history-date">'+esc(formatDate(g.date))+'</span></div><span class="game-history-meta"><span class="hist-pick">'+(g.outcome.winner?'Pick '+esc(g.outcome.winner)+(Number.isFinite(confidence)?' · '+Math.round(confidence*100)+'%':''):'No prediction')+'</span><span class="hist-result '+(!gameSummary.total?'r-none':gameSummary.correct===gameSummary.total?'r-won':gameSummary.correct===0?'r-lost':'r-split')+'">'+esc(accuracyMeta)+'</span></span></summary><div class="game-history-details"><div class="game-history-block"><h4>Prediction</h4><p>'+esc(prediction)+'</p></div><div class="game-history-block"><h4>Expected Difference</h4><p>'+esc(Number.isFinite(g.outcome.expectedDifference)?fixed(g.outcome.expectedDifference/GOAL_VALUE,2)+" goals":"—")+'</p></div><div class="game-history-block"><h4>Away Goalie</h4><p>'+esc(g.awayGoalie||"Not confirmed")+'</p></div><div class="game-history-block"><h4>Home Goalie</h4><p>'+esc(g.homeGoalie||"Not confirmed")+'</p></div><div class="game-history-block full"><h4>Expected Point Scorers</h4><p>'+esc(scorers.length?scorers.join(", "):"No scorer prediction stored for this game.")+'</p></div><div class="game-history-block full"><h4>Model Betting Picks</h4><div class="game-history-picks">'+picks+'</div></div></div></details>';
+      return '<details class="game-history-item"><summary class="game-history-summary"><div class="game-history-main"><div class="game-history-match"><span class="bet-caret">›</span><span class="mini-match">'+teamLogo(g.away,20)+esc(g.away)+' <span class="at">@</span> '+teamLogo(g.home,20)+esc(g.home)+'</span></div><span class="game-history-date">'+esc(formatDate(g.date))+'</span></div><span class="game-history-meta"><span class="hist-pick">'+(g.outcome.winner?'Pick '+esc(g.outcome.winner)+(Number.isFinite(confidence)?' · '+Math.round(confidence*100)+'%':''):'No prediction')+'</span><span class="hist-result '+(!gameSummary.total?'r-none':gameSummary.correct===gameSummary.total?'r-won':gameSummary.correct===0?'r-lost':'r-split')+'">'+esc(accuracyMeta)+'</span></span></summary><div class="game-history-details"><div class="game-history-block"><h4>Prediction</h4><p>'+esc(prediction)+'</p></div><div class="game-history-block"><h4>Expected Difference</h4><p>'+esc(diff)+'</p></div><div class="game-history-block"><h4>Away Goalie</h4><p>'+esc(g.awayGoalie||"Not confirmed")+'</p></div><div class="game-history-block"><h4>Home Goalie</h4><p>'+esc(g.homeGoalie||"Not confirmed")+'</p></div><div class="game-history-block full"><h4>Expected Point Scorers</h4><p>'+esc(scorers.length?scorers.join(", "):"No scorer prediction stored for this game.")+'</p></div><div class="game-history-block full"><h4>Model Betting Picks</h4><div class="game-history-picks">'+picks+'</div></div></div></details>';
     }).join("")+'</div>';
   }
 
