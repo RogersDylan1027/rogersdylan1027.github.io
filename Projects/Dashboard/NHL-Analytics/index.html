@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>NHL Analytics · Version 0.6.5</title>
-  <meta name="description" content="My Dashboard NHL Analytics · Version 0.6.5 · Playoff odds by date">
+  <title>NHL Analytics · Version 0.6.6</title>
+  <meta name="description" content="My Dashboard NHL Analytics · Version 0.6.6 · Playoff odds by date">
   <meta name="theme-color" content="#f2f5f9" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0b111c" media="(prefers-color-scheme: dark)">
   <script src="../dashboard-config.js?v=0.10.4"></script>
@@ -39,6 +39,13 @@
     .seg{display:inline-flex;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}.seg button{border:0;background:transparent;color:var(--muted);font-weight:700;font-size:13px;padding:8px 12px;border-radius:9px;cursor:pointer;white-space:nowrap}.seg button.active{background:var(--card);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.12)}.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
     .ov-section{margin:4px 0 9px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}.metrics.ov-metrics-4{grid-template-columns:repeat(4,minmax(0,1fr))}.ov-loading{color:var(--muted);font-size:12px;padding-bottom:9px}
     .pick-set{display:flex;align-items:end;gap:9px;flex-wrap:wrap;margin:0 0 11px}.pick-input{display:flex;align-items:center;gap:6px}.pick-input input{width:96px;min-width:0}.pick-input span{color:var(--muted);font-weight:800}.pick-save{background:var(--accent);border-color:var(--accent);color:var(--card)}.secondary:disabled{opacity:.55;cursor:default}.pick-note{flex:1 1 100%;margin:0;color:var(--muted);font-size:12px;line-height:1.4;align-self:center}.pick-note.pick-bad{color:#c0392b;font-weight:700}
+    .pick-conv{flex:1 1 100%;margin:4px 0 0;border:1px solid var(--line);border-radius:12px;background:var(--card2);padding:8px 12px}
+    .pick-conv summary{cursor:pointer;font-weight:800;font-size:13px;color:var(--text)}
+    .pick-conv-note{margin:8px 0 6px;color:var(--muted);font-size:12px;line-height:1.4}
+    .pick-conv-chart{margin:8px 0 10px;min-height:200px}
+    .pick-conv .table-wrap{max-height:320px;overflow:auto}
+    .pick-conv .ov-selected td{font-weight:800}
+
     .ov-table{min-width:0}.ov-table tr.ov-selected td{background:var(--card2)}.link-btn{border:0;background:none;padding:0;color:var(--accent);font-weight:700;cursor:pointer;font-size:inherit}.ov-method p,.ov-method li{font-size:13px;line-height:1.5;color:var(--text)}.ov-method ul{padding-left:18px;margin:6px 0}
     .pk-controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}.pk-list{display:grid;gap:8px}.pk-row{border:1px solid var(--line);border-left:4px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card2);font-size:13px;line-height:1.5}.pk-row.hit{border-left-color:#1a8f4d}.pk-row.miss{border-left-color:#c0392b}
     .pk-main{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;justify-content:space-between}.pk-date{color:var(--muted);font-size:12px;font-weight:700;min-width:84px}.pk-match{font-weight:700;flex:1 1 180px}.pk-win{font-weight:900}.pk-ot{margin-left:6px;color:var(--muted);font-size:11px;font-weight:800}
@@ -143,7 +150,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <button class="back" id="backBtn" type="button" aria-label="Back to Dashboard">Dashboard</button>
-      <div class="brand"><h1>NHL Analytics</h1><p>Version 0.6.5 · Current model Overview</p></div>
+      <div class="brand"><h1>NHL Analytics</h1><p>Version 0.6.6 · Current model Overview</p></div>
       <button class="refresh" id="refreshBtn" type="button" aria-label="Refresh NHL data">Refresh</button>
     </div>
     <div class="nav-wrap"><nav class="tabs" role="tablist" aria-label="NHL Analytics sections">
@@ -169,10 +176,16 @@
       <div class="metrics" id="overviewMetrics"></div>
       <h3 class="ov-section">Player points</h3>
       <div class="pick-set" id="pickSet">
-        <div class="field"><label for="pickInput">Target accuracy for +1 point picks</label><div class="pick-input"><input id="pickInput" type="number" inputmode="decimal" min="68.2" max="91.7" step="0.1" value="77.6" aria-describedby="pickNote"><span aria-hidden="true">%</span></div></div>
+        <div class="field"><label for="pickInput">Target accuracy for +1 point picks</label><div class="pick-input"><input id="pickInput" type="number" inputmode="decimal" min="68.2" max="89.9" step="0.1" value="77.6" aria-describedby="pickNote"><span aria-hidden="true">%</span></div></div>
         <button type="button" id="pickSave" class="secondary pick-save">Save</button>
         <button type="button" id="pickReset" class="secondary">Reset to default (77.6%)</button>
         <p id="pickNote" class="pick-note" role="status" aria-live="polite"></p>
+        <details class="pick-conv" id="pickConv" hidden>
+          <summary>Accuracy ↔ cutoff conversion table</summary>
+          <p class="pick-conv-note">Smoothed all-seasons accuracy versus the chance cut-off, from a 60% floor up to the last cut with at least 50 historical picks. Convert either way by linear interpolation on the smoothed curve. Rows are every 0.5 points of cut-off, plus the active setting.</p>
+          <div id="pickConvChart" class="pick-conv-chart"></div>
+          <div id="pickConvTable" class="table-wrap"></div>
+        </details>
       </div>
       <div class="metrics ov-metrics-4" id="ovPointMetrics"></div>
       <div class="grid-2"><section class="panel"><div class="panel-head"><h3 id="overviewChartTitle">Moneyline Accuracy Over Time</h3><span class="panel-note" id="overviewChartNote">Through each game day, cumulative</span></div><div id="accuracyChart"></div></section><section class="panel"><div class="panel-head"><h3>Moneyline Calibration</h3><span class="panel-note">Pick confidence vs how often it won</span></div><div id="ovCalibration"></div></section></div>
@@ -246,7 +259,7 @@
   </main>
   <footer class="footer">NHL Analytics reads model outputs produced by the NHL-Predictions repository. It does not recalculate or replace the prediction model.</footer>
 </div>
-<script src="./nhl-analytics.js?v=0.6.5"></script>
-<script src="./playoff-odds.js?v=0.6.5"></script>
+<script src="./nhl-analytics.js?v=0.6.6"></script>
+<script src="./playoff-odds.js?v=0.6.6"></script>
 </body>
 </html>

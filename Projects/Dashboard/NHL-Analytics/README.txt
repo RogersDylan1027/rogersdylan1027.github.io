@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.6.5
+0.6.6
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -766,3 +766,30 @@ VERSION 0.6.5 CHANGES
   the input min/max to 0. The range is computed after the data loads.
 - The live model's own cut (pointPickChanceMin 0.668 in Set Up.R) and everything outside the
   Overview tab are unchanged. No MoneyPuck data.
+
+Version 0.6.6: Accuracy And Cut-Off Conversion Table
+
+The Overview +1 point box now converts a target accuracy to a cut-off, and the other way, from a
+precomputed table shipped in data/replay/index.json. The curve is monotonically smoothed so the
+inverse is unique, and an expandable table under the box lets you read either value off the other.
+
+VERSION 0.6.6 CHANGES
+=====================
+- data/replay/index.json now includes accuracyCuts: a 0.1-point grid from 60% up to the last
+  cut-off with at least 50 historical picks, with raw cumulative accuracy, smoothed accuracy,
+  picks, and picks per game. The table is built by replay/accuracy_cutoff_table.py in
+  NHL-Predictions (also hooked into replay.py).
+- Smoothing is weighted isotonic regression (pool-adjacent-violators, weights = pick counts)
+  plus a tiny strictly increasing tilt so the inverse is unique. Conversion both ways uses
+  linear interpolation on the smoothed curve, then the applied cut-off is rounded to 0.1%.
+- The dashboard uses the shipped table (and can rebuild the same smooth from pointCuts if the
+  new field is missing). The reachable target range is the smoothed endpoints (about 68.2% to
+  89.9%), not a raw blip at the top of the curve.
+- The default target stays 77.6%. After smoothing it still maps to 67.975%, which rounds to the
+  68.0% cut-off (smoothed accuracy at 68% is 77.608%).
+- An expandable "Accuracy ↔ cutoff conversion table" under the box lists every 0.5 points of
+  cut-off (plus the active setting if it is off that grid): target accuracy, cut-off, picks per
+  game, and expected full-season and remaining picks. The active row is highlighted. A small
+  chart shows smoothed versus raw accuracy against the cut-off.
+- Replay JSON still loads with ?v=VERSION so a cached older index cannot drop the table.
+
