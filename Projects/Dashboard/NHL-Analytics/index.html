@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>NHL Analytics · Version 0.3.14</title>
-  <meta name="description" content="My Dashboard NHL Analytics · Version 0.3.14 · Daily Accuracy Charts">
+  <title>NHL Analytics · Version 0.4.1</title>
+  <meta name="description" content="My Dashboard NHL Analytics · Version 0.4.1 · Dashboard-Style Roster Simulation &amp; Player Comparison">
   <meta name="theme-color" content="#f4f7fb">
   <script src="../dashboard-config.js?v=0.10.4"></script>
   <script src="../dashboard-auth.js?v=0.10.4" data-dashboard-project="nhl-analytics"></script>
@@ -31,10 +31,12 @@
     .filters{display:flex;align-items:end;gap:9px;flex-wrap:wrap;margin-bottom:13px}.field{display:grid;gap:5px}.field label{color:var(--muted);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}.field input,.field select{height:39px;border:1px solid var(--line);background:#fff;color:var(--text);border-radius:10px;padding:0 11px;min-width:150px}.field.grow{flex:1}.field.grow input{width:100%;min-width:220px}.secondary{height:39px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:0 12px;font-weight:800;color:#45546a}
     .load-more{display:block;margin:14px auto 0;border:1px solid var(--blue);background:#fff;color:var(--blue);border-radius:11px;padding:10px 15px;font-weight:850}.empty{padding:35px 18px;text-align:center;color:var(--muted)}
     .team-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.team-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:15px}.team-card-head{display:flex;align-items:center;justify-content:space-between}.team-card h4{margin:0;font-size:19px}.team-card .big{font-size:22px;font-weight:900}.team-card dl{display:grid;grid-template-columns:1fr auto;gap:7px 12px;margin:12px 0 0;font-size:11px}.team-card dt{color:var(--muted)}.team-card dd{margin:0;font-weight:800}
-    .roster-panel{padding:0;overflow:hidden;min-height:760px;position:relative}.roster-frame{display:block;width:100%;height:min(1100px,calc(100vh - 190px));min-height:760px;border:0;background:#fff}.roster-loading{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:8px;background:#fff;color:var(--muted);z-index:1;text-align:center;padding:30px}.roster-loading strong{color:var(--text);font-size:17px}.roster-loading span{font-size:12px}.roster-spinner{width:34px;height:34px;border:4px solid #e4eaf1;border-top-color:var(--blue2);border-radius:50%;animation:roster-spin .8s linear infinite}@keyframes roster-spin{to{transform:rotate(360deg)}}
+    .sim-controls{margin-bottom:14px}.sim-pickers{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:end}.sim-pickers .field select{width:100%;min-width:0}.metrics-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sim-swap{height:39px;min-width:46px;border:1px solid var(--line);background:#fff;color:var(--blue);border-radius:10px;font-size:18px;font-weight:850}.sim-swap:hover{background:#eef3f9}.sim-meta{color:var(--muted);font-size:11px;margin-top:10px}.sim-card .scorers{border-top:1px solid #edf0f4;padding-top:10px}.sim-card .scorers label{display:block;color:var(--muted);font-size:10px;font-weight:850;text-transform:uppercase;letter-spacing:.06em}.sim-card .scorers p{margin:5px 0 0;font-size:12px}
+    .compare-search{margin-bottom:14px}.compare-matches{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}.compare-match{border:1px solid var(--line);background:#fff;color:var(--text);border-radius:999px;padding:7px 12px;font-size:12px;font-weight:750}.compare-match:hover,.compare-match.active{background:var(--blue);border-color:var(--blue);color:#fff}.compare-match span{color:inherit;opacity:.7;font-weight:600;margin-left:5px}
+    .compare-player{display:grid;gap:14px}.compare-head h3{margin:0;font-size:20px}.compare-head p{margin:5px 0 0;color:var(--muted);font-size:13px}.compare-line{font-size:13px;font-weight:750;color:var(--text);margin:0}.compare-caption{margin:0 0 8px;color:var(--muted);font-size:12px}.stat-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.stat{background:#f3f6fb;border-radius:12px;padding:10px 12px;min-width:0}.stat label{display:block;color:var(--muted);font-size:10px;font-weight:850;text-transform:uppercase;letter-spacing:.06em}.stat strong{display:block;margin-top:4px;font-size:19px;font-weight:900;letter-spacing:-.03em}.stat-foot{display:block;margin-top:8px;color:var(--muted);font-size:11px}.compare-list{display:grid;gap:7px}.compare-row{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:start;border:1px solid #edf0f4;border-radius:11px;padding:9px 11px}.compare-sim{justify-self:start;padding:4px 8px;border-radius:999px;background:#edf3fb;color:#34537f;font-weight:850;font-size:12px}.compare-who{font-size:13px;font-weight:800}.compare-who span{color:var(--muted);font-weight:600}.compare-stats{color:#4b586b;font-size:12px;margin-top:2px}.compare-blend{font-size:12px;line-height:1.5}.compare-sub{border-top:1px solid #edf0f4;padding-top:12px}.credit{color:#8792a2;font-size:11px;line-height:1.5;margin:14px 0 0}
     .footer{max-width:1380px;margin:8px auto 0;padding:0 16px;color:#8792a2;font-size:11px;text-align:center;line-height:1.5}
     @media(max-width:980px){.metrics{grid-template-columns:repeat(3,1fr)}.grid-2{grid-template-columns:1fr}.today-grid{grid-template-columns:1fr}.team-grid{grid-template-columns:repeat(2,1fr)}}
-    @media(max-width:640px){.betting-accuracy-grid{grid-template-columns:1fr}.betting-accuracy-grid .metric:last-child{grid-column:auto}.player-row{grid-template-columns:minmax(0,1fr) 72px 62px 78px;gap:7px;padding:10px}.player-value strong,.player-percent strong{font-size:11px}.roster-panel{min-height:720px}.roster-frame{height:calc(100vh - 165px);min-height:720px}.topbar{padding-left:9px;padding-right:9px}.topbar-inner{grid-template-columns:42px 1fr 42px}.back,.refresh{width:42px;padding:0;font-size:0}.back::after{content:"←";font-size:20px}.refresh::after{content:"↻";font-size:20px}.brand h1{font-size:17px}.brand p{font-size:10px}.nav-wrap{margin-top:10px}.metrics{grid-template-columns:repeat(2,1fr)}.metric:last-child{grid-column:1/-1}.metric-value{font-size:24px}.view-head{align-items:flex-start;flex-direction:column}.source-note{text-align:left}.today-grid,.team-grid{grid-template-columns:1fr}.game-details{grid-template-columns:1fr}.scorers{grid-column:auto}.field,.field.grow{width:100%}.field input,.field select,.field.grow input{width:100%;min-width:0}main{padding-left:11px;padding-right:11px}}
+    @media(max-width:640px){.betting-accuracy-grid{grid-template-columns:1fr}.betting-accuracy-grid .metric:last-child{grid-column:auto}.player-row{grid-template-columns:minmax(0,1fr) 72px 62px 78px;gap:7px;padding:10px}.player-value strong,.player-percent strong{font-size:11px}.compare-row{grid-template-columns:62px minmax(0,1fr)}.stat-strip{grid-template-columns:repeat(3,minmax(0,1fr))}.sim-pickers{grid-template-columns:1fr}.sim-swap{width:100%}.metrics-4 .metric:last-child{grid-column:auto}.topbar{padding-left:9px;padding-right:9px}.topbar-inner{grid-template-columns:42px 1fr 42px}.back,.refresh{width:42px;padding:0;font-size:0}.back::after{content:"←";font-size:20px}.refresh::after{content:"↻";font-size:20px}.brand h1{font-size:17px}.brand p{font-size:10px}.nav-wrap{margin-top:10px}.metrics{grid-template-columns:repeat(2,1fr)}.metric:last-child{grid-column:1/-1}.metric-value{font-size:24px}.view-head{align-items:flex-start;flex-direction:column}.source-note{text-align:left}.today-grid,.team-grid{grid-template-columns:1fr}.game-details{grid-template-columns:1fr}.scorers{grid-column:auto}.field,.field.grow{width:100%}.field input,.field select,.field.grow input{width:100%;min-width:0}main{padding-left:11px;padding-right:11px}}
   </style>
 </head>
 <body>
@@ -42,7 +44,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <button class="back" id="backBtn" type="button" aria-label="Back to Dashboard">Dashboard</button>
-      <div class="brand"><h1>NHL Analytics</h1><p>Version 0.3.14 · Daily Accuracy Charts</p></div>
+      <div class="brand"><h1>NHL Analytics</h1><p>Version 0.4.1 · Dashboard-Style Roster Simulation &amp; Player Comparison</p></div>
       <button class="refresh" id="refreshBtn" type="button" aria-label="Refresh NHL data">Refresh</button>
     </div>
     <div class="nav-wrap"><nav class="tabs" aria-label="NHL Analytics sections">
@@ -51,6 +53,7 @@
       <button class="tab" data-view="games">Games</button>
       <button class="tab" data-view="betting">Betting</button>
       <button class="tab" data-view="roster">Roster Simulation</button>
+      <button class="tab" data-view="compare">Player Comparison</button>
       <button class="tab admin-only hidden" data-view="model" data-admin-only="true">Model Diagnostics</button>
     </nav></div>
   </header>
@@ -74,11 +77,17 @@
     </section>
 
     <section id="roster" class="view">
-      <div class="view-head"><div><h2>Roster Simulation</h2><p>Build custom NHL rosters and simulate matchups without leaving NHL Analytics.</p></div><div class="source-note">Embedded NHL Game Simulator</div></div>
-      <section class="panel roster-panel">
-        <div id="rosterLoading" class="roster-loading"><div class="roster-spinner"></div><strong>Loading Roster Simulation…</strong><span>The simulator is running inside NHL Analytics.</span></div>
-        <iframe id="rosterFrame" class="roster-frame" title="NHL Roster Simulation" src="https://rogersdylan1027.shinyapps.io/NHL-Game-Simulator/" loading="lazy" allow="clipboard-read; clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-      </section>
+      <div class="view-head"><div><h2>Roster Simulation</h2><p>Pick any two teams to see the model's prediction with each team's current roster and likely starting goalies.</p></div><div class="source-note" id="simSourceNote">Source: NHL Matchups/</div></div>
+      <section class="panel sim-controls"><div class="panel-head"><h3>Choose a matchup</h3><span class="panel-note" id="simTeamsNote"></span></div><div class="sim-pickers"><div class="field"><label for="simAway">Away team</label><select id="simAway"></select></div><button id="simSwap" class="sim-swap" type="button" aria-label="Swap home and away teams">⇄</button><div class="field"><label for="simHome">Home team</label><select id="simHome"></select></div></div></section>
+      <div id="simSummary" class="metrics metrics-4 hidden"></div>
+      <div id="simResult"><div class="panel empty">Loading matchups…</div></div>
+    </section>
+
+    <section id="compare" class="view">
+      <div class="view-head"><div><h2>Player Comparison</h2><p>Search an NHL skater or prospect to see the most similar NHL players in history, blends of players, and expected lines.</p></div><div class="source-note" id="compareSourceNote">Source: NHL Player Comparison/</div></div>
+      <section class="panel compare-search"><div class="panel-head"><h3>Find a player</h3><span class="panel-note">NHL skaters and prospects</span></div><div class="field grow"><label for="compareSearch">Player</label><input id="compareSearch" type="search" placeholder="Search by player, team, or league…" autocomplete="off"></div><div id="compareMatches" class="compare-matches"></div></section>
+      <div id="compareResult"></div>
+      <p class="credit">Skaters only. Older seasons are adjusted to modern scoring; values marked ~ were estimated because the stat was not recorded then. The information used herein was obtained free of charge from and is copyrighted by the Hockey Databank project.</p>
     </section>
 
     <section id="model" class="view admin-only hidden" data-admin-only="true">
@@ -98,6 +107,6 @@
   </main>
   <footer class="footer">NHL Analytics reads model outputs produced by the NHL-Predictions repository. It does not recalculate or replace the prediction model.</footer>
 </div>
-<script src="./nhl-analytics.js?v=0.3.14"></script>
+<script src="./nhl-analytics.js?v=0.4.1"></script>
 </body>
 </html>
