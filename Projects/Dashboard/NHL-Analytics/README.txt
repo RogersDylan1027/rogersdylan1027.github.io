@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.3.15
+0.4.0
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -302,6 +302,30 @@ VERSION 0.3.15 CHANGES
 - Charts have aria-label summaries; tabs use tablist/tab/tabpanel roles with arrow-key navigation.
 - Status message is an aria-live region; visible focus outlines added.
 - Model Diagnostics adds Moneyline Calibration.
+
+Version 0.4.0: Visual Redesign
+
+Makes a full visual design pass on how predictions and results are presented, while keeping the existing vanilla HTML/JS stack, data sources, and betting, overview, and simulation behavior.
+
+VERSION 0.4.0 CHANGES
+=====================
+- Today's game cards use official NHL team logos and each team's colors.
+- Each team row shows the nickname, a Home tag, the confirmed goalie (or that
+  the goalie is not confirmed), and a large win-chance percentage.
+- A two-color win bar and a confidence label (Toss-up, Lean, Solid, Strong)
+  replace the old single "Prediction: TEAM · 54.6%" line.
+- Cards show a projected score, expected margin, start time, and Upcoming or
+  Started status, plus the top three point chances per team with bars.
+- A day heading and compact stat pills replace the five metric cards.
+- A stale-data banner appears when Game Results.json carries a gameDate that
+  is not today (written by NHL-Predictions). Older files without that field
+  behave as before.
+- The full player-prediction tables use team-colored headers and point-chance
+  bars; opening a table now stays open after you select a model pick.
+- The page follows the device light or dark color scheme.
+- Game history rows include team logos and won, lost, or split result chips.
+- Existing Overview, Betting, Roster Simulation, and Main-Admin Model
+  Diagnostics calculations are unchanged.
 
 PURPOSE
 =======
