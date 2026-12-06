@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.6.1
+0.6.2
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -654,3 +654,19 @@ VERSION 0.6.1 CHANGES
 - Data: season files gain wins, regulation wins, remaining games, SOS and History says; plus
   history-cases.json for the similar-spot line. Written by replay/enrich_standings.py after
   playoff_odds.py. No MoneyPuck (or other third-party odds) data is included.
+
+Version 0.6.2: Overview Always Uses The Current Model
+
+Removes the Live record / Current model (replay) switch from Overview. The tab always shows the
+current NHL-Predictions model re-run walk-forward over every regular-season game, for the selected
+season and month. Pick Results on Overview uses that same current-model record. Season and month
+pickers stay. Live All Results.json files are unchanged; other tabs are unchanged.
+
+VERSION 0.6.2 CHANGES
+=====================
+- Overview no longer has a record switch, Live labels, or live-mode copy. Every Overview stat,
+  chart, calibration table, month/season table, method note, and Pick Results row comes from the
+  current-model replay.
+- Season and month selectors still filter the page.
+- Official final scores on Games / Pick Results (from data/results/) and the rest of the dashboard
+  (Today, Games, Playoff Odds, Betting, Roster, Model Diagnostics) are unchanged.

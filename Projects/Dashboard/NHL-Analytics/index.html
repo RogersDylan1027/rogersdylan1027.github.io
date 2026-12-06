@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>NHL Analytics · Version 0.6.1</title>
-  <meta name="description" content="My Dashboard NHL Analytics · Version 0.6.1 · Playoff odds by date">
+  <title>NHL Analytics · Version 0.6.2</title>
+  <meta name="description" content="My Dashboard NHL Analytics · Version 0.6.2 · Playoff odds by date">
   <meta name="theme-color" content="#f2f5f9" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0b111c" media="(prefers-color-scheme: dark)">
   <script src="../dashboard-config.js?v=0.10.4"></script>
@@ -142,7 +142,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <button class="back" id="backBtn" type="button" aria-label="Back to Dashboard">Dashboard</button>
-      <div class="brand"><h1>NHL Analytics</h1><p>Version 0.6.1 · Playoff standings</p></div>
+      <div class="brand"><h1>NHL Analytics</h1><p>Version 0.6.2 · Current model Overview</p></div>
       <button class="refresh" id="refreshBtn" type="button" aria-label="Refresh NHL data">Refresh</button>
     </div>
     <div class="nav-wrap"><nav class="tabs" role="tablist" aria-label="NHL Analytics sections">
@@ -158,9 +158,8 @@
   <main>
     <div id="dataStatus" class="status" role="status" aria-live="polite"><span class="dot"></span><span>Loading NHL prediction data…</span></div>
     <section id="overview" role="tabpanel" class="view">
-      <div class="view-head"><div><h2>Overview</h2><p id="overviewDescription">Season record for the model's moneyline and player-point picks.</p></div>
+      <div class="view-head"><div><h2>Overview</h2><p id="overviewDescription">The current model re-run walk-forward: moneyline and player-point picks.</p></div>
         <div class="ov-controls">
-          <div class="field"><span class="field-label" id="ovModeLabel">Record</span><div class="seg" id="ovMode" role="radiogroup" aria-labelledby="ovModeLabel"><button type="button" role="radio" data-mode="live" aria-checked="true" class="active">Live record</button><button type="button" role="radio" data-mode="replay" aria-checked="false" tabindex="-1">Current model (replay)</button></div></div>
           <div class="field"><label for="overviewSeason">Season</label><select id="overviewSeason"></select></div>
           <div class="field"><label for="overviewMonth">Month</label><select id="overviewMonth"></select></div>
           <span id="ovLoading" class="ov-loading hidden" role="status">Loading…</span>
@@ -240,7 +239,7 @@
   </main>
   <footer class="footer">NHL Analytics reads model outputs produced by the NHL-Predictions repository. It does not recalculate or replace the prediction model.</footer>
 </div>
-<script src="./nhl-analytics.js?v=0.6.1"></script>
-<script src="./playoff-odds.js?v=0.6.1"></script>
+<script src="./nhl-analytics.js?v=0.6.2"></script>
+<script src="./playoff-odds.js?v=0.6.2"></script>
 </body>
 </html>
