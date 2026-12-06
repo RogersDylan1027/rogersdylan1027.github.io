@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.6.3
+0.6.4
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -698,3 +698,40 @@ VERSION 0.6.3 CHANGES
   matches the previous files for every field except these.
 - The live model's own cut (pointPickChanceMin 0.668 in Set Up.R) and everything outside the Overview tab are
   unchanged. No MoneyPuck data.
+
+Version 0.6.4: Target Accuracy For +1 Point Picks
+
+The Overview box above the "+1 Point Picks" card now asks for a target accuracy, not a raw chance
+cut-off. The dashboard inverts that target against the all-seasons current-model replay and uses
+the resulting cut-off for every +1 point stat.
+
+VERSION 0.6.4 CHANGES
+=====================
+- You enter the accuracy you want on 1+ point picks (one decimal). The cut-off is the lowest chance,
+  at or above the 60% floor, with at least 50 historical picks whose all-seasons accuracy meets or
+  exceeds that target. The 50-pick floor keeps a tiny sample at the very top of the curve (a 2-pick
+  100% blip) from counting as reachable. A later 0.1-point dip in the curve is ignored: the first
+  cut that already meets the target is used, so the default stays at the 0.6.3 knee.
+- Default target 77.6%, which is the historical accuracy at the 68% cut (2,336 of 3,010, 77.61%)
+  rounded to one decimal. The inversion maps 77.6% back to a 68.0% cut-off, about 0.18 picks per
+  game (3,010 picks over 16,442 regular-season games, 2013-14 to 2026-12-05). A 77.5% target would
+  map to 67.8%, so 77.6% is the clean value that restores 68%.
+- Reachable targets run from 68.2% (the 60% floor's historical accuracy, 19,807 picks, 1.20 per
+  game) to 91.7% (76.9% cut-off, 72 picks, 0.00 per game). Values outside that range, or non-numeric
+  input, are refused with a message and nothing is saved. Typing alone changes nothing until Save
+  (or Enter). Reset to default restores 77.6%.
+- The note under the box shows the resulting cut-off, the historical accuracy actually achieved at
+  that cut, and estimated picks per game (picks at the cut divided by the 16,442 team games in the
+  replay), plus the total pick count. Those estimates always use the all-seasons replay, even when
+  the page is filtered to one season or month; the cards and tables still follow the filter.
+- Save stores the target accuracy (localStorage key nhlAnalytics.plusOnePointTargetAccuracy). A
+  raw cut-off saved under the 0.6.3 key (nhlAnalytics.plusOnePointCutoff) is ignored, not treated
+  as a target, and is cleared on Save or Reset.
+- The card, its "chance >= X%" caption, the "+1 point picks" column of the Season by Season /
+  Month by Month table, the "How These Numbers Are Made" note, and the +1 Point pick chips in Pick
+  Results all follow the derived cut-off.
+- Data: data/replay/index.json gains games, pointFloor, and pointCuts (cumulative picks and hits
+  at every 0.1% cut from 60% up) so the inversion does not have to reread every season file.
+  Written by replay/replay.py. Season files are unchanged. The live model's own cut
+  (pointPickChanceMin 0.668 in Set Up.R) and everything outside the Overview tab are unchanged.
+  No MoneyPuck data.
