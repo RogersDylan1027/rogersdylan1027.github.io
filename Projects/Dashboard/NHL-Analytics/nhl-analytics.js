@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const VERSION = "0.5.1";
+  const VERSION = "0.5.2";
   const HISTORY_URL = "/All%20Results.json";
   const TODAY_URL = "/Game%20Results.json";
   const PICKS_STORAGE_KEY = "nhlAnalyticsModelPicks:v1";
@@ -8,6 +8,25 @@
   const LEGACY_GOAL_VALUE = 0.6;
   // Same cut as otwWinPctThreshold in NHL-Predictions (Set Up.R): a favourite under 52.5% is a toss-up (the model tags it "(OTW)").
   const TOSS_UP_WIN_PCT = 0.525;
+  // Official finals never tie. Box-score totals omit the shootout goal; if a stored score is still tied, the winner gets +1 and the period is SO.
+  function noTieFinal(homeGoals, awayGoals, homeWon, lastPeriod) {
+    let h = homeGoals, a = awayGoals, p = lastPeriod || "REG";
+    if (Number.isFinite(h) && Number.isFinite(a) && h === a && (homeWon === true || homeWon === false)) {
+      if (homeWon) h += 1; else a += 1;
+      if (p === "REG") p = "SO";
+    }
+    return { homeGoals: h, awayGoals: a, lastPeriod: p, ot: p !== "REG" };
+  }
+  // Projected scores must not display as a tie (the dashboard shows one decimal). The picked team gets one extra goal, same rule as matchupOutcome().
+  function projectedShown(g) {
+    const o = g.outcome || {};
+    let h = num(o.homeShown), a = num(o.awayShown);
+    const pickHome = o.winner === g.home, pickAway = o.winner === g.away;
+    if (Number.isFinite(h) && Number.isFinite(a) && (pickHome || pickAway) && Math.round(h * 10) === Math.round(a * 10)) {
+      if (pickHome) h += 1; else a += 1;
+    }
+    return { home: h, away: a };
+  }
   const $ = id => document.getElementById(id);
   const state = { history: [], games: [], today: [], filtered: [], shown: 100, loadedAt: null, isAdmin: false, selectedPicks: new Map(), selectedSeason: "", pickHistory: [], openPlayerPanels: new Set() };
   const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
@@ -325,7 +344,7 @@
     const [historyResult,todayResult]=await Promise.allSettled([fetchJson(HISTORY_URL),fetchJson(TODAY_URL)]);
     if(historyResult.status==="fulfilled"&&Array.isArray(historyResult.value)){state.history=historyResult.value;state.games=state.history.flatMap(day=>Array.isArray(day?.games)?day.games.map(g=>normalizeGame(g,day.date||"")):[]);state.games.sort((a,b)=>(b.date||"").localeCompare(a.date||"")||String(b.startingTime||"").localeCompare(String(a.startingTime||"")));}else{state.history=[];state.games=[];}
     state.today=todayResult.status==="fulfilled"&&Array.isArray(todayResult.value)?todayResult.value.map(g=>normalizeGame(g,"")):[];
-    state.loadedAt=new Date();state.shown=100;populateTeamFilter();populateSeasonSelectors();await loadAccountPickHistory();renderAll();
+    state.loadedAt=new Date();state.shown=100;populateTeamFilter();populateSeasonSelectors();await loadOfficialFinals();await loadAccountPickHistory();renderAll();
     if(state.today.length&&isStaleToday())setStatus("Game Results.json is from "+formatDate(todayDataDate())+", not today. Showing the last available predictions.","warn");else if(state.games.length&&state.today.length)setStatus("Historical and current-day NHL data loaded.","good");else if(state.games.length||state.today.length)setStatus("Part of the NHL data loaded. One source is currently unavailable.","warn");else setStatus("NHL data could not be loaded. Check the JSON outputs and try again.","bad");
     $("refreshBtn").disabled=false;
   }
@@ -470,7 +489,8 @@
       (f.playerPicks || []).forEach(r => { const k = r[0] + "|" + r[1]; if (!picks.has(k)) picks.set(k, []); picks.get(k).push({ name: r[2], team: r[1], chance: r[3] / 1000, hit: r[4] === 1 }); });
       return (f.games || []).map(r => {
         const pp = [...(picks.get(r[0] + "|" + r[1]) || []), ...(picks.get(r[0] + "|" + r[2]) || [])];
-        return { date: r[0], home: r[1], away: r[2], pHome: r[3] / 10000, pickHome: r[3] >= 5000, y: r[4], ot: r[5] === 1, homeGoals: r[6], awayGoals: r[7], kind: "regular", tag: "", pp: pp.length ? { perPlayer: pp } : null };
+        const fin = noTieFinal(r[6], r[7], r[4] === 1, r[8] || (r[5] === 2 ? "SO" : r[5] ? "OT" : "REG"));
+        return { date: r[0], home: r[1], away: r[2], pHome: r[3] / 10000, pickHome: r[3] >= 5000, y: r[4], ot: fin.ot, homeGoals: fin.homeGoals, awayGoals: fin.awayGoals, lastPeriod: fin.lastPeriod, kind: "regular", tag: "", pp: pp.length ? { perPlayer: pp } : null };
       });
     });
   }
@@ -482,6 +502,22 @@
   }
   const replayLookup = files => pairLookup(files, r => r[1] + "|" + r[2]);
   const officialLookup = files => pairLookup(files, r => r[2] + "|" + r[1]);   // official rows are [date, away, home, ...]
+  function attachOfficialFinals(lookup) {
+    if (!lookup) return;
+    state.games.forEach(g => {
+      const r = lookup(g.date, g.home, g.away);
+      if (!r || r[6] === 1 || r[3] == null || r[4] == null) return;
+      const fin = noTieFinal(r[4], r[3], r[4] > r[3] ? true : r[4] < r[3] ? false : null, r[5] || "REG");
+      g.final = { homeGoals: fin.homeGoals, awayGoals: fin.awayGoals, lastPeriod: fin.lastPeriod };
+    });
+  }
+  async function loadOfficialFinals() {
+    try {
+      const idx = await officialIndex();
+      const needed = [...new Set(state.games.map(g => seasonKeyFromDate(g.date)))].filter(k => (idx.seasons || []).some(x => x.label === k));
+      attachOfficialFinals(officialLookup(await Promise.all(needed.map(officialSeason))));
+    } catch (e) { /* official finals are optional for Games history */ }
+  }
   const playerNameOf = text => String(text || "").split(",")[0].trim();
   function livePlayerPicks(g, mlHit, hasMl) {
     const lines = Array.isArray(g.bets) ? g.bets : [], scored = Array.isArray(g.correctBettingResults) ? g.correctBettingResults : [];
@@ -500,7 +536,14 @@
       let kind = "nofinal", y = null, ot = false, homeGoals = null, awayGoals = null, lastPeriod = "REG";
       // Only the official API's gameType decides this: 1 = preseason (listed, never scored), 2 = regular season, 3 = playoffs.
       if (r && r[6] === 1) kind = "preseason";
-      else if (r) { kind = r[6] === 3 ? "playoffs" : "regular"; awayGoals = r[3]; homeGoals = r[4]; y = homeGoals > awayGoals ? 1 : 0; lastPeriod = r[5] || "REG"; ot = lastPeriod !== "REG"; }
+      else if (r) {
+        kind = r[6] === 3 ? "playoffs" : "regular";
+        const fin = noTieFinal(r[4], r[3], r[4] > r[3] || (r[4] === r[3] ? null : false), r[5] || "REG");
+        // If the official row were somehow still tied, prefer the published pick only as a last resort — official scores already include the SO goal.
+        const broken = (fin.homeGoals === fin.awayGoals && r[4] === r[3]) ? noTieFinal(r[4], r[3], pickHome, fin.lastPeriod === "REG" ? "SO" : fin.lastPeriod) : fin;
+        homeGoals = broken.homeGoals; awayGoals = broken.awayGoals; lastPeriod = broken.lastPeriod; ot = broken.ot;
+        y = homeGoals > awayGoals ? 1 : 0;
+      }
       // Player picks: rows with bettingLines list them after the moneyline; older rows (to March 2026) count the listed
       // expected scorers in totalLines/correctLines next to the moneyline. Either way hits = stored correct minus the moneyline hit.
       let player = null, pp = null;
@@ -566,6 +609,7 @@
       official = officialLookup(await Promise.all(needed.filter(k => (idx.seasons || []).some(x => x.label === k)).map(officialSeason)));
     } catch (e) { officialError = e.message; }
     const replayFiles = await Promise.all(needed.filter(k => replaySeasonKeys().includes(k)).map(k => replaySeason(k).catch(() => null)));
+    if (official) attachOfficialFinals(official);
     return { rows: liveGames(live, official, replayFiles.some(Boolean) ? replayLookup(replayFiles.filter(Boolean)) : null), officialError };
   }
   function seasonFilteredGamesFor(key) { return state.games.filter(g => seasonKeyFromDate(g.date) === key); }
@@ -621,7 +665,7 @@
     const scored = r.homeGoals !== null && r.homeGoals !== undefined;
     const winner = scored ? (r.homeGoals > r.awayGoals ? r.home : r.away) : "";
     const side = (team, goals) => '<span class="' + (winner === team ? "pk-win" : "") + '">' + esc(team) + (scored ? " " + goals : "") + '</span>';
-    const finalNote = scored && r.ot ? '<span class="pk-ot">' + (r.lastPeriod === "SO" ? "SO" : "OT") + '</span>' : "";
+    const finalNote = scored && r.ot ? ' <span class="pk-ot">' + (r.lastPeriod === "SO" ? "SO" : "OT") + '</span>' : "";
     const tag = r.tag === "OTW" ? '<span class="pk-tag">OTW · toss-up</span>' : (conf !== null && conf < TOSS_UP_WIN_PCT ? '<span class="pk-tag">Toss-up</span>' : "");
     let cmp = "";
     if (r.cmp && r.pickHome !== null) {
@@ -813,7 +857,8 @@
   // Falls back to the printed "Expected difference" (old xG scale) only when a row has no projected score.
   function expectedMargin(g){
     const o=g.outcome,pickHome=o.winner===g.home,pickAway=o.winner===g.away;
-    if((pickHome||pickAway)&&Number.isFinite(o.homeShown)&&Number.isFinite(o.awayShown))return Math.max(0,pickHome?o.homeShown-o.awayShown:o.awayShown-o.homeShown);
+    const shown=projectedShown(g);
+    if((pickHome||pickAway)&&Number.isFinite(shown.home)&&Number.isFinite(shown.away))return Math.max(0,pickHome?shown.home-shown.away:shown.away-shown.home);
     return Number.isFinite(o.expectedDifference)?Math.max(0,o.expectedDifference/LEGACY_GOAL_VALUE):null;
   }
   function confidenceTier(p){
@@ -880,7 +925,7 @@
     const tier=gameTier(g,winnerPct),status=gameStatus(g),start=formatStartTimeForViewer(g.startingTime,g.gameDate||"");
     const hasBar=Number.isFinite(away)&&Number.isFinite(home)&&away+home>0,awayW=hasBar?away/(away+home)*100:50;
     const barLabel=hasBar?"Win chance: "+g.away+" "+Math.round(away*100)+"%, "+g.home+" "+Math.round(home*100)+"%":"No win chance stored";
-    const projected=Number.isFinite(g.outcome.awayShown)&&Number.isFinite(g.outcome.homeShown)?esc(g.away)+' <b>'+g.outcome.awayShown.toFixed(1)+'</b> – <b>'+g.outcome.homeShown.toFixed(1)+'</b> '+esc(g.home):"—";
+    const shown=projectedShown(g),projected=Number.isFinite(shown.away)&&Number.isFinite(shown.home)?esc(g.away)+' <b>'+shown.away.toFixed(1)+'</b> – <b>'+shown.home.toFixed(1)+'</b> '+esc(g.home):"—";
     const margin=expectedMargin(g),diff=Number.isFinite(margin)?fixed(margin,2)+" goals":"—";
     return '<article class="game-card gc" style="'+teamVars("away",g.away)+teamVars("home",g.home)+'" aria-label="'+esc(g.away+" at "+g.home)+'">'+
       '<header class="gc-top"><span class="gc-time">'+esc(start)+'</span><span class="gc-status '+status.cls+'">'+esc(status.label)+'</span>'+(g.outcome.winner?'<span class="tier '+tier.cls+'">'+esc(tier.label)+(g.outcome.overtimeWin?" · may go to OT":"")+'</span>':'')+'</header>'+
@@ -932,7 +977,7 @@
         const result=bettingPickResultLabel(g.correctBettingResults[index]);
         return '<div class="game-history-pick"><span>'+esc(pick)+'</span><span class="bet-result '+result.className+'">'+esc(result.label)+'</span></div>';
       }).join("")||'<div class="empty">No model betting picks stored for this game.</div>';
-      return '<details class="game-history-item"><summary class="game-history-summary"><div class="game-history-main"><div class="game-history-match"><span class="bet-caret">›</span><span class="mini-match">'+teamLogo(g.away,20)+esc(g.away)+' <span class="at">@</span> '+teamLogo(g.home,20)+esc(g.home)+'</span></div><span class="game-history-date">'+esc(formatDate(g.date))+'</span></div><span class="game-history-meta"><span class="hist-pick">'+(g.outcome.winner?'Pick '+esc(g.outcome.winner)+(Number.isFinite(confidence)?' · '+Math.round(confidence*100)+'%':''):'No prediction')+'</span><span class="hist-result '+(!gameSummary.total?'r-none':gameSummary.correct===gameSummary.total?'r-won':gameSummary.correct===0?'r-lost':'r-split')+'">'+esc(accuracyMeta)+'</span></span></summary><div class="game-history-details"><div class="game-history-block"><h4>Prediction</h4><p>'+esc(prediction)+'</p></div><div class="game-history-block"><h4>Expected Difference</h4><p>'+esc(diff)+'</p></div><div class="game-history-block"><h4>Away Goalie</h4><p>'+esc(g.awayGoalie||"Not confirmed")+'</p></div><div class="game-history-block"><h4>Home Goalie</h4><p>'+esc(g.homeGoalie||"Not confirmed")+'</p></div><div class="game-history-block full"><h4>Expected Point Scorers</h4><p>'+esc(scorers.length?scorers.join(", "):"No scorer prediction stored for this game.")+'</p></div><div class="game-history-block full"><h4>Model Betting Picks</h4><div class="game-history-picks">'+picks+'</div></div></div></details>';
+      return '<details class="game-history-item"><summary class="game-history-summary"><div class="game-history-main"><div class="game-history-match"><span class="bet-caret">›</span><span class="mini-match">'+teamLogo(g.away,20)+esc(g.away)+' <span class="at">@</span> '+teamLogo(g.home,20)+esc(g.home)+'</span></div><span class="game-history-date">'+esc(formatDate(g.date))+'</span></div><span class="game-history-meta"><span class="hist-pick">'+(g.outcome.winner?'Pick '+esc(g.outcome.winner)+(Number.isFinite(confidence)?' · '+Math.round(confidence*100)+'%':''):'No prediction')+'</span><span class="hist-result '+(!gameSummary.total?'r-none':gameSummary.correct===gameSummary.total?'r-won':gameSummary.correct===0?'r-lost':'r-split')+'">'+esc(accuracyMeta)+'</span></span></summary><div class="game-history-details"><div class="game-history-block"><h4>Prediction</h4><p>'+esc(prediction)+'</p></div>'+(function(){const sh=projectedShown(g);return Number.isFinite(sh.away)&&Number.isFinite(sh.home)?'<div class="game-history-block"><h4>Projected score</h4><p>'+esc(g.away)+' '+sh.away.toFixed(1)+' – '+sh.home.toFixed(1)+' '+esc(g.home)+(g.outcome.overtimeWin?" OTW":"")+'</p></div>':"";})()+(g.final?'<div class="game-history-block"><h4>Final</h4><p>'+esc(g.away)+' '+g.final.awayGoals+' – '+g.final.homeGoals+' '+esc(g.home)+(g.final.lastPeriod!=="REG"?" "+g.final.lastPeriod:"")+'</p></div>':'')+'<div class="game-history-block"><h4>Expected Difference</h4><p>'+esc(diff)+'</p></div><div class="game-history-block"><h4>Away Goalie</h4><p>'+esc(g.awayGoalie||"Not confirmed")+'</p></div><div class="game-history-block"><h4>Home Goalie</h4><p>'+esc(g.homeGoalie||"Not confirmed")+'</p></div><div class="game-history-block full"><h4>Expected Point Scorers</h4><p>'+esc(scorers.length?scorers.join(", "):"No scorer prediction stored for this game.")+'</p></div><div class="game-history-block full"><h4>Model Betting Picks</h4><div class="game-history-picks">'+picks+'</div></div></div></details>';
     }).join("")+'</div>';
   }
 

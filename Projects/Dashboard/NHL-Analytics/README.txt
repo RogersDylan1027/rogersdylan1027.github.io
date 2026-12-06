@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.5.1
+0.5.2
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -558,3 +558,22 @@ VERSION 0.5.1 CHANGES
 - Preseason (gameType 1) games are listed as "Preseason, not scored" and never counted in any rate.
 - Data: data/results/index.json and season-YYYYYYYY.json (official finals for the live seasons) are new; data/replay grew
   to about 100 KB per season for the per-game player picks. Both are loaded only for the selected seasons.
+
+Version 0.5.2: No Tied Finals or Projected Scores
+
+OT and shootout games no longer display as ties. Official NHL finals already include the deciding goal
+(api-web.nhle.com); the replay's box scores omitted the shootout goal, so a 5-5 shootout is now shown as 5-6 SO
+for the winner. Projected scores that would display as a tie (including 3.0-3.0 OTW) give the picked team one
+extra goal (4.0-3.0 OTW). The 0.525 OTW / toss-up rule is unchanged.
+
+VERSION 0.5.2 CHANGES
+=====================
+- Final scores: Pick Results, Games history and every other final-score display use official or corrected replay
+  totals. A score is never shown as a tie. Shootouts are marked SO (not OT); overtime is marked OT. Hit/Miss still
+  follows the true winner.
+- 1,406 shootout finals in the replay (every season 2013-14 through 2026-27) were stored as ties and now award the
+  extra goal to the winner. 2,336 overtime games already had the deciding goal and were left alone. Live official
+  results already had the right scores; the list now labels them SO when they went to a shootout.
+- Projected scores: matchupOutcome() in NHL-Predictions (a separate PR) writes no ties in new Game Results.json /
+  All Results.json rows. The dashboard applies the same rule to already-published rows, including Today, Games
+  history and the expected margin.
