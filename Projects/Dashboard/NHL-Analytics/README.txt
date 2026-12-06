@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.5.0
+0.5.1
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -520,7 +520,7 @@ VERSION 0.5.0 CHANGES
 =====================
 - Live record: re-scored from the raw rows of All Results.json (not its stored summary). Pick and win % as published;
   the result is the official final score from the replay box-score files, matched within a day because a few runs were
-  filed under the next date. Games with no official result (preseason, a few days missing from the box scores) are
+  filed under the next date. Games with no official result are
   shown as "without an official result" and left out of the rates. Player picks are the expected scorers each row listed
   next to the moneyline (published until March 2026; newer rows carry the moneyline only).
 - Current model (replay): the current NHL-Predictions main model re-run walk-forward over every regular-season game
@@ -532,3 +532,29 @@ VERSION 0.5.0 CHANGES
 - Month filter and a clickable month-by-month table (December 2026 shows on its own).
 - Charts: cumulative moneyline accuracy for the whole selection (by month for All seasons).
 - Overview's season selector is now separate from Games history's.
+
+Version 0.5.1: Pick Results Restored, September Games Counted
+
+Brings back the pick-by-pick results that 0.5.0 hid (0.4.x showed "Tracked Betting Predictions" on Overview: day, game,
+each pick, Correct or Incorrect), now on every record, season and month.
+
+VERSION 0.5.1 CHANGES
+=====================
+- Pick Results list on Overview (under the charts): one row per game with the date, matchup, final score (OT or SO
+  noted), the pick with its win %, a Toss-up or OTW tag, and a Hit or Miss mark. Filter by Hits, Misses, Toss-ups, games
+  where the live pick differs from the current model, or games with player picks; newest or oldest first; 40 rows at a time.
+- Live record: each game also shows the current model's pick beside the live pick (same pick or different pick, with
+  its own hit or miss), so the two are easy to compare.
+- Current model (replay): the list covers every game back to 2013-14. Replay files now carry every +1 point pick with the
+  player's name, chance and result; live rows show the expected scorers each row listed (per-player results where stored,
+  otherwise "x of y listed scorers got a point").
+- The 2026-27 regular season started Tuesday, September 29, 2026 (official schedule, gameType 2), not in October. Games
+  from September 29 onward are regular season and are counted. They were missing from the replay because the replay
+  skipped every team's first game of a season (it had no earlier game in that season to take a lineup from), and from the
+  live record because the live games were scored against the replay's box-score list. A team's first game now takes its
+  lineup from its last game of the previous season, and live games are scored against official finals from
+  api-web.nhle.com (data/results/). September 2026 now appears in the month picker. No game count is assumed (the
+  season is 84 games per team).
+- Preseason (gameType 1) games are listed as "Preseason, not scored" and never counted in any rate.
+- Data: data/results/index.json and season-YYYYYYYY.json (official finals for the live seasons) are new; data/replay grew
+  to about 100 KB per season for the per-game player picks. Both are loaded only for the selected seasons.
