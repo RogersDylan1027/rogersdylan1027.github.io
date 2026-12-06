@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.5.4
+0.6.0
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -607,3 +607,23 @@ VERSION 0.5.4 CHANGES
   win % is 0.04 to 0.09 points; 6 to 17 games per season move by more than one point (opening games and neutral games mostly);
   2 to 10 picks per season flip; no games added or dropped. Regular-season Brier moves from 0.23699 to 0.23696.
 - The replay still covers the regular season only (playoff games are evaluated in the playoff analysis, not shown here).
+
+Version 0.6.0: Playoff Odds By Date
+
+New "Playoff Odds" tab. Pick a season (2013-14 on) and any date in it: every team's chance of making the
+playoffs and of winning its division, its points so far and its projected points (10th-90th percentile range),
+and for finished seasons whether it actually made it. A team chart shows its odds across the season, and an
+accuracy panel scores the odds at Nov 1, Dec 1, Jan 1, Feb 1, the trade deadline, Mar 1 and Apr 1 (Brier, log
+loss, right side of 50%) against three baselines, with a calibration table and the biggest misses.
+
+VERSION 0.6.0 CHANGES
+=====================
+- Data: data/playoff-odds/index.json (formats, caveats, evaluation) and one season-YYYYYYYY.json per season,
+  lazy-loaded. Written by replay/playoff_odds.py in NHL-Predictions (walk-forward: standings before the date,
+  10,000 simulations of the remaining schedule with the current model's win % and every input frozen on that
+  date; nothing after the date is used).
+- New file playoff-odds.js (cache-bust ?v=0.6.0). nhl-analytics.js only exports its team-logo helpers and
+  announces tab changes.
+- Caveats: head-to-head and goal-differential tiebreakers are not simulated (ties split at random); overtime and
+  shootout rates are the previous season's league rates; 2019-20 counts the 24-team return-to-play field;
+  2020-21 is the 56-game four-division season (top 4 per division).
