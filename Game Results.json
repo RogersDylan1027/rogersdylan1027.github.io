@@ -856,7 +856,6 @@
       "Owen Beck": ["0.0274", "15.91%", "1.1944"],
       "Cole Caufield": ["0.6438", "53.51%", "2.4208"],
       "Phillip Danault": ["0.0463", "27.57%", "1.3236"],
-      "Ivan Demidov": ["0.144", "41.1%", "1.5574"],
       "Jake Evans": ["0.0549", "30.27%", "1.0119"],
       "Oliver Kapanen": ["0.0683", "20.1%", "1.0861"],
       "Dylan Larkin": ["0.3977", "48.5%", "2.4212"],
@@ -914,12 +913,6 @@
         "2+": "39.38%",
         "3+": "16.31%",
         "4+": "5.75%"
-      },
-      "Ivan Demidov": {
-        "1+": "78.27%",
-        "2+": "46.33%",
-        "3+": "21.58%",
-        "4+": "8.37%"
       },
       "Jake Evans": {
         "1+": "66.25%",
@@ -1104,9 +1097,9 @@
         "4+": "2.16%"
       }
     },
-    "outcome": "MTL (OTW), MTL: 0.85218 v OTT: 0.8819      Expected difference: 0.1245, (MTL: 3.07833 v OTT: 2.95383) (MTL: 51.87% , OTT: 48.13%)",
+    "outcome": "MTL (OTW), MTL: 0.80611 v OTT: 0.8819      Expected difference: 0.10705, (MTL: 3.06088 v OTT: 2.95383) (MTL: 51.15% , OTT: 48.85%)",
     "startingTime": "19:05:00",
-    "timeLastRun": "18:28:56",
+    "timeLastRun": "18:59:05",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -1116,12 +1109,12 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-06",
-    "generatedAt": "2026-12-06T18:28:56-05:00"
+    "generatedAt": "2026-12-06T18:59:05-05:00"
   },
   {
     "homeABV": "CHI",
     "awayABV": "EDM",
-    "homeGoalie": {},
+    "homeGoalie": "CHI: Spencer Knight",
     "awayGoalie": "EDM: Devon Levi",
     "homeScorers": {},
     "awayScorers": ["Leon Draisaitl, EDM: 0.38167      (0.587184615384615)", "Connor McDavid, EDM: 0.27787      (0.427492307692308)"],
@@ -1380,7 +1373,7 @@
     },
     "outcome": "EDM, CHI: 0.45198 v EDM: 1.12423      Expected difference: 0.92966, (CHI: 2.61083 v EDM: 3.54049) (CHI: 30.31% , EDM: 69.69%)",
     "startingTime": "19:05:00",
-    "timeLastRun": "18:29:15",
+    "timeLastRun": "18:59:23",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -1390,13 +1383,13 @@
     "correctLines": 0,
     "totalLines": 3,
     "gameDate": "2026-12-06",
-    "generatedAt": "2026-12-06T18:29:15-05:00"
+    "generatedAt": "2026-12-06T18:59:23-05:00"
   },
   {
     "homeABV": "ANA",
     "awayABV": "WPG",
     "homeGoalie": {},
-    "awayGoalie": {},
+    "awayGoalie": "WPG: Stuart Skinner",
     "homeScorers": {},
     "awayScorers": {},
     "allHomePoints": {
@@ -1661,7 +1654,7 @@
     },
     "outcome": "ANA, ANA: 1.09716 v WPG: 0.94462      Expected difference: 0.49476, (ANA: 3.54257 v WPG: 3.04781) (ANA: 58.5% , WPG: 41.5%)",
     "startingTime": "20:05:00",
-    "timeLastRun": "18:29:29",
+    "timeLastRun": "18:59:36",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -1671,7 +1664,7 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-06",
-    "generatedAt": "2026-12-06T18:29:29-05:00"
+    "generatedAt": "2026-12-06T18:59:36-05:00"
   },
   {
     "homeABV": "SEA",
@@ -1942,7 +1935,7 @@
     },
     "outcome": "BUF, SEA: 0.53535 v BUF: 0.91128      Expected difference: 0.28186, (SEA: 2.92091 v BUF: 3.20277) (SEA: 40.61% , BUF: 59.39%)",
     "startingTime": "20:05:00",
-    "timeLastRun": "18:29:41",
+    "timeLastRun": "18:59:49",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -1952,6 +1945,6 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-06",
-    "generatedAt": "2026-12-06T18:29:41-05:00"
+    "generatedAt": "2026-12-06T18:59:49-05:00"
   }
 ]
