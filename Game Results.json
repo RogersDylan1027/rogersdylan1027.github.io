@@ -261,7 +261,7 @@
     },
     "outcome": "MTL (OTW), MTL: 0.81222 v VGK: 0.83781      Expected difference: 0.01, (MTL: 3.01261 v VGK: 3.00261) (MTL: 50.15% , VGK: 49.85%)",
     "startingTime": "19:05:00",
-    "timeLastRun": "09:31:30",
+    "timeLastRun": "10:01:34",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -271,7 +271,7 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-08",
-    "generatedAt": "2026-12-08T09:31:30-05:00"
+    "generatedAt": "2026-12-08T10:01:34-05:00"
   },
   {
     "homeABV": "OTT",
@@ -535,7 +535,7 @@
     },
     "outcome": "OTT, OTT: 0.87945 v ANA: 1.07705      Expected difference: 0.30679, (OTT: 3.43217 v ANA: 3.12538) (OTT: 55.14% , ANA: 44.86%)",
     "startingTime": "19:05:00",
-    "timeLastRun": "09:32:02",
+    "timeLastRun": "10:02:01",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -545,7 +545,7 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-08",
-    "generatedAt": "2026-12-08T09:32:02-05:00"
+    "generatedAt": "2026-12-08T10:02:01-05:00"
   },
   {
     "homeABV": "FLA",
@@ -816,7 +816,7 @@
     },
     "outcome": "FLA, FLA: 1.0483 v BOS: 0.79732      Expected difference: 0.34488, (FLA: 3.26256 v BOS: 2.91768) (FLA: 59.19% , BOS: 40.81%)",
     "startingTime": "19:05:00",
-    "timeLastRun": "09:32:25",
+    "timeLastRun": "10:02:23",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -826,13 +826,13 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-08",
-    "generatedAt": "2026-12-08T09:32:25-05:00"
+    "generatedAt": "2026-12-08T10:02:23-05:00"
   },
   {
     "homeABV": "CAR",
     "awayABV": "NYR",
     "homeGoalie": {},
-    "awayGoalie": {},
+    "awayGoalie": "NYR: Dylan Garand",
     "homeScorers": {},
     "awayScorers": {},
     "allHomePoints": {
@@ -1090,7 +1090,7 @@
     },
     "outcome": "CAR, CAR: 0.9133 v NYR: 0.58723      Expected difference: 1.57509, (CAR: 3.76095 v NYR: 2.18586) (CAR: 76.22% , NYR: 23.78%)",
     "startingTime": "19:05:00",
-    "timeLastRun": "09:32:49",
+    "timeLastRun": "10:02:47",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -1100,7 +1100,7 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-08",
-    "generatedAt": "2026-12-08T09:32:49-05:00"
+    "generatedAt": "2026-12-08T10:02:47-05:00"
   },
   {
     "homeABV": "WPG",
@@ -1371,7 +1371,7 @@
     },
     "outcome": "WPG, WPG: 1.126 v PHI: 0.68861      Expected difference: 0.577, (WPG: 3.26267 v PHI: 2.68567) (WPG: 63.48% , PHI: 36.52%)",
     "startingTime": "19:05:00",
-    "timeLastRun": "09:33:08",
+    "timeLastRun": "10:03:06",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -1381,7 +1381,7 @@
     "correctLines": 0,
     "totalLines": 2,
     "gameDate": "2026-12-08",
-    "generatedAt": "2026-12-08T09:33:08-05:00"
+    "generatedAt": "2026-12-08T10:03:06-05:00"
   },
   {
     "homeABV": "PIT",
@@ -1652,7 +1652,7 @@
     },
     "outcome": "PIT, PIT: 0.98117 v CHI: 0.57063      Expected difference: 1.21925, (PIT: 3.67205 v CHI: 2.4528) (PIT: 71.23% , CHI: 28.77%)",
     "startingTime": "19:35:00",
-    "timeLastRun": "09:33:29",
+    "timeLastRun": "10:03:31",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -1662,7 +1662,7 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-08",
-    "generatedAt": "2026-12-08T09:33:29-05:00"
+    "generatedAt": "2026-12-08T10:03:31-05:00"
   },
   {
     "homeABV": "STL",
@@ -1933,7 +1933,7 @@
     },
     "outcome": "COL, STL: 0.69084 v COL: 1.24095      Expected difference: 0.83717, (STL: 2.69891 v COL: 3.53608) (STL: 38.11% , COL: 61.89%)",
     "startingTime": "20:05:00",
-    "timeLastRun": "09:34:05",
+    "timeLastRun": "10:03:49",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -1943,7 +1943,7 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-08",
-    "generatedAt": "2026-12-08T09:34:05-05:00"
+    "generatedAt": "2026-12-08T10:03:49-05:00"
   },
   {
     "homeABV": "CGY",
@@ -2207,7 +2207,7 @@
     },
     "outcome": "NSH, CGY: 0.48965 v NSH: 0.95044      Expected difference: 0.26759, (CGY: 2.75691 v NSH: 3.0245) (CGY: 43.44% , NSH: 56.56%)",
     "startingTime": "20:05:00",
-    "timeLastRun": "09:34:41",
+    "timeLastRun": "10:04:09",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -2217,7 +2217,7 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-08",
-    "generatedAt": "2026-12-08T09:34:41-05:00"
+    "generatedAt": "2026-12-08T10:04:09-05:00"
   },
   {
     "homeABV": "MIN",
@@ -2488,7 +2488,7 @@
     },
     "outcome": "MIN, MIN: 1.14862 v EDM: 1.13016      Expected difference: 0.61554, (MIN: 3.49711 v EDM: 2.88157) (MIN: 58.13% , EDM: 41.87%)",
     "startingTime": "20:05:00",
-    "timeLastRun": "09:35:03",
+    "timeLastRun": "10:04:31",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -2498,7 +2498,7 @@
     "correctLines": 0,
     "totalLines": 4,
     "gameDate": "2026-12-08",
-    "generatedAt": "2026-12-08T09:35:03-05:00"
+    "generatedAt": "2026-12-08T10:04:31-05:00"
   },
   {
     "homeABV": "SJS",
@@ -2769,7 +2769,7 @@
     },
     "outcome": "SJS, SJS: 0.7263 v SEA: 0.67389      Expected difference: 0.128, (SJS: 3.12728 v SEA: 2.99928) (SJS: 53.09% , SEA: 46.91%)",
     "startingTime": "22:05:00",
-    "timeLastRun": "09:35:25",
+    "timeLastRun": "10:04:53",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -2779,6 +2779,6 @@
     "correctLines": 0,
     "totalLines": 2,
     "gameDate": "2026-12-08",
-    "generatedAt": "2026-12-08T09:35:25-05:00"
+    "generatedAt": "2026-12-08T10:04:53-05:00"
   }
 ]
