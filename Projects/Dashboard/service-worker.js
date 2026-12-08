@@ -45,6 +45,27 @@ self.addEventListener("fetch", event => {
   try { url = new URL(request.url); } catch { return; }
   if (url.origin !== self.location.origin || !url.pathname.startsWith(BASE_PATH)) return;
 
+  // NHL Overview replay is published independently of the app version.
+  // Prefer current data online; keep the last good data for offline use.
+  const replayPrefix = BASE_PATH + "NHL-Analytics/data/replay/";
+  if (request.mode !== "navigate" && url.pathname.startsWith(replayPrefix) &&
+      /^(index|season-[0-9]{8})\.json$/.test(url.pathname.slice(replayPrefix.length))) {
+    event.respondWith((async () => {
+      let response;
+      try { response = await fetch(request, { cache: "no-cache" }); } catch { /* offline */ }
+      if (response?.ok) {
+        try {
+          const cache = await caches.open(CACHE_NAME);
+          await cache.put(request, response.clone());
+        } catch { /* return live data even if storage fails */ }
+        return response;
+      }
+      if (response && response.status < 500) return response;
+      return (await caches.match(request)) || response || Response.error();
+    })());
+    return;
+  }
+
   if (request.mode === "navigate") {
     event.respondWith(
       fetch(request)
