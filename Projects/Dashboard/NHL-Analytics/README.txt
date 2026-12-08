@@ -793,3 +793,7 @@ VERSION 0.6.6 CHANGES
   chart shows smoothed versus raw accuracy against the cut-off.
 - Replay JSON still loads with ?v=VERSION so a cached older index cannot drop the table.
 
+
+Version 0.6.7: Fresh Overview Scores
+- Refresh now reloads the replay index and season data; replay JSON is network-first with an offline cache fallback.
+- This does not alter the prediction model, live Game History, or the Pi scheduler.

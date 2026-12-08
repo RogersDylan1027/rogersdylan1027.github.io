@@ -94,7 +94,7 @@
     loginUrl: BASE_PATH + "login.html",
     projectsUrl: BASE_PATH + "projects.json",
     manifestUrl: BASE_PATH + "manifest.webmanifest?v=0.11.4",
-    serviceWorkerUrl: BASE_PATH + "service-worker.js?v=0.11.4",
+    serviceWorkerUrl: BASE_PATH + "service-worker.js?v=0.11.4-nhl1",
     pwaRuntimeUrl: BASE_PATH + "dashboard-pwa.js?v=0.11.4",
     accountAccessRuntimeUrl: BASE_PATH + "dashboard-account-access.js?v=0.11.4",
     piRuntimeUrl: BASE_PATH + "dashboard-pi.js?v=0.11.4",
