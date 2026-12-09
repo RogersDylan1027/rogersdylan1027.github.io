@@ -3757,43 +3757,183 @@
     "homeScorers": "Macklin Celebrini, SJS: 0.35498      (0.546123076923077)",
     "awayScorers": {},
     "allHomePoints": {
-      "Macklin Celebrini": ["1.1093", "76.63%", "3.6696"],
-      "Ty Dellandrea": ["0.0041", "14.8%", "0.9542"],
-      "Adam Gaudette": ["0.0638", "21.25%", "1.2495"],
-      "Barclay Goodrow": ["0.0064", "13.56%", "0.8455"],
-      "Collin Graf": ["0.1042", "37.65%", "1.3926"],
-      "Cam Lund": ["0.0542", "22.97%", "1.8807"],
-      "Michael Misa": ["0.125", "41%", "1.8029"],
-      "Kiefer Sherwood": ["0.1721", "38.97%", "2.0156"],
-      "Will Smith": ["0.3334", "52.27%", "2.2088"],
-      "Ivar Stenberg": ["0.2107", "46.08%", "1.7174"],
-      "Tyler Toffoli": ["0.1802", "40.25%", "1.9077"],
-      "Alexander Wennberg": ["0.1306", "44.21%", "1.8526"],
-      "Luca Cagnoni": ["0.0751", "24.65%", "1.9832"],
-      "Sam Dickinson": ["0.0179", "24.93%", "1.433"],
-      "Michael Kesselring": ["0.0073", "19.49%", "1.4935"],
-      "Darnell Nurse": ["0.0572", "25%", "1.6931"],
-      "Dmitry Orlov": ["0.0312", "25.43%", "1.218"],
-      "Jacob Trouba": ["0.0912", "34.81%", "1.4175"]
+      "Macklin Celebrini": [
+        "1.1093",
+        "76.63%",
+        "3.6696"
+      ],
+      "Ty Dellandrea": [
+        "0.0041",
+        "14.8%",
+        "0.9542"
+      ],
+      "Adam Gaudette": [
+        "0.0638",
+        "21.25%",
+        "1.2495"
+      ],
+      "Barclay Goodrow": [
+        "0.0064",
+        "13.56%",
+        "0.8455"
+      ],
+      "Collin Graf": [
+        "0.1042",
+        "37.65%",
+        "1.3926"
+      ],
+      "Cam Lund": [
+        "0.0542",
+        "22.97%",
+        "1.8807"
+      ],
+      "Michael Misa": [
+        "0.125",
+        "41%",
+        "1.8029"
+      ],
+      "Kiefer Sherwood": [
+        "0.1721",
+        "38.97%",
+        "2.0156"
+      ],
+      "Will Smith": [
+        "0.3334",
+        "52.27%",
+        "2.2088"
+      ],
+      "Ivar Stenberg": [
+        "0.2107",
+        "46.08%",
+        "1.7174"
+      ],
+      "Tyler Toffoli": [
+        "0.1802",
+        "40.25%",
+        "1.9077"
+      ],
+      "Alexander Wennberg": [
+        "0.1306",
+        "44.21%",
+        "1.8526"
+      ],
+      "Luca Cagnoni": [
+        "0.0751",
+        "24.65%",
+        "1.9832"
+      ],
+      "Sam Dickinson": [
+        "0.0179",
+        "24.93%",
+        "1.433"
+      ],
+      "Michael Kesselring": [
+        "0.0073",
+        "19.49%",
+        "1.4935"
+      ],
+      "Darnell Nurse": [
+        "0.0572",
+        "25%",
+        "1.6931"
+      ],
+      "Dmitry Orlov": [
+        "0.0312",
+        "25.43%",
+        "1.218"
+      ],
+      "Jacob Trouba": [
+        "0.0912",
+        "34.81%",
+        "1.4175"
+      ]
     },
     "allAwayPoints": {
-      "Matty Beniers": ["0.2555", "46.81%", "1.9297"],
-      "Jordan Eberle": ["0.3287", "46.48%", "1.9987"],
-      "Jagger Firkus": ["0.027", "21.14%", "1.4036"],
-      "Frederick Gaudreau": ["0.1221", "37.51%", "1.1781"],
-      "Kaapo Kakko": ["0.1218", "42.38%", "1.3781"],
-      "Jacob Melanson": ["0.0111", "14.52%", "0.9651"],
-      "Ben Meyers": ["0.04", "24.84%", "0.8877"],
-      "Mackie Samoskevich": ["0.2036", "42.62%", "1.8168"],
-      "Chandler Stephenson": ["0.0808", "44.54%", "0.9775"],
-      "Ryan Winterton": ["0.0947", "32.42%", "1.6753"],
-      "Matthew Wood": ["0.0961", "30.4%", "1.4174"],
-      "Vince Dunn": ["0.1951", "40.16%", "1.6843"],
-      "Ryker Evans": ["0.0742", "27.28%", "0.9465"],
-      "Adam Larsson": ["0.0258", "19.68%", "0.8746"],
-      "Ryan Lindgren": ["0.0151", "13.39%", "0.761"],
-      "Josh Mahura": ["0.0107", "11.5%", "0.7881"],
-      "Brandon Montour": ["0.3651", "48.24%", "1.9231"]
+      "Matty Beniers": [
+        "0.2555",
+        "46.81%",
+        "1.9297"
+      ],
+      "Jordan Eberle": [
+        "0.3287",
+        "46.48%",
+        "1.9987"
+      ],
+      "Jagger Firkus": [
+        "0.027",
+        "21.14%",
+        "1.4036"
+      ],
+      "Frederick Gaudreau": [
+        "0.1221",
+        "37.51%",
+        "1.1781"
+      ],
+      "Kaapo Kakko": [
+        "0.1218",
+        "42.38%",
+        "1.3781"
+      ],
+      "Jacob Melanson": [
+        "0.0111",
+        "14.52%",
+        "0.9651"
+      ],
+      "Ben Meyers": [
+        "0.04",
+        "24.84%",
+        "0.8877"
+      ],
+      "Mackie Samoskevich": [
+        "0.2036",
+        "42.62%",
+        "1.8168"
+      ],
+      "Chandler Stephenson": [
+        "0.0808",
+        "44.54%",
+        "0.9775"
+      ],
+      "Ryan Winterton": [
+        "0.0947",
+        "32.42%",
+        "1.6753"
+      ],
+      "Matthew Wood": [
+        "0.0961",
+        "30.4%",
+        "1.4174"
+      ],
+      "Vince Dunn": [
+        "0.1951",
+        "40.16%",
+        "1.6843"
+      ],
+      "Ryker Evans": [
+        "0.0742",
+        "27.28%",
+        "0.9465"
+      ],
+      "Adam Larsson": [
+        "0.0258",
+        "19.68%",
+        "0.8746"
+      ],
+      "Ryan Lindgren": [
+        "0.0151",
+        "13.39%",
+        "0.761"
+      ],
+      "Josh Mahura": [
+        "0.0107",
+        "11.5%",
+        "0.7881"
+      ],
+      "Brandon Montour": [
+        "0.3651",
+        "48.24%",
+        "1.9231"
+      ]
     },
     "allHomeShotChances": {
       "Macklin Celebrini": {
@@ -4016,8 +4156,14 @@
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
     "awayLogLoss": {},
-    "bettingLines": ["SJS: Money Line", "Macklin Celebrini: +1 Point"],
-    "correctBettingLines": [0, 0],
+    "bettingLines": [
+      "SJS: Money Line",
+      "Macklin Celebrini: +1 Point"
+    ],
+    "correctBettingLines": [
+      0,
+      0
+    ],
     "correctLines": 0,
     "totalLines": 2,
     "gameDate": "2026-12-08",
