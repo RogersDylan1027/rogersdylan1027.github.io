@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>NHL Analytics · Version 0.6.7</title>
-  <meta name="description" content="My Dashboard NHL Analytics · Version 0.6.7 · Playoff odds by date">
+  <title>NHL Analytics · Version 0.6.8</title>
+  <meta name="description" content="My Dashboard NHL Analytics · Version 0.6.8 · Playoff odds by date">
   <meta name="theme-color" content="#f2f5f9" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0b111c" media="(prefers-color-scheme: dark)">
   <script src="../dashboard-config.js?v=0.11.4-nhl1"></script>
@@ -47,12 +47,11 @@
     .pick-conv .ov-selected td{font-weight:800}
 
     .ov-table{min-width:0}.ov-table tr.ov-selected td{background:var(--card2)}.link-btn{border:0;background:none;padding:0;color:var(--accent);font-weight:700;cursor:pointer;font-size:inherit}.ov-method p,.ov-method li{font-size:13px;line-height:1.5;color:var(--text)}.ov-method ul{padding-left:18px;margin:6px 0}
-    .pk-controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}.pk-list{display:grid;gap:8px}.pk-row{border:1px solid var(--line);border-left:4px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card2);font-size:13px;line-height:1.5}.pk-row.hit{border-left-color:#1a8f4d}.pk-row.miss{border-left-color:#c0392b}
-    .pk-main{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;justify-content:space-between}.pk-date{color:var(--muted);font-size:12px;font-weight:700;min-width:84px}.pk-match{font-weight:700;flex:1 1 180px}.pk-win{font-weight:900}.pk-ot{margin-left:6px;color:var(--muted);font-size:11px;font-weight:800}
-    .pk-result{font-size:12px;font-weight:800;padding:2px 9px;border-radius:99px;background:var(--line2);color:var(--muted)}.pk-result.hit{background:rgba(26,143,77,.15);color:#1a8f4d}.pk-result.miss{background:rgba(192,57,43,.15);color:#c0392b}
-    .pk-tag{font-size:11px;font-weight:800;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:1px 7px;margin-left:4px}.pk-cmp{color:var(--muted)}.pk-same{color:#1a8f4d;font-weight:700}.pk-diff{color:#c27b00;font-weight:800}
-    .pk-players{margin-top:4px;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}.pk-plabel{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-right:4px}.pk-chip{border:1px solid var(--line);border-radius:99px;padding:1px 8px;font-size:12px}.pk-chip.hit{border-color:#1a8f4d}.pk-chip.miss{border-color:#c0392b}
-    @media(prefers-color-scheme:dark){.pk-result.hit,.pk-row.hit .pk-same{color:#5fd68f}.pk-result.miss{color:#ff8a7a}.pk-diff{color:#f0b24a}}
+    .pk-controls{display:flex;align-items:end;gap:10px 16px;flex-wrap:wrap;margin-bottom:10px}.pk-list{display:grid;gap:8px}
+    .pk-day{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card2);font-size:13px}
+    .pk-day h4{margin:0 0 8px;font-size:15px}.pk-day dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:8px;margin:0}
+    .pk-day dt{color:var(--muted);font-size:12px}.pk-day dd{font-weight:800;margin:2px 0 0}.pk-day p{margin:6px 0 0}
+    @media(max-width:480px){.pk-day dl{grid-template-columns:minmax(44px,.55fr) repeat(2,minmax(0,1fr))}}
     @media(max-width:980px){.metrics.ov-metrics-4{grid-template-columns:repeat(2,1fr)}}
     @media(max-width:640px){.metrics.ov-metrics-4 .metric:last-child{grid-column:auto}.ov-controls{width:100%}.ov-controls .field{flex:1 1 140px}.seg{display:flex}.seg button{flex:1;padding:8px 6px;font-size:12px}}
     @media(max-width:980px){.metrics{grid-template-columns:repeat(3,1fr)}.grid-2{grid-template-columns:1fr}.today-grid{grid-template-columns:1fr}.team-grid{grid-template-columns:repeat(2,1fr)}}
@@ -150,7 +149,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <button class="back" id="backBtn" type="button" aria-label="Back to Dashboard">Dashboard</button>
-      <div class="brand"><h1>NHL Analytics</h1><p>Version 0.6.7 · Current model Overview</p></div>
+      <div class="brand"><h1>NHL Analytics</h1><p>Version 0.6.8 · Current model Overview</p></div>
       <button class="refresh" id="refreshBtn" type="button" aria-label="Refresh NHL data">Refresh</button>
     </div>
     <div class="nav-wrap"><nav class="tabs" role="tablist" aria-label="NHL Analytics sections">
@@ -189,8 +188,8 @@
       </div>
       <div class="metrics ov-metrics-4" id="ovPointMetrics"></div>
       <div class="grid-2"><section class="panel"><div class="panel-head"><h3 id="overviewChartTitle">Moneyline Accuracy Over Time</h3><span class="panel-note" id="overviewChartNote">Through each game day, cumulative</span></div><div id="accuracyChart"></div></section><section class="panel"><div class="panel-head"><h3>Moneyline Calibration</h3><span class="panel-note">Pick confidence vs how often it won</span></div><div id="ovCalibration"></div></section></div>
-      <section class="panel" style="margin-bottom:14px" id="pkPanel"><div class="panel-head"><h3>Pick Results</h3><span class="panel-note" id="pkNote"></span></div>
-        <div class="pk-controls"><div class="field"><label for="pkFilter">Show</label><select id="pkFilter"></select></div><div class="field"><label for="pkSort">Order</label><select id="pkSort"><option value="new">Newest first</option><option value="old">Oldest first</option></select></div></div>
+      <section class="panel" style="margin-bottom:14px" id="pkPanel"><div class="panel-head"><h3>Daily Results</h3><span class="panel-note" id="pkNote" role="status"></span></div>
+        <div class="pk-controls"><div class="field"><label for="pkSort">Order</label><select id="pkSort"><option value="new">Newest first</option><option value="old">Oldest first</option></select></div><button id="pkGames" class="link-btn" type="button">See individual games</button></div>
         <div id="pkList" class="pk-list"></div><button id="pkMore" class="load-more hidden" type="button">Show more</button></section>
       <section class="panel" style="margin-bottom:14px"><div class="panel-head"><h3 id="ovMonthsTitle">Month by Month</h3><span class="panel-note" id="ovMonthsNote">Tap a month to filter the page</span></div><div id="ovMonths"></div></section>
       <div class="grid-2"><section class="panel"><div class="panel-head"><h3>Player Point Calibration</h3><span class="panel-note" id="ovPointCalibrationNote"></span></div><div id="ovPointCalibration"></div></section><section class="panel ov-method"><div class="panel-head"><h3>How These Numbers Are Made</h3></div><div id="ovMethod"></div></section></div>
@@ -259,7 +258,7 @@
   </main>
   <footer class="footer">NHL Analytics reads model outputs produced by the NHL-Predictions repository. It does not recalculate or replace the prediction model.</footer>
 </div>
-<script src="./nhl-analytics.js?v=0.6.7"></script>
+<script src="./nhl-analytics.js?v=0.6.8"></script>
 <script src="./playoff-odds.js?v=0.6.6"></script>
 </body>
 </html>

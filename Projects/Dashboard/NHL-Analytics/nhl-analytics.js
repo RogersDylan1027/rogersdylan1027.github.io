@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const VERSION = "0.6.7";
+  const VERSION = "0.6.8";
   const HISTORY_URL = "/All%20Results.json";
   const TODAY_URL = "/Game%20Results.json";
   const PICKS_STORAGE_KEY = "nhlAnalyticsModelPicks:v1";
@@ -488,7 +488,7 @@
   }
   const accPct = v => Math.round(v * 1000) / 10; // 0.77607 → 77.6, 0.91666 → 91.7
   const REPLAY_BASE = "./data/replay/", RESULTS_BASE = "./data/results/";
-  const OV = { targetAcc: savedTargetAcc() ?? TARGET_DEFAULT, pickCut: 68, last: null, cutTable: null, schedule: null, seasonBins: null, season: currentSeasonKey(), month: "", index: null, files: new Map(), replayEpoch: 0, official: null, officialFiles: new Map(), seq: 0, rows: [], pkShown: 40, pkFilter: "all", pkSort: "new" };
+  const OV = { targetAcc: savedTargetAcc() ?? TARGET_DEFAULT, pickCut: 68, last: null, cutTable: null, schedule: null, seasonBins: null, season: currentSeasonKey(), month: "", index: null, files: new Map(), replayEpoch: 0, official: null, officialFiles: new Map(), seq: 0, dailyResults: [], pkShown: 14, pkSort: "new" };
   const ML_BUCKETS = [[0.5,0.525,"50–52.5% (toss-up)"],[0.525,0.55,"52.5–55%"],[0.55,0.6,"55–60%"],[0.6,0.65,"60–65%"],[0.65,0.7,"65–70%"],[0.7,1.0001,"70%+"]];
   const MONTH_NAMES = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const monthLabel = ym => { const [y,m] = String(ym).split("-"); return MONTH_NAMES[Number(m)-1] + " " + y; };
@@ -630,60 +630,56 @@
   function bucketTable(buckets, labelFn, note) {
     return '<div class="table-wrap"><table class="data-table ov-table"><thead><tr><th>' + note + '</th><th>Picks</th><th>Avg chance</th><th>Actual</th></tr></thead><tbody>' + buckets.filter(b => b.n).map(b => '<tr><td class="nowrap">' + esc(labelFn(b)) + '</td><td>' + b.n.toLocaleString() + '</td><td>' + pct(b.conf / b.n) + '</td><td><strong>' + pct(b.hits / b.n) + '</strong></td></tr>').join("") + '</tbody></table></div>';
   }
-  // ---- Pick-by-pick results list (restored in 0.5.1): one row per game for the selected record, season and month ----
-  const PK_PAGE = 40;
-  const pickRowMark = r => {
-    if (r.kind === "preseason") return { cls: "na", text: "Preseason, not scored" };
-    if (r.kind === "playoffs") return r.y === 0 || r.y === 1 ? { cls: (r.y === 1) === r.pickHome ? "hit" : "miss", text: ((r.y === 1) === r.pickHome ? "Hit" : "Miss") + " · playoffs, not counted" } : { cls: "na", text: "No official result" };
-    if ((r.y !== 0 && r.y !== 1) || r.pickHome === null) return { cls: "na", text: r.pickHome === null ? "No pick" : "No official result" };
-    return (r.y === 1) === r.pickHome ? { cls: "hit", text: "Hit" } : { cls: "miss", text: "Miss" };
-  };
-  const pickConf = r => Number.isFinite(r.pHome) && r.pickHome !== null ? (r.pickHome ? r.pHome : 1 - r.pHome) : null;
-  const chipOk = p => Number.isFinite(p.chance) && Math.round(p.chance * 1000) >= Math.round(OV.pickCut * 10);
-  const activeChips = r => (r.pp?.perPlayer || []).filter(chipOk);
-  const hasActivePlayers = r => !!(r.pp && (r.pp.perPlayer ? activeChips(r).length : r.pp.picks));
-  function pickRowHtml(r) {
-    const mark = pickRowMark(r), conf = pickConf(r), pickTeam = r.pickHome === null ? "—" : r.pickHome ? r.home : r.away;
-    const scored = r.homeGoals !== null && r.homeGoals !== undefined;
-    const winner = scored ? (r.homeGoals > r.awayGoals ? r.home : r.away) : "";
-    const side = (team, goals) => '<span class="' + (winner === team ? "pk-win" : "") + '">' + esc(team) + (scored ? " " + goals : "") + '</span>';
-    const finalNote = scored && r.ot ? ' <span class="pk-ot">' + (r.lastPeriod === "SO" ? "SO" : "OT") + '</span>' : "";
-    const tag = r.tag === "OTW" ? '<span class="pk-tag">OTW · toss-up</span>' : (conf !== null && conf < TOSS_UP_WIN_PCT ? '<span class="pk-tag">Toss-up</span>' : "");
-    let players = "";
-    const chips = activeChips(r);
-    if (r.pp) {
-      if (chips.length) {
-        players = '<div class="pk-players"><span class="pk-plabel">+1 Point picks</span>' + chips.map(p => '<span class="pk-chip ' + (p.hit ? "hit" : "miss") + '">' + esc(p.name) + (p.team ? " (" + esc(p.team) + ")" : "") + (Number.isFinite(p.chance) ? " " + pct(p.chance) : "") + (p.hit ? " ✓" : " ✗") + '</span>').join("") + '</div>';
-      } else if (r.pp.picks && !r.pp.perPlayer) {
-        players = '<div class="pk-players"><span class="pk-plabel">Player picks</span>' + r.pp.hits + ' of ' + r.pp.picks + ' listed scorers got a point' + (r.pp.names?.length ? ': ' + esc(r.pp.names.join(", ")) : "") + '</div>';
+  // One summary per date. Individual matchups live in the Games tab.
+  const PK_PAGE = 14;
+  function dailyPickResults(rows, pointDays) {
+    const byDate = new Map();
+    for (const r of rows) {
+      if (r.kind !== "regular") continue;
+      if (!byDate.has(r.date)) byDate.set(r.date, { date:r.date, games:0, scored:0, hits:0, pointPicks:0, pointHits:0 });
+      const item = byDate.get(r.date);
+      item.games++;
+      if ((r.y === 0 || r.y === 1) && Number.isFinite(r.pHome) && r.pickHome !== null) {
+        item.scored++;
+        if ((r.y === 1) === r.pickHome) item.hits++;
       }
     }
-    return '<article class="pk-row ' + mark.cls + '"><div class="pk-main"><span class="pk-date">' + esc(formatDate(r.date)) + '</span><span class="pk-match">' + side(r.away, r.awayGoals) + (scored ? " – " : " @ ") + side(r.home, r.homeGoals) + finalNote + '</span><span class="pk-result ' + mark.cls + '">' + esc(mark.text) + '</span></div>' +
-      '<div class="pk-pick">Pick: <strong>' + esc(pickTeam) + '</strong> ' + (conf !== null ? pct(conf) : "") + ' ' + tag + '</div>' + players + '</article>';
+    const pointsByDate = new Map();
+    for (const day of pointDays) {
+      if (!byDate.has(day[0])) continue;
+      if (!pointsByDate.has(day[0])) pointsByDate.set(day[0], []);
+      pointsByDate.get(day[0]).push(day);
+    }
+    for (const [date, pointRows] of pointsByDate) {
+      const p = pointStatsReplay(pointRows);
+      Object.assign(byDate.get(date), {pointPicks:p.picks, pointHits:p.hits});
+    }
+    return [...byDate.values()];
   }
-  function pickRowsFiltered() {
-    let rows = OV.rows.filter(r => OV.pkFilter === "all" || (OV.pkFilter === "hit" && pickRowMark(r).cls === "hit") || (OV.pkFilter === "miss" && pickRowMark(r).cls === "miss") ||
-      (OV.pkFilter === "toss" && (r.tag === "OTW" || (pickConf(r) !== null && pickConf(r) < TOSS_UP_WIN_PCT))) || (OV.pkFilter === "players" && hasActivePlayers(r)));
-    rows = [...rows].sort((a, b) => (OV.pkSort === "old" ? 1 : -1) * (a.date.localeCompare(b.date) || (a.home + a.away).localeCompare(b.home + b.away)));
-    return rows;
+  function dailyPickResultHtml(day) {
+    const missing = day.games - day.scored;
+    const stat = (label, value) => '<div><dt>' + label + '</dt><dd>' + value + '</dd></div>';
+    const line = day.scored ? day.hits + '–' + (day.scored - day.hits) + ' · ' + pct(day.hits / day.scored) : 'No scored picks';
+    const points = day.pointPicks ? day.pointHits + ' of ' + day.pointPicks + ' hit · ' + pct(day.pointHits / day.pointPicks) : 'No picks';
+    return '<article class="pk-day"><h4><time datetime="' + esc(day.date) + '">' + esc(formatDate(day.date)) + '</time></h4><dl>' +
+      stat("Games", day.games) + stat("Moneyline record", line) + stat("+1 point picks", points) +
+      '</dl>' + (missing ? '<p class="panel-note">' + missing + ' not scored</p>' : '') + '</article>';
   }
   function renderPickList() {
     const host = $("pkList"); if (!host) return;
-    const all = OV.rows, rows = pickRowsFiltered(), shown = rows.slice(0, OV.pkShown);
-    const hasPlayers = all.some(hasActivePlayers);
-    const opts = [["all", "All games"], ["hit", "Hits"], ["miss", "Misses"], ["toss", "Toss-ups"]].concat(hasPlayers ? [["players", "With player picks"]] : []);
-    if (!opts.some(o => o[0] === OV.pkFilter)) OV.pkFilter = "all";
-    $("pkFilter").innerHTML = opts.map(o => '<option value="' + o[0] + '">' + o[1] + '</option>').join(""); $("pkFilter").value = OV.pkFilter; $("pkSort").value = OV.pkSort;
-    const pre = all.filter(r => r.kind === "preseason").length;
-    $("pkNote").textContent = rows.length.toLocaleString() + " game" + (rows.length === 1 ? "" : "s") + " · current-model replay pick for every game" + (pre ? " · " + pre + " preseason listed, not scored" : "");
-    host.innerHTML = shown.length ? shown.map(pickRowHtml).join("") : '<div class="empty">No games match this filter.</div>';
-    const more = $("pkMore"); more.classList.toggle("hidden", rows.length <= shown.length); more.textContent = "Show " + Math.min(PK_PAGE, rows.length - shown.length) + " more (" + (rows.length - shown.length).toLocaleString() + " left)";
+    const rows = [...OV.dailyResults].sort((a, b) => (OV.pkSort === "old" ? 1 : -1) * a.date.localeCompare(b.date));
+    const shown = rows.slice(0, OV.pkShown);
+    $("pkSort").value = OV.pkSort;
+    $("pkNote").textContent = rows.length.toLocaleString() + " game day" + (rows.length === 1 ? "" : "s") + " · current-model replay";
+    host.innerHTML = shown.length ? shown.map(dailyPickResultHtml).join("") : '<div class="empty">No game days match this selection.</div>';
+    const more = $("pkMore"); more.classList.toggle("hidden", rows.length <= shown.length);
+    more.textContent = "Show " + Math.min(PK_PAGE, rows.length - shown.length) + " more days";
   }
   function renderOverviewBody(data) {
     populateMonthSelect(data.rows);
     const rows = OV.month ? data.rows.filter(r => r.date.startsWith(OV.month)) : data.rows;
-    OV.rows = rows; OV.pkShown = PK_PAGE; renderPickList();
     const days = OV.month ? data.pointDays.filter(([d]) => d.startsWith(OV.month)) : data.pointDays;
+    OV.dailyResults = dailyPickResults(rows, days); OV.pkShown = PK_PAGE; renderPickList();
     const s = moneylineStats(rows);
     const scope = (OV.season ? OV.season.replace("-", "–") : "All seasons") + (OV.month ? ", " + monthLabel(OV.month) : "");
     const span = rows.length ? formatDate(rows.map(r => r.date).sort()[0]) + " – " + formatDate(rows.map(r => r.date).sort().at(-1)) : "no games";
@@ -1279,7 +1275,6 @@
   ["gameSearch","teamFilter","dateFrom","dateTo"].forEach(id=>$(id).addEventListener(id==="gameSearch"?"input":"change",applyGameFilters));
   $("gamesSeason").addEventListener("change",event=>setSelectedSeason(event.target.value));
   $("overviewSeason").addEventListener("change",event=>{OV.season=event.target.value;OV.month="";renderOverview();});
-  $("pkFilter").addEventListener("change",event=>{OV.pkFilter=event.target.value;OV.pkShown=PK_PAGE;renderPickList();});
   $("pkSort").addEventListener("change",event=>{OV.pkSort=event.target.value;OV.pkShown=PK_PAGE;renderPickList();});
   $("pickSave").addEventListener("click",savePickCut);$("pickReset").addEventListener("click",resetPickCut);
   $("pickConv")?.addEventListener("toggle",()=>{if($("pickConv").open){renderPickConv();$("pickConvGrid")?.querySelector(".ov-selected")?.scrollIntoView({block:"nearest"});}});
@@ -1287,6 +1282,7 @@
   $("pickInput").addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();savePickCut();}});
   $("pickInput").addEventListener("input",()=>{const v=accClean($("pickInput").value),table=tableReady(OV.cutTable)?OV.cutTable:null;if(!table){renderPickControl("Replay data is still loading. Try again in a moment.",false);return;}const bad=v===null||v<table.lo||v>table.hi;renderPickControl(bad?rangeMessage(v,table):v===OV.targetAcc?undefined:"Not saved yet. Press Save to use "+pickLabel(v)+".",bad);});
   renderPickControl();
+  $("pkGames").addEventListener("click",()=>switchView("games"));
   $("pkMore").addEventListener("click",()=>{OV.pkShown+=PK_PAGE;renderPickList();});
   $("overviewMonth").addEventListener("change",event=>{OV.month=event.target.value;renderOverview();});
   $("ovMonths").addEventListener("click",event=>{const b=event.target.closest("[data-month],[data-season]");if(!b)return;if(b.dataset.season){OV.season=b.dataset.season;OV.month="";}else OV.month=OV.month===b.dataset.month?"":b.dataset.month;renderOverview();});
