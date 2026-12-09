@@ -247,7 +247,7 @@
     },
     "outcome": "NJD, NJD: 1.02218 v DET: 0.72056      Expected difference: 0.87686, (NJD: 3.43967 v DET: 2.56281) (NJD: 65.44% , DET: 34.56%)",
     "startingTime": "19:05:00",
-    "timeLastRun": "11:31:20",
+    "timeLastRun": "12:01:30",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -257,7 +257,7 @@
     "correctLines": 0,
     "totalLines": 2,
     "gameDate": "2026-12-09",
-    "generatedAt": "2026-12-09T11:31:20-05:00"
+    "generatedAt": "2026-12-09T12:01:30-05:00"
   },
   {
     "homeABV": "DAL",
@@ -521,7 +521,7 @@
     },
     "outcome": "DAL, DAL: 1.1484 v TOR: 0.90882      Expected difference: 0.94529, (DAL: 3.55262 v TOR: 2.60733) (DAL: 66.79% , TOR: 33.21%)",
     "startingTime": "19:35:00",
-    "timeLastRun": "11:31:48",
+    "timeLastRun": "12:01:58",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -531,7 +531,7 @@
     "correctLines": 0,
     "totalLines": 3,
     "gameDate": "2026-12-09",
-    "generatedAt": "2026-12-09T11:31:49-05:00"
+    "generatedAt": "2026-12-09T12:01:59-05:00"
   },
   {
     "homeABV": "LAK",
@@ -574,8 +574,8 @@
       "Tyler Toffoli": ["0.1837", "35.24%", "1.7417"],
       "Alexander Wennberg": ["0.1388", "40.61%", "1.7198"],
       "Luca Cagnoni": ["0.0636", "21.45%", "1.7332"],
-      "Sam Dickinson": ["0.0162", "21.69%", "1.2547"],
-      "Michael Kesselring": ["0.0073", "16.94%", "1.4389"],
+      "Sam Dickinson": ["0.0162", "21.69%", "1.2551"],
+      "Michael Kesselring": ["0.0073", "16.94%", "1.4384"],
       "Darnell Nurse": ["0.0505", "20.68%", "1.462"],
       "Dmitry Orlov": ["0.0282", "20.96%", "1.1074"],
       "Jacob Trouba": ["0.069", "24.88%", "1.3022"]
@@ -770,16 +770,16 @@
         "4+": "9.32%"
       },
       "Sam Dickinson": {
-        "1+": "73.77%",
-        "2+": "38.66%",
-        "3+": "15.66%",
+        "1+": "73.78%",
+        "2+": "38.68%",
+        "3+": "15.67%",
         "4+": "5.4%"
       },
       "Michael Kesselring": {
-        "1+": "77.02%",
-        "2+": "43.8%",
-        "3+": "19.28%",
-        "4+": "7.16%"
+        "1+": "77.01%",
+        "2+": "43.78%",
+        "3+": "19.27%",
+        "4+": "7.15%"
       },
       "Darnell Nurse": {
         "1+": "76.46%",
@@ -802,7 +802,7 @@
     },
     "outcome": "LAK, LAK: 1.058 v SJS: 0.826      Expected difference: 0.72038, (LAK: 3.43674 v SJS: 2.71636) (LAK: 66.97% , SJS: 33.03%)",
     "startingTime": "21:35:00",
-    "timeLastRun": "11:32:12",
+    "timeLastRun": "12:02:22",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -812,6 +812,6 @@
     "correctLines": 0,
     "totalLines": 2,
     "gameDate": "2026-12-09",
-    "generatedAt": "2026-12-09T11:32:12-05:00"
+    "generatedAt": "2026-12-09T12:02:22-05:00"
   }
 ]
