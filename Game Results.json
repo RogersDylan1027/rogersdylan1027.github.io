@@ -380,19 +380,19 @@
     "outcome": "NJD, NJD: 1.02218 v DET: 0.72056      Expected difference: 0.87686, (NJD: 3.43967 v DET: 2.56281) (NJD: 65.44% , DET: 34.56%)",
     "startingTime": "19:05:00",
     "timeLastRun": "19:01:19",
-    "homeMeanSquaredError": {},
-    "awayMeanSquaredError": {},
-    "homeLogLoss": {},
-    "awayLogLoss": {},
+    "homeMeanSquaredError": 0.2319,
+    "awayMeanSquaredError": 0.1967,
+    "homeLogLoss": 0.6489,
+    "awayLogLoss": 0.5776,
     "bettingLines": [
       "NJD: Money Line",
       "Jack Hughes: +1 Point"
     ],
     "correctBettingLines": [
-      0,
-      0
+      1,
+      1
     ],
-    "correctLines": 0,
+    "correctLines": 2,
     "totalLines": 2,
     "gameDate": "2026-12-09",
     "generatedAt": "2026-12-09T19:01:19-05:00"
@@ -803,21 +803,21 @@
     "outcome": "DAL, DAL: 1.1484 v TOR: 0.90882      Expected difference: 0.94529, (DAL: 3.55262 v TOR: 2.60733) (DAL: 66.79% , TOR: 33.21%)",
     "startingTime": "19:35:00",
     "timeLastRun": "19:31:13",
-    "homeMeanSquaredError": {},
-    "awayMeanSquaredError": {},
-    "homeLogLoss": {},
-    "awayLogLoss": {},
+    "homeMeanSquaredError": 0.2063,
+    "awayMeanSquaredError": 0.1218,
+    "homeLogLoss": 0.5889,
+    "awayLogLoss": 0.4034,
     "bettingLines": [
       "DAL: Money Line",
       "Mikko Rantanen: +1 Point",
       "Jason Robertson: +1 Point"
     ],
     "correctBettingLines": [
-      0,
-      0,
-      0
+      1,
+      1,
+      1
     ],
-    "correctLines": 0,
+    "correctLines": 3,
     "totalLines": 3,
     "gameDate": "2026-12-09",
     "generatedAt": "2026-12-09T19:31:13-05:00"
@@ -1236,19 +1236,19 @@
     "outcome": "LAK, LAK: 1.058 v SJS: 0.91284      Expected difference: 0.68748, (LAK: 3.43674 v SJS: 2.74926) (LAK: 65.79% , SJS: 34.21%)",
     "startingTime": "21:35:00",
     "timeLastRun": "21:31:23",
-    "homeMeanSquaredError": {},
-    "awayMeanSquaredError": {},
-    "homeLogLoss": {},
-    "awayLogLoss": {},
+    "homeMeanSquaredError": 0.1909,
+    "awayMeanSquaredError": 0.2153,
+    "homeLogLoss": 0.5717,
+    "awayLogLoss": 0.627,
     "bettingLines": [
       "LAK: Money Line",
       "Macklin Celebrini: +1 Point"
     ],
     "correctBettingLines": [
-      0,
-      0
+      1,
+      1
     ],
-    "correctLines": 0,
+    "correctLines": 2,
     "totalLines": 2,
     "gameDate": "2026-12-09",
     "generatedAt": "2026-12-09T21:31:23-05:00"
