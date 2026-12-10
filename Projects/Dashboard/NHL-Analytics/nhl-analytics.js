@@ -1078,16 +1078,6 @@
     return games.map((g,i)=>({g,i,t:gameStartInstant(g)?.getTime()})).sort((a,b)=>(Number.isFinite(a.t)?a.t:Infinity)-(Number.isFinite(b.t)?b.t:Infinity)||a.i-b.i).map(x=>x.g);
   }
 
-
-  // This note is editorial lineup context, never an input to model scoring.
-  const finleyGameDate = "2026-12-10";
-  function renderFinleyGameNote(games) {
-    const note = $("finleyToday");
-    if (!note) return;
-    note.hidden = easternDateKey() !== finleyGameDate ||
-      !games.some(g => g.gameDate === finleyGameDate && g.home === "NYI" && g.away === "CGY");
-  }
-
   const comparisonNumber = value => value == null || value === "" ? null : num(value);
   let compareSeq = 0, compareTimer, compareOpened = false;
   const compareSearchValue = value => String(value).normalize("NFD").replace(/[\u0300-\u036f]/g, "")
@@ -1206,7 +1196,6 @@
 
 
   function renderToday(){
-    renderFinleyGameNote(state.today);
     const games=state.today,predicted=games.filter(g=>g.outcome.winner).length,confirmedGoalies=sum(games.map(g=>(goalieName(g.homeGoalie)?1:0)+(goalieName(g.awayGoalie)?1:0))),totalGoalieSlots=games.length*2,betCount=sum(games.map(g=>g.bets.length));
     const dataDate=todayDataDate(),stale=isStaleToday();
     const heading=dataDate?longDate(dataDate):longDate(easternDateKey());
@@ -1418,7 +1407,6 @@
   $("loadMoreGames").addEventListener("click",()=>{state.shown+=100;renderGamesTable();});
   window.NHLA={teamLogo,teamInfo};
   $("compareSearch").addEventListener("input",queueComparisonSearch);
-  $("finleyCompareLink").addEventListener("click",()=>{switchView("compare");$("compareTab").focus();});
   const initial=location.hash.slice(1);if(["overview","podds","today","games","model","betting","roster","compare"].includes(initial))switchView(initial);
   loadSelectedPicks();
   setupRosterSimulation();

@@ -800,4 +800,4 @@ Version 0.6.7: Fresh Overview Scores
 
 Version 0.6.9: Player Comparison
 
-Search comparison rows published by the signed-in dashboard’s existing data source. The dated Quinn Finley note is lineup context only and does not alter the model. Today shows the note only on December 10, 2026, Eastern time, when the Calgary–Islanders matchup is present.
+Search comparison rows published by the signed-in dashboard’s existing data source. Published prospect rows are searchable even when a player has no NHL game history. This tab does not alter matchup predictions.
