@@ -43,8 +43,7 @@
       "Adam Fox": ["0.0839", "46.79%", "1.2524"],
       "Vladislav Gavrikov": ["0.0793", "29.5%", "1.3132"],
       "Marcus Pettersson": ["0.0115", "16.47%", "0.5641"],
-      "Matthew Robertson": ["0.0171", "11.09%", "0.8935"],
-      "Braden Schneider": ["0.0099", "14.86%", "1.2728"]
+      "Matthew Robertson": ["0.0171", "11.09%", "0.8935"]
     },
     "allHomeShotChances": {
       "Viktor Arvidsson": {
@@ -258,17 +257,11 @@
         "2+": "19.97%",
         "3+": "6.15%",
         "4+": "1.71%"
-      },
-      "Braden Schneider": {
-        "1+": "72.65%",
-        "2+": "37.4%",
-        "3+": "14.91%",
-        "4+": "5.13%"
       }
     },
-    "outcome": "DET, DET: 0.70281 v NYR: 0.50349      Expected difference: 0.49441, (DET: 3.04438 v NYR: 2.54997) (DET: 59.56% , NYR: 40.44%)",
+    "outcome": "DET, DET: 0.70281 v NYR: 0.50033      Expected difference: 0.49561, (DET: 3.04438 v NYR: 2.54877) (DET: 59.62% , NYR: 40.38%)",
     "startingTime": "19:05:00",
-    "timeLastRun": "09:31:26",
+    "timeLastRun": "10:01:23",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -278,7 +271,7 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-11",
-    "generatedAt": "2026-12-11T09:31:26-05:00"
+    "generatedAt": "2026-12-11T10:01:23-05:00"
   },
   {
     "homeABV": "PHI",
@@ -542,7 +535,7 @@
     },
     "outcome": "PHI, PHI: 0.79356 v CGY: 0.62489      Expected difference: 0.47793, (PHI: 3.09662 v CGY: 2.61869) (PHI: 61.08% , CGY: 38.92%)",
     "startingTime": "19:05:00",
-    "timeLastRun": "09:31:53",
+    "timeLastRun": "10:01:50",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -552,7 +545,7 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-11",
-    "generatedAt": "2026-12-11T09:31:53-05:00"
+    "generatedAt": "2026-12-11T10:01:51-05:00"
   },
   {
     "homeABV": "CAR",
@@ -816,7 +809,7 @@
     },
     "outcome": "CAR, CAR: 1.01801 v NYI: 0.76779      Expected difference: 1.56223, (CAR: 3.74562 v NYI: 2.18339) (CAR: 76.35% , NYI: 23.65%)",
     "startingTime": "19:05:00",
-    "timeLastRun": "09:32:14",
+    "timeLastRun": "10:02:12",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -826,7 +819,7 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-11",
-    "generatedAt": "2026-12-11T09:32:14-05:00"
+    "generatedAt": "2026-12-11T10:02:12-05:00"
   },
   {
     "homeABV": "SJS",
@@ -1097,7 +1090,7 @@
     },
     "outcome": "LAK, SJS: 0.83045 v LAK: 1.08175      Expected difference: 0.24443, (SJS: 2.98139 v LAK: 3.22582) (SJS: 43.08% , LAK: 56.92%)",
     "startingTime": "22:05:00",
-    "timeLastRun": "09:32:33",
+    "timeLastRun": "10:02:35",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -1107,6 +1100,6 @@
     "correctLines": 0,
     "totalLines": 2,
     "gameDate": "2026-12-11",
-    "generatedAt": "2026-12-11T09:32:33-05:00"
+    "generatedAt": "2026-12-11T10:02:35-05:00"
   }
 ]
