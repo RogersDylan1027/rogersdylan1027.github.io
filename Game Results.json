@@ -261,7 +261,7 @@
     },
     "outcome": "DET, DET: 0.70281 v NYR: 0.50033      Expected difference: 0.49561, (DET: 3.04438 v NYR: 2.54877) (DET: 59.62% , NYR: 40.38%)",
     "startingTime": "19:05:00",
-    "timeLastRun": "11:31:26",
+    "timeLastRun": "12:01:23",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -271,7 +271,7 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-11",
-    "generatedAt": "2026-12-11T11:31:26-05:00"
+    "generatedAt": "2026-12-11T12:01:23-05:00"
   },
   {
     "homeABV": "PHI",
@@ -314,7 +314,7 @@
       "Joel Hanley": ["0.0142", "12.18%", "0.6374"],
       "Yan Kuznetsov": ["0.0109", "13.17%", "0.9825"],
       "Jake Middleton": ["0.0435", "20.46%", "1.1584"],
-      "Simon Nemec": ["0.0986", "31.71%", "1.4236"],
+      "Simon Nemec": ["0.0999", "31.78%", "1.4653"],
       "Zayne Parekh": ["0.0712", "30.13%", "1.5998"],
       "Zach Whitecloud": ["0.0403", "22.86%", "1.1184"]
     },
@@ -508,10 +508,10 @@
         "4+": "3.8%"
       },
       "Simon Nemec": {
-        "1+": "76.03%",
-        "2+": "42.37%",
-        "3+": "18.32%",
-        "4+": "6.74%"
+        "1+": "76.88%",
+        "2+": "43.69%",
+        "3+": "19.28%",
+        "4+": "7.22%"
       },
       "Zayne Parekh": {
         "1+": "79.69%",
@@ -526,9 +526,9 @@
         "4+": "3.65%"
       }
     },
-    "outcome": "PHI, PHI: 0.78624 v CGY: 0.62489      Expected difference: 0.47516, (PHI: 3.09385 v CGY: 2.61869) (PHI: 60.97% , CGY: 39.03%)",
+    "outcome": "PHI, PHI: 0.78624 v CGY: 0.62531      Expected difference: 0.475, (PHI: 3.09385 v CGY: 2.61885) (PHI: 60.97% , CGY: 39.03%)",
     "startingTime": "19:05:00",
-    "timeLastRun": "11:31:52",
+    "timeLastRun": "12:01:51",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -538,7 +538,7 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-11",
-    "generatedAt": "2026-12-11T11:31:52-05:00"
+    "generatedAt": "2026-12-11T12:01:51-05:00"
   },
   {
     "homeABV": "CAR",
@@ -550,6 +550,7 @@
     "allHomePoints": {
       "Sebastian Aho": ["0.5202", "61.69%", "2.6525"],
       "Jackson Blake": ["0.3332", "55.58%", "2.7302"],
+      "William Carrier": ["0.0362", "25.9%", "1.8605"],
       "Nicolas Deslauriers": ["0.0182", "10.43%", "0.8049"],
       "Taylor Hall": ["0.1964", "48.3%", "2.6286"],
       "Mark Jankowski": ["0.1764", "31.66%", "2.0105"],
@@ -598,6 +599,12 @@
         "2+": "74.54%",
         "3+": "52.64%",
         "4+": "31.52%"
+      },
+      "William Carrier": {
+        "1+": "82.46%",
+        "2+": "54.05%",
+        "3+": "28.18%",
+        "4+": "12.17%"
       },
       "Nicolas Deslauriers": {
         "1+": "50.23%",
@@ -800,9 +807,9 @@
         "4+": "1.88%"
       }
     },
-    "outcome": "CAR, CAR: 1.01801 v NYI: 0.76779      Expected difference: 1.56223, (CAR: 3.74562 v NYI: 2.18339) (CAR: 76.35% , NYI: 23.65%)",
+    "outcome": "CAR, CAR: 1.02961 v NYI: 0.76779      Expected difference: 1.56662, (CAR: 3.75001 v NYI: 2.18339) (CAR: 76.47% , NYI: 23.53%)",
     "startingTime": "19:05:00",
-    "timeLastRun": "11:32:13",
+    "timeLastRun": "12:02:10",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -812,7 +819,7 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-11",
-    "generatedAt": "2026-12-11T11:32:13-05:00"
+    "generatedAt": "2026-12-11T12:02:10-05:00"
   },
   {
     "homeABV": "SJS",
@@ -1083,7 +1090,7 @@
     },
     "outcome": "LAK, SJS: 0.83045 v LAK: 1.08175      Expected difference: 0.24443, (SJS: 2.98139 v LAK: 3.22582) (SJS: 43.08% , LAK: 56.92%)",
     "startingTime": "22:05:00",
-    "timeLastRun": "11:32:32",
+    "timeLastRun": "12:02:30",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -1093,6 +1100,6 @@
     "correctLines": 0,
     "totalLines": 2,
     "gameDate": "2026-12-11",
-    "generatedAt": "2026-12-11T11:32:32-05:00"
+    "generatedAt": "2026-12-11T12:02:30-05:00"
   }
 ]
