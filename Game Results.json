@@ -819,43 +819,183 @@
     "homeScorers": {},
     "awayScorers": {},
     "allHomePoints": {
-      "Zemgus Girgensons": ["0.0434", "25.52%", "1.7695"],
-      "Gage Goncalves": ["0.0595", "34.24%", "1.5539"],
-      "Yanni Gourde": ["0.0853", "35.35%", "1.5101"],
-      "Jake Guentzel": ["0.7595", "65.67%", "2.8851"],
-      "Jansen Harkins": ["0.0108", "14.67%", "0.9889"],
-      "Lucas Mercuri": ["0.076", "22.44%", "1.8328"],
-      "Ilya Mikheyev": ["0.1814", "39.43%", "1.6022"],
-      "Jakob Pelletier": ["0.0507", "24.69%", "1.2822"],
-      "Brayden Point": ["0.2976", "55.6%", "2.4087"],
-      "Scott Sabourin": ["0.0132", "17.69%", "0.8503"],
-      "Jeffrey Viel": ["0.0131", "17.9%", "1.2934"],
-      "John Carlson": ["0.3062", "54.82%", "2.4923"],
-      "Erik Cernak": ["0.0133", "21%", "1.1277"],
-      "Max Crozier": ["0.0158", "23.92%", "1.7975"],
-      "Charle-Edouard D'Astous": ["0.079", "32.78%", "1.6574"],
-      "Victor Hedman": ["0.098", "34.45%", "1.2656"],
-      "Ryan McDonagh": ["0.0291", "22.54%", "0.9114"],
-      "J.J. Moser": ["0.0188", "17.71%", "1.0982"]
+      "Zemgus Girgensons": [
+        "0.0434",
+        "25.52%",
+        "1.7695"
+      ],
+      "Gage Goncalves": [
+        "0.0595",
+        "34.24%",
+        "1.5539"
+      ],
+      "Yanni Gourde": [
+        "0.0853",
+        "35.35%",
+        "1.5101"
+      ],
+      "Jake Guentzel": [
+        "0.7595",
+        "65.67%",
+        "2.8851"
+      ],
+      "Jansen Harkins": [
+        "0.0108",
+        "14.67%",
+        "0.9889"
+      ],
+      "Lucas Mercuri": [
+        "0.076",
+        "22.44%",
+        "1.8328"
+      ],
+      "Ilya Mikheyev": [
+        "0.1814",
+        "39.43%",
+        "1.6022"
+      ],
+      "Jakob Pelletier": [
+        "0.0507",
+        "24.69%",
+        "1.2822"
+      ],
+      "Brayden Point": [
+        "0.2976",
+        "55.6%",
+        "2.4087"
+      ],
+      "Scott Sabourin": [
+        "0.0132",
+        "17.69%",
+        "0.8503"
+      ],
+      "Jeffrey Viel": [
+        "0.0131",
+        "17.9%",
+        "1.2934"
+      ],
+      "John Carlson": [
+        "0.3062",
+        "54.82%",
+        "2.4923"
+      ],
+      "Erik Cernak": [
+        "0.0133",
+        "21%",
+        "1.1277"
+      ],
+      "Max Crozier": [
+        "0.0158",
+        "23.92%",
+        "1.7975"
+      ],
+      "Charle-Edouard D'Astous": [
+        "0.079",
+        "32.78%",
+        "1.6574"
+      ],
+      "Victor Hedman": [
+        "0.098",
+        "34.45%",
+        "1.2656"
+      ],
+      "Ryan McDonagh": [
+        "0.0291",
+        "22.54%",
+        "0.9114"
+      ],
+      "J.J. Moser": [
+        "0.0188",
+        "17.71%",
+        "1.0982"
+      ]
     },
     "allAwayPoints": {
-      "Atley Calvert": ["0.065", "19.26%", "1.2495"],
-      "Sidney Crosby": ["0.3272", "51.68%", "1.728"],
-      "Connor Dewar": ["0.0517", "23.38%", "1.0337"],
-      "Ben Kindel": ["0.2013", "42.59%", "2.0609"],
-      "Ville Koivunen": ["0.0265", "19.55%", "0.9761"],
-      "Blake Lizotte": ["0.0335", "22.06%", "1.1731"],
-      "Evgeni Malkin": ["0.3512", "55.46%", "1.9989"],
-      "Rutger McGroarty": ["0.0649", "21.37%", "1.364"],
-      "Tommy Novak": ["0.1666", "36.73%", "1.5484"],
-      "Rickard Rakell": ["0.4293", "45.99%", "2.1254"],
-      "Nick Robertson": ["0.1158", "23.53%", "1.4605"],
-      "Bryan Rust": ["0.3366", "46.84%", "1.9"],
-      "Declan Carlile": ["0.0295", "14%", "1.1167"],
-      "Samuel Girard": ["0.0598", "29.25%", "1.1675"],
-      "Erik Karlsson": ["0.1548", "48.57%", "1.7485"],
-      "Kaedan Korczak": ["0.0062", "19%", "1.1811"],
-      "Kris Letang": ["0.0638", "28.89%", "1.7118"]
+      "Atley Calvert": [
+        "0.065",
+        "19.26%",
+        "1.2495"
+      ],
+      "Sidney Crosby": [
+        "0.3272",
+        "51.68%",
+        "1.728"
+      ],
+      "Connor Dewar": [
+        "0.0517",
+        "23.38%",
+        "1.0337"
+      ],
+      "Ben Kindel": [
+        "0.2013",
+        "42.59%",
+        "2.0609"
+      ],
+      "Ville Koivunen": [
+        "0.0265",
+        "19.55%",
+        "0.9761"
+      ],
+      "Blake Lizotte": [
+        "0.0335",
+        "22.06%",
+        "1.1731"
+      ],
+      "Evgeni Malkin": [
+        "0.3512",
+        "55.46%",
+        "1.9989"
+      ],
+      "Rutger McGroarty": [
+        "0.0649",
+        "21.37%",
+        "1.364"
+      ],
+      "Tommy Novak": [
+        "0.1666",
+        "36.73%",
+        "1.5484"
+      ],
+      "Rickard Rakell": [
+        "0.4293",
+        "45.99%",
+        "2.1254"
+      ],
+      "Nick Robertson": [
+        "0.1158",
+        "23.53%",
+        "1.4605"
+      ],
+      "Bryan Rust": [
+        "0.3366",
+        "46.84%",
+        "1.9"
+      ],
+      "Declan Carlile": [
+        "0.0295",
+        "14%",
+        "1.1167"
+      ],
+      "Samuel Girard": [
+        "0.0598",
+        "29.25%",
+        "1.1675"
+      ],
+      "Erik Karlsson": [
+        "0.1548",
+        "48.57%",
+        "1.7485"
+      ],
+      "Kaedan Korczak": [
+        "0.0062",
+        "19%",
+        "1.1811"
+      ],
+      "Kris Letang": [
+        "0.0638",
+        "28.89%",
+        "1.7118"
+      ]
     },
     "allHomeShotChances": {
       "Zemgus Girgensons": {
@@ -1093,42 +1233,178 @@
     "homeScorers": {},
     "awayScorers": {},
     "allHomePoints": {
-      "Matt Boldy": ["0.7902", "65.34%", "3.1891"],
-      "Bobby Brink": ["0.1111", "34.41%", "1.6592"],
-      "Blake Coleman": ["0.2774", "41.1%", "1.8564"],
-      "Joel Eriksson Ek": ["0.4237", "51.21%", "2.7252"],
-      "Marcus Foligno": ["0.0251", "18.07%", "0.8665"],
-      "Dylan Gambrell": ["0.0176", "15.44%", "1.639"],
-      "Ryan Hartman": ["0.1087", "37.83%", "1.2795"],
-      "Michael McCarron": ["0.0869", "28.53%", "1.9211"],
-      "Maxim Shabanov": ["0.1472", "36.71%", "1.5237"],
-      "Nico Sturm": ["0.0067", "14.36%", "0.6038"],
-      "Zach Bogosian": ["0.017", "13.39%", "0.829"],
-      "Brock Faber": ["0.1855", "41.21%", "2.1641"],
-      "Quinn Hughes": ["0.3144", "60.2%", "2.4071"],
-      "Matt Kiersted": ["0.0151", "15.49%", "1.2092"],
-      "David Spacek": ["0.003", "13.9%", "0.8788"],
-      "Jared Spurgeon": ["0.0411", "24.61%", "1.025"]
+      "Matt Boldy": [
+        "0.7902",
+        "65.34%",
+        "3.1891"
+      ],
+      "Bobby Brink": [
+        "0.1111",
+        "34.41%",
+        "1.6592"
+      ],
+      "Blake Coleman": [
+        "0.2774",
+        "41.1%",
+        "1.8564"
+      ],
+      "Joel Eriksson Ek": [
+        "0.4237",
+        "51.21%",
+        "2.7252"
+      ],
+      "Marcus Foligno": [
+        "0.0251",
+        "18.07%",
+        "0.8665"
+      ],
+      "Dylan Gambrell": [
+        "0.0176",
+        "15.44%",
+        "1.639"
+      ],
+      "Ryan Hartman": [
+        "0.1087",
+        "37.83%",
+        "1.2795"
+      ],
+      "Michael McCarron": [
+        "0.0869",
+        "28.53%",
+        "1.9211"
+      ],
+      "Maxim Shabanov": [
+        "0.1472",
+        "36.71%",
+        "1.5237"
+      ],
+      "Nico Sturm": [
+        "0.0067",
+        "14.36%",
+        "0.6038"
+      ],
+      "Zach Bogosian": [
+        "0.017",
+        "13.39%",
+        "0.829"
+      ],
+      "Brock Faber": [
+        "0.1855",
+        "41.21%",
+        "2.1641"
+      ],
+      "Quinn Hughes": [
+        "0.3144",
+        "60.2%",
+        "2.4071"
+      ],
+      "Matt Kiersted": [
+        "0.0151",
+        "15.49%",
+        "1.2092"
+      ],
+      "David Spacek": [
+        "0.003",
+        "13.9%",
+        "0.8788"
+      ],
+      "Jared Spurgeon": [
+        "0.0411",
+        "24.61%",
+        "1.025"
+      ]
     },
     "allAwayPoints": {
-      "Morgan Barron": ["0.1434", "33.41%", "1.7959"],
-      "Viggo Björck": ["0.029", "25.63%", "1.1032"],
-      "Kyle Connor": ["1.1561", "64.42%", "3.4949"],
-      "Cole Koepke": ["0.0432", "16.2%", "0.9065"],
-      "Adam Lowry": ["0.0562", "24.1%", "1.0365"],
-      "Dawson Mercer": ["0.1576", "36.37%", "1.2881"],
-      "Vladislav Namestnikov": ["0.0319", "17.98%", "1.1147"],
-      "Cole Perfetti": ["0.2406", "44.06%", "2.1985"],
-      "Isak Rosen": ["0.024", "15.03%", "0.887"],
-      "Mark Scheifele": ["0.39", "60.13%", "1.8319"],
-      "Gabriel Vilardi": ["0.1886", "44.53%", "1.5503"],
-      "Tyrel Bauer": ["0.0048", "8.39%", "0.3178"],
-      "Mario Ferraro": ["0.0363", "15.79%", "0.9686"],
-      "Josh Morrissey": ["0.1589", "41.42%", "1.7059"],
-      "Neal Pionk": ["0.1214", "34.14%", "1.5395"],
-      "Elias Salomonsson": ["0.0109", "14.65%", "1.4333"],
-      "Dylan Samberg": ["0.0546", "30.24%", "1.0583"],
-      "Henry Thrun": ["0.0028", "10.28%", "0.6199"]
+      "Morgan Barron": [
+        "0.1434",
+        "33.41%",
+        "1.7959"
+      ],
+      "Viggo Björck": [
+        "0.029",
+        "25.63%",
+        "1.1032"
+      ],
+      "Kyle Connor": [
+        "1.1561",
+        "64.42%",
+        "3.4949"
+      ],
+      "Cole Koepke": [
+        "0.0432",
+        "16.2%",
+        "0.9065"
+      ],
+      "Adam Lowry": [
+        "0.0562",
+        "24.1%",
+        "1.0365"
+      ],
+      "Dawson Mercer": [
+        "0.1576",
+        "36.37%",
+        "1.2881"
+      ],
+      "Vladislav Namestnikov": [
+        "0.0319",
+        "17.98%",
+        "1.1147"
+      ],
+      "Cole Perfetti": [
+        "0.2406",
+        "44.06%",
+        "2.1985"
+      ],
+      "Isak Rosen": [
+        "0.024",
+        "15.03%",
+        "0.887"
+      ],
+      "Mark Scheifele": [
+        "0.39",
+        "60.13%",
+        "1.8319"
+      ],
+      "Gabriel Vilardi": [
+        "0.1886",
+        "44.53%",
+        "1.5503"
+      ],
+      "Tyrel Bauer": [
+        "0.0048",
+        "8.39%",
+        "0.3178"
+      ],
+      "Mario Ferraro": [
+        "0.0363",
+        "15.79%",
+        "0.9686"
+      ],
+      "Josh Morrissey": [
+        "0.1589",
+        "41.42%",
+        "1.7059"
+      ],
+      "Neal Pionk": [
+        "0.1214",
+        "34.14%",
+        "1.5395"
+      ],
+      "Elias Salomonsson": [
+        "0.0109",
+        "14.65%",
+        "1.4333"
+      ],
+      "Dylan Samberg": [
+        "0.0546",
+        "30.24%",
+        "1.0583"
+      ],
+      "Henry Thrun": [
+        "0.0028",
+        "10.28%",
+        "0.6199"
+      ]
     },
     "allHomeShotChances": {
       "Matt Boldy": {
@@ -1614,7 +1890,7 @@
     },
     "outcome": "BUF, BUF: 1.05267 v ANA: 1.30254      Expected difference: 0.19251, (BUF: 3.52507 v ANA: 3.33256) (BUF: 52.94% , ANA: 47.06%)",
     "startingTime": "19:05:00",
-    "timeLastRun": "15:32:26",
+    "timeLastRun": "16:31:36",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -1624,7 +1900,7 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-12",
-    "generatedAt": "2026-12-12T15:32:26-05:00"
+    "generatedAt": "2026-12-12T16:31:36-05:00"
   },
   {
     "homeABV": "TOR",
@@ -1895,7 +2171,7 @@
     },
     "outcome": "VGK, TOR: 0.92543 v VGK: 0.93256      Expected difference: 0.35569, (TOR: 2.95829 v VGK: 3.31398) (TOR: 45.46% , VGK: 54.54%)",
     "startingTime": "19:05:00",
-    "timeLastRun": "15:32:49",
+    "timeLastRun": "16:32:04",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -1905,7 +2181,7 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-12",
-    "generatedAt": "2026-12-12T15:32:49-05:00"
+    "generatedAt": "2026-12-12T16:32:04-05:00"
   },
   {
     "homeABV": "OTT",
@@ -2176,7 +2452,7 @@
     },
     "outcome": "EDM (OTW), OTT: 0.71979 v EDM: 1.1429      Expected difference: 0.01, (OTT: 3.12567 v EDM: 3.13567) (OTT: 48.17% , EDM: 51.83%)",
     "startingTime": "19:05:00",
-    "timeLastRun": "15:33:10",
+    "timeLastRun": "16:32:29",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -2186,7 +2462,7 @@
     "correctLines": 0,
     "totalLines": 3,
     "gameDate": "2026-12-12",
-    "generatedAt": "2026-12-12T15:33:10-05:00"
+    "generatedAt": "2026-12-12T16:32:29-05:00"
   },
   {
     "homeABV": "DET",
@@ -2457,7 +2733,7 @@
     },
     "outcome": "FLA, DET: 0.73355 v FLA: 1.05272      Expected difference: 0.12463, (DET: 2.90768 v FLA: 3.03231) (DET: 41.46% , FLA: 58.54%)",
     "startingTime": "19:05:00",
-    "timeLastRun": "15:33:33",
+    "timeLastRun": "16:32:59",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -2467,7 +2743,7 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-12",
-    "generatedAt": "2026-12-12T15:33:33-05:00"
+    "generatedAt": "2026-12-12T16:32:59-05:00"
   },
   {
     "homeABV": "CHI",
@@ -2731,7 +3007,7 @@
     },
     "outcome": "UTA, CHI: 0.50123 v UTA: 1.09185      Expected difference: 0.94056, (CHI: 2.58339 v UTA: 3.52395) (CHI: 30.38% , UTA: 69.62%)",
     "startingTime": "19:05:00",
-    "timeLastRun": "15:33:51",
+    "timeLastRun": "16:33:23",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -2741,7 +3017,7 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-12",
-    "generatedAt": "2026-12-12T15:33:51-05:00"
+    "generatedAt": "2026-12-12T16:33:23-05:00"
   },
   {
     "homeABV": "DAL",
@@ -3005,7 +3281,7 @@
     },
     "outcome": "DAL, DAL: 0.92435 v STL: 0.64047      Expected difference: 0.89083, (DAL: 3.34983 v STL: 2.459) (DAL: 66.02% , STL: 33.98%)",
     "startingTime": "20:05:00",
-    "timeLastRun": "15:34:10",
+    "timeLastRun": "16:33:45",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -3015,7 +3291,7 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-12",
-    "generatedAt": "2026-12-12T15:34:10-05:00"
+    "generatedAt": "2026-12-12T16:33:45-05:00"
   },
   {
     "homeABV": "COL",
@@ -3272,7 +3548,7 @@
     },
     "outcome": "COL, COL: 1.22912 v WSH: 0.933      Expected difference: 0.87219, (COL: 3.71527 v WSH: 2.84308) (COL: 63.77% , WSH: 36.23%)",
     "startingTime": "21:05:00",
-    "timeLastRun": "15:34:37",
+    "timeLastRun": "16:34:07",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -3282,7 +3558,7 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-12",
-    "generatedAt": "2026-12-12T15:34:37-05:00"
+    "generatedAt": "2026-12-12T16:34:07-05:00"
   },
   {
     "homeABV": "LAK",
@@ -3327,6 +3603,7 @@
       "Filip Hronek": ["0.0965", "40.43%", "1.489"],
       "Kirill Kudryavtsev": ["0.0111", "13.75%", "1.2259"],
       "Jamie Oleksiak": ["0.0253", "19.11%", "0.7839"],
+      "Elias Pettersson": ["0.0332", "14.18%", "0.9316"],
       "Luke Schenn": ["0.002", "12.77%", "0.7368"],
       "Tom Willander": ["0.014", "15.53%", "0.8504"]
     },
@@ -3531,6 +3808,12 @@
         "3+": "5.66%",
         "4+": "1.51%"
       },
+      "Elias Pettersson": {
+        "1+": "60.44%",
+        "2+": "24.43%",
+        "3+": "7.93%",
+        "4+": "2.3%"
+      },
       "Luke Schenn": {
         "1+": "47.61%",
         "2+": "15.48%",
@@ -3544,9 +3827,9 @@
         "4+": "1.63%"
       }
     },
-    "outcome": "LAK, LAK: 0.9644 v VAN: 0.40949      Expected difference: 1.38753, (LAK: 3.73757 v VAN: 2.35004) (LAK: 71.68% , VAN: 28.32%)",
+    "outcome": "LAK, LAK: 0.9644 v VAN: 0.4201      Expected difference: 1.38351, (LAK: 3.73757 v VAN: 2.35406) (LAK: 71.5% , VAN: 28.5%)",
     "startingTime": "22:05:00",
-    "timeLastRun": "15:34:56",
+    "timeLastRun": "16:34:28",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -3556,7 +3839,7 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-12",
-    "generatedAt": "2026-12-12T15:34:56-05:00"
+    "generatedAt": "2026-12-12T16:34:28-05:00"
   },
   {
     "homeABV": "SEA",
@@ -3827,7 +4110,7 @@
     },
     "outcome": "NSH, SEA: 0.56965 v NSH: 0.83005      Expected difference: 0.24237, (SEA: 2.8951 v NSH: 3.13747) (SEA: 43.9% , NSH: 56.1%)",
     "startingTime": "22:05:00",
-    "timeLastRun": "15:35:17",
+    "timeLastRun": "16:34:45",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -3837,6 +4120,6 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-12",
-    "generatedAt": "2026-12-12T15:35:17-05:00"
+    "generatedAt": "2026-12-12T16:34:45-05:00"
   }
 ]
