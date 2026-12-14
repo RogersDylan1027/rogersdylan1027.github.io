@@ -268,7 +268,7 @@
     },
     "outcome": "OTT, OTT: 0.87561 v BUF: 0.90868      Expected difference: 0.40976, (OTT: 3.27014 v BUF: 2.86038) (OTT: 55.64% , BUF: 44.36%)",
     "startingTime": "14:05:00",
-    "timeLastRun": "11:31:35",
+    "timeLastRun": "12:01:28",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -278,7 +278,7 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-14",
-    "generatedAt": "2026-12-14T11:31:35-05:00"
+    "generatedAt": "2026-12-14T12:01:28-05:00"
   },
   {
     "homeABV": "PHI",
@@ -542,7 +542,7 @@
     },
     "outcome": "FLA, PHI: 0.66548 v FLA: 1.21257      Expected difference: 0.37288, (PHI: 2.81397 v FLA: 3.18685) (PHI: 39.25% , FLA: 60.75%)",
     "startingTime": "19:05:00",
-    "timeLastRun": "11:32:06",
+    "timeLastRun": "12:01:56",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -552,13 +552,13 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-14",
-    "generatedAt": "2026-12-14T11:32:06-05:00"
+    "generatedAt": "2026-12-14T12:01:56-05:00"
   },
   {
     "homeABV": "MTL",
     "awayABV": "EDM",
     "homeGoalie": "MTL: Jakub Dobes",
-    "awayGoalie": {},
+    "awayGoalie": "EDM: Devon Levi",
     "homeScorers": {},
     "awayScorers": ["Leon Draisaitl, EDM: 0.45378      (0.698123076923077)", "Connor McDavid, EDM: 0.34817      (0.535646153846154)", "Evan Bouchard, EDM: 0.18663      (0.287123076923077)"],
     "allHomePoints": {
@@ -823,7 +823,7 @@
     },
     "outcome": "EDM, MTL: 0.86783 v EDM: 1.36093      Expected difference: 0.1116, (MTL: 3.11805 v EDM: 3.22965) (MTL: 46.03% , EDM: 53.97%)",
     "startingTime": "19:35:00",
-    "timeLastRun": "11:32:28",
+    "timeLastRun": "12:02:18",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -833,7 +833,7 @@
     "correctLines": 0,
     "totalLines": 4,
     "gameDate": "2026-12-14",
-    "generatedAt": "2026-12-14T11:32:28-05:00"
+    "generatedAt": "2026-12-14T12:02:18-05:00"
   },
   {
     "homeABV": "COL",
@@ -1090,7 +1090,7 @@
     },
     "outcome": "COL, COL: 1.0617 v UTA: 0.8906      Expected difference: 0.83868, (COL: 3.5962 v UTA: 2.75752) (COL: 62.83% , UTA: 37.17%)",
     "startingTime": "21:05:00",
-    "timeLastRun": "11:32:48",
+    "timeLastRun": "12:02:41",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -1100,7 +1100,7 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-14",
-    "generatedAt": "2026-12-14T11:32:48-05:00"
+    "generatedAt": "2026-12-14T12:02:41-05:00"
   },
   {
     "homeABV": "SJS",
@@ -1357,7 +1357,7 @@
     },
     "outcome": "SJS, SJS: 0.9447 v VAN: 0.49775      Expected difference: 0.98728, (SJS: 3.66111 v VAN: 2.67383) (SJS: 67.2% , VAN: 32.8%)",
     "startingTime": "22:05:00",
-    "timeLastRun": "11:33:09",
+    "timeLastRun": "12:03:04",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -1367,6 +1367,6 @@
     "correctLines": 0,
     "totalLines": 2,
     "gameDate": "2026-12-14",
-    "generatedAt": "2026-12-14T11:33:09-05:00"
+    "generatedAt": "2026-12-14T12:03:04-05:00"
   }
 ]
