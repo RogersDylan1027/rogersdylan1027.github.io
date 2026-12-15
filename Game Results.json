@@ -1699,41 +1699,173 @@
     "homeScorers": "Macklin Celebrini, SJS: 0.29671      (0.456476923076923)",
     "awayScorers": {},
     "allHomePoints": {
-      "Macklin Celebrini": ["0.9272", "74.64%", "3.6659"],
-      "Barclay Goodrow": ["0.0102", "13.45%", "0.8622"],
-      "Collin Graf": ["0.0809", "32.69%", "1.295"],
-      "Cam Lund": ["0.033", "17.23%", "1.5968"],
-      "Mason Marchment": ["0.2659", "49%", "2.128"],
-      "Michael Misa": ["0.1467", "43.09%", "1.9807"],
-      "Zack Ostapchuk": ["0.0153", "9.39%", "0.9013"],
-      "Kiefer Sherwood": ["0.1798", "38.79%", "1.9794"],
-      "Will Smith": ["0.3648", "53.78%", "2.4731"],
-      "Ivar Stenberg": ["0.2958", "49.59%", "2.0947"],
-      "Alexander Wennberg": ["0.1599", "47.33%", "1.9932"],
-      "Luca Cagnoni": ["0.0556", "23.23%", "1.7107"],
-      "Sam Dickinson": ["0.0287", "24.14%", "1.2802"],
-      "Michael Kesselring": ["0.0081", "20.2%", "1.7597"],
-      "Darnell Nurse": ["0.0542", "25.37%", "1.7157"],
-      "Dmitry Orlov": ["0.0358", "28.07%", "1.2319"],
-      "Jacob Trouba": ["0.0973", "32.29%", "1.6124"]
+      "Macklin Celebrini": [
+        "0.9272",
+        "74.64%",
+        "3.6659"
+      ],
+      "Barclay Goodrow": [
+        "0.0102",
+        "13.45%",
+        "0.8622"
+      ],
+      "Collin Graf": [
+        "0.0809",
+        "32.69%",
+        "1.295"
+      ],
+      "Cam Lund": [
+        "0.033",
+        "17.23%",
+        "1.5968"
+      ],
+      "Mason Marchment": [
+        "0.2659",
+        "49%",
+        "2.128"
+      ],
+      "Michael Misa": [
+        "0.1467",
+        "43.09%",
+        "1.9807"
+      ],
+      "Zack Ostapchuk": [
+        "0.0153",
+        "9.39%",
+        "0.9013"
+      ],
+      "Kiefer Sherwood": [
+        "0.1798",
+        "38.79%",
+        "1.9794"
+      ],
+      "Will Smith": [
+        "0.3648",
+        "53.78%",
+        "2.4731"
+      ],
+      "Ivar Stenberg": [
+        "0.2958",
+        "49.59%",
+        "2.0947"
+      ],
+      "Alexander Wennberg": [
+        "0.1599",
+        "47.33%",
+        "1.9932"
+      ],
+      "Luca Cagnoni": [
+        "0.0556",
+        "23.23%",
+        "1.7107"
+      ],
+      "Sam Dickinson": [
+        "0.0287",
+        "24.14%",
+        "1.2802"
+      ],
+      "Michael Kesselring": [
+        "0.0081",
+        "20.2%",
+        "1.7597"
+      ],
+      "Darnell Nurse": [
+        "0.0542",
+        "25.37%",
+        "1.7157"
+      ],
+      "Dmitry Orlov": [
+        "0.0358",
+        "28.07%",
+        "1.2319"
+      ],
+      "Jacob Trouba": [
+        "0.0973",
+        "32.29%",
+        "1.6124"
+      ]
     },
     "allAwayPoints": {
-      "Brock Boeser": ["0.2651", "50.54%", "1.7368"],
-      "Paul Cotter": ["0.037", "16.95%", "0.8276"],
-      "Linus Karlsson": ["0.1084", "30.62%", "1.8234"],
-      "Jonathan Lekkerimäki": ["0.1894", "38.83%", "1.6884"],
-      "Ty Mueller": ["0.0202", "25.36%", "1.0934"],
-      "Drew O'Connor": ["0.1208", "31.93%", "1.6671"],
-      "Liam Ohgren": ["0.1723", "36.92%", "1.9131"],
-      "Elias Pettersson": ["0.0448", "15.55%", "1.076"],
-      "Jacob Quillan": ["0.0077", "16.26%", "0.7391"],
-      "Marco Rossi": ["0.2102", "45.18%", "1.7556"],
-      "Chase Wouters": ["0.0165", "13.86%", "1.1196"],
-      "Filip Hronek": ["0.1001", "41.37%", "1.5648"],
-      "Kirill Kudryavtsev": ["0.0099", "14.04%", "1.1908"],
-      "Jamie Oleksiak": ["0.0271", "20.39%", "0.8641"],
-      "Luke Schenn": ["0.0021", "12.99%", "0.8179"],
-      "Tom Willander": ["0.0149", "16.45%", "0.9402"]
+      "Brock Boeser": [
+        "0.2651",
+        "50.54%",
+        "1.7368"
+      ],
+      "Paul Cotter": [
+        "0.037",
+        "16.95%",
+        "0.8276"
+      ],
+      "Linus Karlsson": [
+        "0.1084",
+        "30.62%",
+        "1.8234"
+      ],
+      "Jonathan Lekkerimäki": [
+        "0.1894",
+        "38.83%",
+        "1.6884"
+      ],
+      "Ty Mueller": [
+        "0.0202",
+        "25.36%",
+        "1.0934"
+      ],
+      "Drew O'Connor": [
+        "0.1208",
+        "31.93%",
+        "1.6671"
+      ],
+      "Liam Ohgren": [
+        "0.1723",
+        "36.92%",
+        "1.9131"
+      ],
+      "Elias Pettersson": [
+        "0.0448",
+        "15.55%",
+        "1.076"
+      ],
+      "Jacob Quillan": [
+        "0.0077",
+        "16.26%",
+        "0.7391"
+      ],
+      "Marco Rossi": [
+        "0.2102",
+        "45.18%",
+        "1.7556"
+      ],
+      "Chase Wouters": [
+        "0.0165",
+        "13.86%",
+        "1.1196"
+      ],
+      "Filip Hronek": [
+        "0.1001",
+        "41.37%",
+        "1.5648"
+      ],
+      "Kirill Kudryavtsev": [
+        "0.0099",
+        "14.04%",
+        "1.1908"
+      ],
+      "Jamie Oleksiak": [
+        "0.0271",
+        "20.39%",
+        "0.8641"
+      ],
+      "Luke Schenn": [
+        "0.0021",
+        "12.99%",
+        "0.8179"
+      ],
+      "Tom Willander": [
+        "0.0149",
+        "16.45%",
+        "0.9402"
+      ]
     },
     "allHomeShotChances": {
       "Macklin Celebrini": {
@@ -1944,8 +2076,14 @@
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
     "awayLogLoss": {},
-    "bettingLines": ["SJS: Money Line", "Macklin Celebrini: +1 Point"],
-    "correctBettingLines": [0, 0],
+    "bettingLines": [
+      "SJS: Money Line",
+      "Macklin Celebrini: +1 Point"
+    ],
+    "correctBettingLines": [
+      0,
+      0
+    ],
     "correctLines": 0,
     "totalLines": 2,
     "gameDate": "2026-12-14",
