@@ -268,7 +268,7 @@
     },
     "outcome": "FLA, BOS: 0.64659 v FLA: 1.22235      Expected difference: 0.09004, (BOS: 3.06869 v FLA: 3.15873) (BOS: 45.5% , FLA: 54.5%)",
     "startingTime": "19:05:00",
-    "timeLastRun": "12:31:18",
+    "timeLastRun": "13:02:09",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -278,7 +278,7 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-15",
-    "generatedAt": "2026-12-15T12:31:18-05:00"
+    "generatedAt": "2026-12-15T13:02:09-05:00"
   },
   {
     "homeABV": "BUF",
@@ -535,7 +535,7 @@
     },
     "outcome": "BUF, BUF: 1.12399 v CGY: 0.62141      Expected difference: 0.95277, (BUF: 3.50824 v CGY: 2.55547) (BUF: 64.04% , CGY: 35.96%)",
     "startingTime": "19:05:00",
-    "timeLastRun": "12:31:45",
+    "timeLastRun": "13:02:42",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -545,7 +545,7 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-15",
-    "generatedAt": "2026-12-15T12:31:45-05:00"
+    "generatedAt": "2026-12-15T13:02:42-05:00"
   },
   {
     "homeABV": "NJD",
@@ -816,7 +816,7 @@
     },
     "outcome": "NJD, NJD: 1.3682 v NYR: 0.77358      Expected difference: 1.22957, (NJD: 3.74986 v NYR: 2.52029) (NJD: 70.69% , NYR: 29.31%)",
     "startingTime": "19:05:00",
-    "timeLastRun": "12:32:08",
+    "timeLastRun": "13:03:03",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -826,7 +826,7 @@
     "correctLines": 0,
     "totalLines": 2,
     "gameDate": "2026-12-15",
-    "generatedAt": "2026-12-15T12:32:08-05:00"
+    "generatedAt": "2026-12-15T13:03:03-05:00"
   },
   {
     "homeABV": "PIT",
@@ -1090,7 +1090,7 @@
     },
     "outcome": "PIT (OTW), PIT: 0.95973 v TBL: 0.68347      Expected difference: 0.01, (PIT: 3.0951 v TBL: 3.0851) (PIT: 50.63% , TBL: 49.37%)",
     "startingTime": "19:05:00",
-    "timeLastRun": "12:32:30",
+    "timeLastRun": "13:03:21",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -1100,13 +1100,13 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-15",
-    "generatedAt": "2026-12-15T12:32:30-05:00"
+    "generatedAt": "2026-12-15T13:03:21-05:00"
   },
   {
     "homeABV": "CBJ",
     "awayABV": "CAR",
     "homeGoalie": "CBJ: Jet Greaves",
-    "awayGoalie": {},
+    "awayGoalie": "CAR: Pyotr Kochetkov",
     "homeScorers": {},
     "awayScorers": {},
     "allHomePoints": {
@@ -1371,7 +1371,7 @@
     },
     "outcome": "CAR, CBJ: 0.70934 v CAR: 1.34085      Expected difference: 1.31847, (CBJ: 2.38245 v CAR: 3.70092) (CBJ: 28.79% , CAR: 71.21%)",
     "startingTime": "19:05:00",
-    "timeLastRun": "12:32:51",
+    "timeLastRun": "13:03:42",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -1381,7 +1381,7 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-15",
-    "generatedAt": "2026-12-15T12:32:51-05:00"
+    "generatedAt": "2026-12-15T13:03:42-05:00"
   },
   {
     "homeABV": "DET",
@@ -1652,7 +1652,7 @@
     },
     "outcome": "DET, DET: 0.87913 v LAK: 0.83018      Expected difference: 0.38601, (DET: 3.10826 v LAK: 2.72225) (DET: 55.88% , LAK: 44.12%)",
     "startingTime": "19:35:00",
-    "timeLastRun": "12:33:07",
+    "timeLastRun": "13:04:04",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -1662,7 +1662,7 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-15",
-    "generatedAt": "2026-12-15T12:33:07-05:00"
+    "generatedAt": "2026-12-15T13:04:04-05:00"
   },
   {
     "homeABV": "STL",
@@ -1682,7 +1682,6 @@
       "Jake Neighbours": ["0.1766", "45.5%", "1.6998"],
       "Jimmy Snuggerud": ["0.6065", "56.55%", "2.282"],
       "Pius Suter": ["0.1178", "33.1%", "1.3391"],
-      "Robert Thomas": ["0.1666", "57.16%", "1.1482"],
       "Alexey Toropchenko": ["0.01", "16.45%", "1.0743"],
       "Justin Barron": ["0.1007", "33.27%", "1.8421"],
       "Philip Broberg": ["0.1961", "47.05%", "1.8867"],
@@ -1771,12 +1770,6 @@
         "2+": "39.96%",
         "3+": "16.62%",
         "4+": "5.84%"
-      },
-      "Robert Thomas": {
-        "1+": "71.64%",
-        "2+": "35.58%",
-        "3+": "13.76%",
-        "4+": "4.56%"
       },
       "Alexey Toropchenko": {
         "1+": "63.94%",
@@ -1931,9 +1924,9 @@
         "4+": "0.59%"
       }
     },
-    "outcome": "WPG (OTW), STL: 0.88043 v WPG: 1.09977      Expected difference: 0.01, (STL: 3.09681 v WPG: 3.10681) (STL: 49.49% , WPG: 50.51%)",
+    "outcome": "WPG (OTW), STL: 0.82712 v WPG: 1.09977      Expected difference: 0.01, (STL: 3.08671 v WPG: 3.09671) (STL: 48.67% , WPG: 51.33%)",
     "startingTime": "20:05:00",
-    "timeLastRun": "12:33:25",
+    "timeLastRun": "13:04:27",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -1943,13 +1936,13 @@
     "correctLines": 0,
     "totalLines": 2,
     "gameDate": "2026-12-15",
-    "generatedAt": "2026-12-15T12:33:25-05:00"
+    "generatedAt": "2026-12-15T13:04:27-05:00"
   },
   {
     "homeABV": "NSH",
     "awayABV": "SEA",
     "homeGoalie": "NSH: Juuse Saros",
-    "awayGoalie": {},
+    "awayGoalie": "SEA: Philipp Grubauer",
     "homeScorers": "Filip Forsberg, NSH: 0.23103      (0.355430769230769)",
     "awayScorers": {},
     "allHomePoints": {
@@ -2214,7 +2207,7 @@
     },
     "outcome": "NSH, NSH: 1.00992 v SEA: 0.695      Expected difference: 0.81165, (NSH: 3.47107 v SEA: 2.65942) (NSH: 64.64% , SEA: 35.36%)",
     "startingTime": "20:05:00",
-    "timeLastRun": "12:33:47",
+    "timeLastRun": "13:04:45",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -2224,7 +2217,7 @@
     "correctLines": 0,
     "totalLines": 2,
     "gameDate": "2026-12-15",
-    "generatedAt": "2026-12-15T12:33:47-05:00"
+    "generatedAt": "2026-12-15T13:04:45-05:00"
   },
   {
     "homeABV": "MIN",
@@ -2488,7 +2481,7 @@
     },
     "outcome": "MIN, MIN: 1.07573 v TOR: 0.95878      Expected difference: 1.052, (MIN: 3.66152 v TOR: 2.60952) (MIN: 64.89% , TOR: 35.11%)",
     "startingTime": "20:05:00",
-    "timeLastRun": "12:34:09",
+    "timeLastRun": "13:05:02",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -2498,34 +2491,34 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-15",
-    "generatedAt": "2026-12-15T12:34:09-05:00"
+    "generatedAt": "2026-12-15T13:05:02-05:00"
   },
   {
     "homeABV": "UTA",
     "awayABV": "NYI",
     "homeGoalie": {},
-    "awayGoalie": {},
+    "awayGoalie": "NYI: Ilya Sorokin",
     "homeScorers": {},
     "awayScorers": {},
     "allHomePoints": {
-      "Yegor Borikov": ["0.0568", "17.9%", "1.6684"],
-      "Logan Cooley": ["0.4998", "60.1%", "1.8425"],
-      "Lawson Crouse": ["0.1661", "29.59%", "1.8058"],
-      "Dylan Guenther": ["0.5381", "54.66%", "2.4635"],
-      "Barrett Hayton": ["0.1077", "33.37%", "1.9554"],
-      "Clayton Keller": ["0.3777", "65.83%", "2.3347"],
-      "Anders Lee": ["0.1313", "30.78%", "1.7573"],
-      "Jack McBain": ["0.0465", "24.26%", "0.9653"],
-      "Nick Schmaltz": ["0.5471", "61.78%", "2.4362"],
-      "Kevin Stenlund": ["0.034", "29.29%", "1.0664"],
-      "Vincent Trocheck": ["0.2788", "50.45%", "1.8318"],
-      "Kailer Yamamoto": ["0.0829", "31.83%", "1.7297"],
-      "Zac Jones": ["0.0821", "19.33%", "1.4218"],
-      "John Marino": ["0.0397", "28.17%", "0.8393"],
-      "Andrew Peeke": ["0.043", "18.89%", "1.08"],
-      "Nate Schmidt": ["0.0301", "19.76%", "1.0928"],
-      "Dmitri Simashev": ["0.1882", "30.56%", "1.6119"],
-      "MacKenzie Weegar": ["0.063", "31.43%", "1.6982"]
+      "Yegor Borikov": ["0.0535", "17.18%", "1.6231"],
+      "Logan Cooley": ["0.4708", "58.62%", "1.792"],
+      "Lawson Crouse": ["0.1565", "28.6%", "1.7574"],
+      "Dylan Guenther": ["0.5069", "53.23%", "2.3952"],
+      "Barrett Hayton": ["0.1015", "32.3%", "1.9019"],
+      "Clayton Keller": ["0.3558", "64.28%", "2.2708"],
+      "Anders Lee": ["0.1237", "29.75%", "1.7077"],
+      "Jack McBain": ["0.0438", "23.36%", "0.9397"],
+      "Nick Schmaltz": ["0.5154", "60.3%", "2.3693"],
+      "Kevin Stenlund": ["0.032", "28.45%", "1.0377"],
+      "Vincent Trocheck": ["0.2626", "49.1%", "1.781"],
+      "Kailer Yamamoto": ["0.0781", "30.77%", "1.6837"],
+      "Zac Jones": ["0.0773", "18.58%", "1.384"],
+      "John Marino": ["0.0374", "27.15%", "0.8181"],
+      "Andrew Peeke": ["0.0405", "18.14%", "1.052"],
+      "Nate Schmidt": ["0.0284", "18.98%", "1.0639"],
+      "Dmitri Simashev": ["0.1773", "29.69%", "1.5694"],
+      "MacKenzie Weegar": ["0.0593", "30.38%", "1.6525"]
     },
     "allAwayPoints": {
       "Mathew Barzal": ["0.2948", "54.59%", "2.2836"],
@@ -2549,112 +2542,112 @@
     },
     "allHomeShotChances": {
       "Yegor Borikov": {
-        "1+": "74.27%",
-        "2+": "41.89%",
-        "3+": "19.23%",
-        "4+": "7.54%"
+        "1+": "73.4%",
+        "2+": "40.64%",
+        "3+": "18.31%",
+        "4+": "7.06%"
       },
       "Logan Cooley": {
-        "1+": "84.89%",
-        "2+": "57.81%",
-        "3+": "31.51%",
-        "4+": "14.12%"
+        "1+": "84.29%",
+        "2+": "56.54%",
+        "3+": "30.21%",
+        "4+": "13.28%"
       },
       "Lawson Crouse": {
-        "1+": "81.62%",
-        "2+": "52.29%",
-        "3+": "26.54%",
-        "4+": "11.27%"
+        "1+": "80.94%",
+        "2+": "51.02%",
+        "3+": "25.4%",
+        "4+": "10.59%"
       },
       "Dylan Guenther": {
-        "1+": "89.09%",
-        "2+": "68.26%",
-        "3+": "43.94%",
-        "4+": "23.61%"
+        "1+": "88.63%",
+        "2+": "67.11%",
+        "3+": "42.43%",
+        "4+": "22.33%"
       },
       "Barrett Hayton": {
-        "1+": "84.03%",
-        "2+": "56.88%",
-        "3+": "30.82%",
-        "4+": "13.84%"
+        "1+": "83.41%",
+        "2+": "55.6%",
+        "3+": "29.55%",
+        "4+": "13.01%"
       },
       "Clayton Keller": {
-        "1+": "89.25%",
-        "2+": "68.1%",
-        "3+": "43.43%",
-        "4+": "23.01%"
+        "1+": "88.8%",
+        "2+": "66.96%",
+        "3+": "41.94%",
+        "4+": "21.77%"
       },
       "Anders Lee": {
-        "1+": "80.37%",
-        "2+": "50.14%",
-        "3+": "24.57%",
-        "4+": "10.05%"
+        "1+": "79.61%",
+        "2+": "48.81%",
+        "3+": "23.43%",
+        "4+": "9.41%"
       },
       "Jack McBain": {
-        "1+": "60.78%",
-        "2+": "24.94%",
-        "3+": "8.22%",
-        "4+": "2.41%"
+        "1+": "59.72%",
+        "2+": "24.01%",
+        "3+": "7.79%",
+        "4+": "2.25%"
       },
       "Nick Schmaltz": {
-        "1+": "89.71%",
-        "2+": "69.35%",
-        "3+": "45.3%",
-        "4+": "24.75%"
+        "1+": "89.28%",
+        "2+": "68.23%",
+        "3+": "43.79%",
+        "4+": "23.44%"
       },
       "Kevin Stenlund": {
-        "1+": "66.52%",
-        "2+": "30.12%",
-        "3+": "10.77%",
-        "4+": "3.37%"
+        "1+": "65.52%",
+        "2+": "29.06%",
+        "3+": "10.21%",
+        "4+": "3.15%"
       },
       "Vincent Trocheck": {
-        "1+": "84.53%",
-        "2+": "56.97%",
-        "3+": "30.67%",
-        "4+": "13.65%"
+        "1+": "83.91%",
+        "2+": "55.68%",
+        "3+": "29.38%",
+        "4+": "12.82%"
       },
       "Kailer Yamamoto": {
-        "1+": "80.64%",
-        "2+": "50.66%",
-        "3+": "25.22%",
-        "4+": "10.43%"
+        "1+": "79.93%",
+        "2+": "49.39%",
+        "3+": "24.12%",
+        "4+": "9.8%"
       },
       "Zac Jones": {
-        "1+": "73.42%",
-        "2+": "39.38%",
-        "3+": "16.66%",
-        "4+": "6.02%"
+        "1+": "72.55%",
+        "2+": "38.18%",
+        "3+": "15.86%",
+        "4+": "5.64%"
       },
       "John Marino": {
-        "1+": "57.19%",
-        "2+": "21.58%",
-        "3+": "6.65%",
-        "4+": "1.83%"
+        "1+": "56.16%",
+        "2+": "20.78%",
+        "3+": "6.31%",
+        "4+": "1.72%"
       },
       "Andrew Peeke": {
-        "1+": "64.49%",
-        "2+": "28.45%",
-        "3+": "9.91%",
-        "4+": "3.07%"
+        "1+": "63.5%",
+        "2+": "27.46%",
+        "3+": "9.41%",
+        "4+": "2.88%"
       },
       "Nate Schmidt": {
-        "1+": "65.99%",
-        "2+": "29.92%",
-        "3+": "10.65%",
-        "4+": "3.33%"
+        "1+": "65%",
+        "2+": "28.88%",
+        "3+": "10.11%",
+        "4+": "3.12%"
       },
       "Dmitri Simashev": {
-        "1+": "78.4%",
-        "2+": "46.65%",
-        "3+": "21.71%",
-        "4+": "8.5%"
+        "1+": "77.65%",
+        "2+": "45.4%",
+        "3+": "20.73%",
+        "4+": "7.98%"
       },
       "MacKenzie Weegar": {
-        "1+": "82.32%",
-        "2+": "52.47%",
-        "3+": "26.27%",
-        "4+": "11.03%"
+        "1+": "81.66%",
+        "2+": "51.19%",
+        "3+": "25.13%",
+        "4+": "10.36%"
       }
     },
     "allAwayShotChances": {
@@ -2767,9 +2760,9 @@
         "4+": "3.51%"
       }
     },
-    "outcome": "UTA, UTA: 1.0601 v NYI: 0.92447      Expected difference: 0.61537, (UTA: 3.34122 v NYI: 2.72585) (UTA: 58.27% , NYI: 41.73%)",
+    "outcome": "UTA, UTA: 0.99868 v NYI: 0.92447      Expected difference: 0.5921, (UTA: 3.31795 v NYI: 2.72585) (UTA: 57.43% , NYI: 42.57%)",
     "startingTime": "21:05:00",
-    "timeLastRun": "12:34:31",
+    "timeLastRun": "13:05:23",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -2779,7 +2772,7 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-15",
-    "generatedAt": "2026-12-15T12:34:31-05:00"
+    "generatedAt": "2026-12-15T13:05:23-05:00"
   },
   {
     "homeABV": "DAL",
@@ -3043,7 +3036,7 @@
     },
     "outcome": "DAL, DAL: 1.1769 v WSH: 0.93941      Expected difference: 0.46739, (DAL: 3.36636 v WSH: 2.89897) (DAL: 59.42% , WSH: 40.58%)",
     "startingTime": "21:35:00",
-    "timeLastRun": "12:34:48",
+    "timeLastRun": "13:05:44",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -3053,6 +3046,6 @@
     "correctLines": 0,
     "totalLines": 3,
     "gameDate": "2026-12-15",
-    "generatedAt": "2026-12-15T12:34:48-05:00"
+    "generatedAt": "2026-12-15T13:05:44-05:00"
   }
 ]
