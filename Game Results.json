@@ -844,46 +844,194 @@
     "homeGoalie": "MTL: Jakub Dobes",
     "awayGoalie": "EDM: Devon Levi",
     "homeScorers": {},
-    "awayScorers": ["Leon Draisaitl, EDM: 0.45378      (0.698123076923077)", "Connor McDavid, EDM: 0.34817      (0.535646153846154)", "Evan Bouchard, EDM: 0.18663      (0.287123076923077)"],
+    "awayScorers": [
+      "Leon Draisaitl, EDM: 0.45378      (0.698123076923077)",
+      "Connor McDavid, EDM: 0.34817      (0.535646153846154)",
+      "Evan Bouchard, EDM: 0.18663      (0.287123076923077)"
+    ],
     "allHomePoints": {
-      "Josh Anderson": ["0.1377", "26.08%", "1.7242"],
-      "Owen Beck": ["0.0274", "19.51%", "1.0998"],
-      "Zachary Bolduc": ["0.0716", "21.73%", "1.5123"],
-      "Cole Caufield": ["0.5744", "52.99%", "2.4352"],
-      "Phillip Danault": ["0.044", "23.86%", "1.2267"],
-      "Jake Evans": ["0.0544", "31.99%", "0.9182"],
-      "Oliver Kapanen": ["0.0667", "22.04%", "1.1111"],
-      "Dylan Larkin": ["0.5416", "53.49%", "2.7332"],
-      "Alex Newhook": ["0.1101", "31.24%", "1.2904"],
-      "Juraj Slafkovský": ["0.2433", "48.21%", "2.2453"],
-      "Nick Suzuki": ["0.4395", "61.49%", "2.2"],
-      "Alexandre Texier": ["0.0458", "22.94%", "1.6933"],
-      "Alexandre Carrier": ["0.0172", "19.03%", "0.7473"],
-      "Noah Dobson": ["0.081", "34%", "1.9404"],
-      "Lane Hutson": ["0.1679", "53.59%", "1.9567"],
-      "Mike Matheson": ["0.0744", "34.11%", "1.4136"],
-      "David Reinbacher": ["0.0087", "15.65%", "1.1094"],
-      "Arber Xhekaj": ["0.0065", "11.32%", "0.9834"]
+      "Josh Anderson": [
+        "0.1377",
+        "26.08%",
+        "1.7242"
+      ],
+      "Owen Beck": [
+        "0.0274",
+        "19.51%",
+        "1.0998"
+      ],
+      "Zachary Bolduc": [
+        "0.0716",
+        "21.73%",
+        "1.5123"
+      ],
+      "Cole Caufield": [
+        "0.5744",
+        "52.99%",
+        "2.4352"
+      ],
+      "Phillip Danault": [
+        "0.044",
+        "23.86%",
+        "1.2267"
+      ],
+      "Jake Evans": [
+        "0.0544",
+        "31.99%",
+        "0.9182"
+      ],
+      "Oliver Kapanen": [
+        "0.0667",
+        "22.04%",
+        "1.1111"
+      ],
+      "Dylan Larkin": [
+        "0.5416",
+        "53.49%",
+        "2.7332"
+      ],
+      "Alex Newhook": [
+        "0.1101",
+        "31.24%",
+        "1.2904"
+      ],
+      "Juraj Slafkovský": [
+        "0.2433",
+        "48.21%",
+        "2.2453"
+      ],
+      "Nick Suzuki": [
+        "0.4395",
+        "61.49%",
+        "2.2"
+      ],
+      "Alexandre Texier": [
+        "0.0458",
+        "22.94%",
+        "1.6933"
+      ],
+      "Alexandre Carrier": [
+        "0.0172",
+        "19.03%",
+        "0.7473"
+      ],
+      "Noah Dobson": [
+        "0.081",
+        "34%",
+        "1.9404"
+      ],
+      "Lane Hutson": [
+        "0.1679",
+        "53.59%",
+        "1.9567"
+      ],
+      "Mike Matheson": [
+        "0.0744",
+        "34.11%",
+        "1.4136"
+      ],
+      "David Reinbacher": [
+        "0.0087",
+        "15.65%",
+        "1.1094"
+      ],
+      "Arber Xhekaj": [
+        "0.0065",
+        "11.32%",
+        "0.9834"
+      ]
     },
     "allAwayPoints": {
-      "Colton Dach": ["0.1245", "29.73%", "1.906"],
-      "Jason Dickinson": ["0.0405", "22.05%", "1.0722"],
-      "Leon Draisaitl": ["1.4181", "75.74%", "3.347"],
-      "Alex Formenton": ["0.0378", "19.33%", "0.9824"],
-      "Trent Frederic": ["0.0116", "9.58%", "0.7293"],
-      "Max Jones": ["0.0096", "11.72%", "0.7353"],
-      "Mathieu Joseph": ["0.0396", "23.46%", "0.9555"],
-      "Kasperi Kapanen": ["0.1373", "34.89%", "1.5137"],
-      "Connor McDavid": ["1.088", "79.82%", "2.6329"],
-      "Owen Michaels": ["0.0169", "14.03%", "0.5437"],
-      "Ryan Nugent-Hopkins": ["0.2451", "48.27%", "1.764"],
-      "Vasily Podkolzin": ["0.3382", "41.46%", "1.9439"],
-      "Evan Bouchard": ["0.5832", "68.61%", "2.411"],
-      "Mattias Ekholm": ["0.0991", "35.33%", "1.6495"],
-      "Ty Emberson": ["0.0031", "12.55%", "0.74"],
-      "Shakir Mukhamadullin": ["0.0202", "13.12%", "0.7636"],
-      "Connor Murphy": ["0.0133", "14.32%", "1.2176"],
-      "Ryan Shea": ["0.0268", "28.41%", "1.0276"]
+      "Colton Dach": [
+        "0.1245",
+        "29.73%",
+        "1.906"
+      ],
+      "Jason Dickinson": [
+        "0.0405",
+        "22.05%",
+        "1.0722"
+      ],
+      "Leon Draisaitl": [
+        "1.4181",
+        "75.74%",
+        "3.347"
+      ],
+      "Alex Formenton": [
+        "0.0378",
+        "19.33%",
+        "0.9824"
+      ],
+      "Trent Frederic": [
+        "0.0116",
+        "9.58%",
+        "0.7293"
+      ],
+      "Max Jones": [
+        "0.0096",
+        "11.72%",
+        "0.7353"
+      ],
+      "Mathieu Joseph": [
+        "0.0396",
+        "23.46%",
+        "0.9555"
+      ],
+      "Kasperi Kapanen": [
+        "0.1373",
+        "34.89%",
+        "1.5137"
+      ],
+      "Connor McDavid": [
+        "1.088",
+        "79.82%",
+        "2.6329"
+      ],
+      "Owen Michaels": [
+        "0.0169",
+        "14.03%",
+        "0.5437"
+      ],
+      "Ryan Nugent-Hopkins": [
+        "0.2451",
+        "48.27%",
+        "1.764"
+      ],
+      "Vasily Podkolzin": [
+        "0.3382",
+        "41.46%",
+        "1.9439"
+      ],
+      "Evan Bouchard": [
+        "0.5832",
+        "68.61%",
+        "2.411"
+      ],
+      "Mattias Ekholm": [
+        "0.0991",
+        "35.33%",
+        "1.6495"
+      ],
+      "Ty Emberson": [
+        "0.0031",
+        "12.55%",
+        "0.74"
+      ],
+      "Shakir Mukhamadullin": [
+        "0.0202",
+        "13.12%",
+        "0.7636"
+      ],
+      "Connor Murphy": [
+        "0.0133",
+        "14.32%",
+        "1.2176"
+      ],
+      "Ryan Shea": [
+        "0.0268",
+        "28.41%",
+        "1.0276"
+      ]
     },
     "allHomeShotChances": {
       "Josh Anderson": {
@@ -1112,8 +1260,18 @@
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
     "awayLogLoss": {},
-    "bettingLines": ["EDM: Money Line", "Leon Draisaitl: +1 Point", "Connor McDavid: +1 Point", "Evan Bouchard: +1 Point"],
-    "correctBettingLines": [0, 0, 0, 0],
+    "bettingLines": [
+      "EDM: Money Line",
+      "Leon Draisaitl: +1 Point",
+      "Connor McDavid: +1 Point",
+      "Evan Bouchard: +1 Point"
+    ],
+    "correctBettingLines": [
+      0,
+      0,
+      0,
+      0
+    ],
     "correctLines": 0,
     "totalLines": 4,
     "gameDate": "2026-12-14",
@@ -1381,7 +1539,7 @@
     },
     "outcome": "COL, COL: 1.17733 v UTA: 0.8906      Expected difference: 0.88249, (COL: 3.64001 v UTA: 2.75752) (COL: 64.27% , UTA: 35.73%)",
     "startingTime": "21:05:00",
-    "timeLastRun": "19:31:52",
+    "timeLastRun": "20:01:26",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -1391,7 +1549,7 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-14",
-    "generatedAt": "2026-12-14T19:31:52-05:00"
+    "generatedAt": "2026-12-14T20:01:26-05:00"
   },
   {
     "homeABV": "SJS",
@@ -1641,7 +1799,7 @@
     },
     "outcome": "SJS, SJS: 0.88297 v VAN: 0.49775      Expected difference: 0.96391, (SJS: 3.63773 v VAN: 2.67382) (SJS: 66.4% , VAN: 33.6%)",
     "startingTime": "22:05:00",
-    "timeLastRun": "19:32:15",
+    "timeLastRun": "20:01:57",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -1651,6 +1809,6 @@
     "correctLines": 0,
     "totalLines": 2,
     "gameDate": "2026-12-14",
-    "generatedAt": "2026-12-14T19:32:15-05:00"
+    "generatedAt": "2026-12-14T20:01:57-05:00"
   }
 ]
