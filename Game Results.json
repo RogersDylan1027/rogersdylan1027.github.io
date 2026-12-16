@@ -3779,7 +3779,7 @@
   {
     "homeABV": "UTA",
     "awayABV": "NYI",
-    "homeGoalie": {},
+    "homeGoalie": "UTA: Sebastian Cossa",
     "awayGoalie": "NYI: Ilya Sorokin",
     "homeScorers": {},
     "awayScorers": {},
@@ -4045,7 +4045,7 @@
     },
     "outcome": "UTA, UTA: 0.99868 v NYI: 0.92447      Expected difference: 0.5921, (UTA: 3.31795 v NYI: 2.72585) (UTA: 57.43% , NYI: 42.57%)",
     "startingTime": "21:05:00",
-    "timeLastRun": "20:31:33",
+    "timeLastRun": "21:01:22",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -4055,7 +4055,7 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-15",
-    "generatedAt": "2026-12-15T20:31:33-05:00"
+    "generatedAt": "2026-12-15T21:01:22-05:00"
   },
   {
     "homeABV": "DAL",
@@ -4319,7 +4319,7 @@
     },
     "outcome": "DAL, DAL: 1.1769 v WSH: 0.93941      Expected difference: 0.46739, (DAL: 3.36636 v WSH: 2.89897) (DAL: 59.42% , WSH: 40.58%)",
     "startingTime": "21:35:00",
-    "timeLastRun": "20:32:01",
+    "timeLastRun": "21:01:49",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -4329,6 +4329,6 @@
     "correctLines": 0,
     "totalLines": 3,
     "gameDate": "2026-12-15",
-    "generatedAt": "2026-12-15T20:32:01-05:00"
+    "generatedAt": "2026-12-15T21:01:49-05:00"
   }
 ]
