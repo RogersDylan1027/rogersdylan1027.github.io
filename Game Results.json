@@ -4206,46 +4206,189 @@
     "awayABV": "WSH",
     "homeGoalie": "DAL: Jake Oettinger",
     "awayGoalie": "WSH: Logan Thompson",
-    "homeScorers": ["Mikko Rantanen, DAL: 0.18111      (0.278630769230769)", "Jason Robertson, DAL: 0.34916      (0.537169230769231)"],
+    "homeScorers": [
+      "Mikko Rantanen, DAL: 0.18111      (0.278630769230769)",
+      "Jason Robertson, DAL: 0.34916      (0.537169230769231)"
+    ],
     "awayScorers": {},
     "allHomePoints": {
-      "Jamie Benn": ["0.0887", "31.75%", "1.4182"],
-      "Oskar Bäck": ["0.0089", "16.98%", "0.8209"],
-      "Roope Hintz": ["0.2782", "51.05%", "1.7285"],
-      "Justin Hryckowian": ["0.0769", "34.71%", "1.3504"],
-      "Arttu Hyry": ["0.1488", "34.56%", "1.8592"],
-      "Wyatt Johnston": ["0.7274", "62.17%", "2.9983"],
-      "Joel Kiviranta": ["0.026", "15.51%", "0.9646"],
-      "David Perron": ["0.0543", "24.86%", "1.2889"],
-      "Mikko Rantanen": ["0.566", "68.84%", "2.1674"],
-      "Jason Robertson": ["1.0911", "72.79%", "3.1654"],
-      "Tyler Seguin": ["0.1421", "34.74%", "1.9588"],
-      "Sam Steel": ["0.04", "28.72%", "1.0401"],
-      "Kyle Burroughs": ["0.0015", "11.21%", "0.6563"],
-      "Thomas Harley": ["0.1184", "44.41%", "1.7928"],
-      "Miro Heiskanen": ["0.2395", "51.5%", "1.8203"],
-      "Esa Lindell": ["0.0383", "30.3%", "1.1523"],
-      "Nils Lundkvist": ["0.0317", "24.83%", "1.1934"]
+      "Jamie Benn": [
+        "0.0887",
+        "31.75%",
+        "1.4182"
+      ],
+      "Oskar Bäck": [
+        "0.0089",
+        "16.98%",
+        "0.8209"
+      ],
+      "Roope Hintz": [
+        "0.2782",
+        "51.05%",
+        "1.7285"
+      ],
+      "Justin Hryckowian": [
+        "0.0769",
+        "34.71%",
+        "1.3504"
+      ],
+      "Arttu Hyry": [
+        "0.1488",
+        "34.56%",
+        "1.8592"
+      ],
+      "Wyatt Johnston": [
+        "0.7274",
+        "62.17%",
+        "2.9983"
+      ],
+      "Joel Kiviranta": [
+        "0.026",
+        "15.51%",
+        "0.9646"
+      ],
+      "David Perron": [
+        "0.0543",
+        "24.86%",
+        "1.2889"
+      ],
+      "Mikko Rantanen": [
+        "0.566",
+        "68.84%",
+        "2.1674"
+      ],
+      "Jason Robertson": [
+        "1.0911",
+        "72.79%",
+        "3.1654"
+      ],
+      "Tyler Seguin": [
+        "0.1421",
+        "34.74%",
+        "1.9588"
+      ],
+      "Sam Steel": [
+        "0.04",
+        "28.72%",
+        "1.0401"
+      ],
+      "Kyle Burroughs": [
+        "0.0015",
+        "11.21%",
+        "0.6563"
+      ],
+      "Thomas Harley": [
+        "0.1184",
+        "44.41%",
+        "1.7928"
+      ],
+      "Miro Heiskanen": [
+        "0.2395",
+        "51.5%",
+        "1.8203"
+      ],
+      "Esa Lindell": [
+        "0.0383",
+        "30.3%",
+        "1.1523"
+      ],
+      "Nils Lundkvist": [
+        "0.0317",
+        "24.83%",
+        "1.1934"
+      ]
     },
     "allAwayPoints": {
-      "Anthony Beauvillier": ["0.0606", "22.34%", "0.9767"],
-      "Pierre-Luc Dubois": ["0.1856", "39.66%", "1.4492"],
-      "Ethen Frank": ["0.0724", "18.92%", "1.3542"],
-      "Boone Jenner": ["0.2961", "34.48%", "2.0219"],
-      "Ryan Leonard": ["0.3012", "41.56%", "2.4676"],
-      "Alex Ovechkin": ["0.1356", "30.8%", "1.2179"],
-      "Aliaksei Protas": ["0.1612", "43.79%", "1.5345"],
-      "Ilya Protas": ["0.0842", "38.07%", "1.2284"],
-      "Justin Sourdif": ["0.0759", "28.06%", "1.2769"],
-      "Dylan Strome": ["0.1505", "40.63%", "1.5467"],
-      "Alex Tuch": ["0.5934", "55.07%", "2.3401"],
-      "Tom Wilson": ["0.2169", "41.48%", "1.494"],
-      "Vincent Desharnais": ["0.0017", "14.19%", "0.594"],
-      "Martin Fehérváry": ["0.0096", "17.09%", "0.6229"],
-      "Cole Hutson": ["0.5018", "51.69%", "2.1146"],
-      "Timothy Liljegren": ["0.0128", "12.69%", "0.6631"],
-      "Matt Roy": ["0.0445", "20.37%", "1.2304"],
-      "Rasmus Sandin": ["0.0317", "24.11%", "1.1246"]
+      "Anthony Beauvillier": [
+        "0.0606",
+        "22.34%",
+        "0.9767"
+      ],
+      "Pierre-Luc Dubois": [
+        "0.1856",
+        "39.66%",
+        "1.4492"
+      ],
+      "Ethen Frank": [
+        "0.0724",
+        "18.92%",
+        "1.3542"
+      ],
+      "Boone Jenner": [
+        "0.2961",
+        "34.48%",
+        "2.0219"
+      ],
+      "Ryan Leonard": [
+        "0.3012",
+        "41.56%",
+        "2.4676"
+      ],
+      "Alex Ovechkin": [
+        "0.1356",
+        "30.8%",
+        "1.2179"
+      ],
+      "Aliaksei Protas": [
+        "0.1612",
+        "43.79%",
+        "1.5345"
+      ],
+      "Ilya Protas": [
+        "0.0842",
+        "38.07%",
+        "1.2284"
+      ],
+      "Justin Sourdif": [
+        "0.0759",
+        "28.06%",
+        "1.2769"
+      ],
+      "Dylan Strome": [
+        "0.1505",
+        "40.63%",
+        "1.5467"
+      ],
+      "Alex Tuch": [
+        "0.5934",
+        "55.07%",
+        "2.3401"
+      ],
+      "Tom Wilson": [
+        "0.2169",
+        "41.48%",
+        "1.494"
+      ],
+      "Vincent Desharnais": [
+        "0.0017",
+        "14.19%",
+        "0.594"
+      ],
+      "Martin Fehérváry": [
+        "0.0096",
+        "17.09%",
+        "0.6229"
+      ],
+      "Cole Hutson": [
+        "0.5018",
+        "51.69%",
+        "2.1146"
+      ],
+      "Timothy Liljegren": [
+        "0.0128",
+        "12.69%",
+        "0.6631"
+      ],
+      "Matt Roy": [
+        "0.0445",
+        "20.37%",
+        "1.2304"
+      ],
+      "Rasmus Sandin": [
+        "0.0317",
+        "24.11%",
+        "1.1246"
+      ]
     },
     "allHomeShotChances": {
       "Jamie Benn": {
@@ -4468,8 +4611,16 @@
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
     "awayLogLoss": {},
-    "bettingLines": ["DAL: Money Line", "Mikko Rantanen: +1 Point", "Jason Robertson: +1 Point"],
-    "correctBettingLines": [0, 0, 0],
+    "bettingLines": [
+      "DAL: Money Line",
+      "Mikko Rantanen: +1 Point",
+      "Jason Robertson: +1 Point"
+    ],
+    "correctBettingLines": [
+      0,
+      0,
+      0
+    ],
     "correctLines": 0,
     "totalLines": 3,
     "gameDate": "2026-12-15",
