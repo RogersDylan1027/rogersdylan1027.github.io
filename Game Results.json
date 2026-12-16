@@ -3,7 +3,7 @@
     "homeABV": "PHI",
     "awayABV": "NYR",
     "homeGoalie": "PHI: Joseph Woll",
-    "awayGoalie": {},
+    "awayGoalie": "NYR: Dylan Garand",
     "homeScorers": {},
     "awayScorers": {},
     "allHomePoints": {
@@ -268,7 +268,7 @@
     },
     "outcome": "PHI, PHI: 0.67319 v NYR: 0.77982      Expected difference: 0.1355, (PHI: 2.92609 v NYR: 2.79059) (PHI: 53.77% , NYR: 46.23%)",
     "startingTime": "19:35:00",
-    "timeLastRun": "17:31:27",
+    "timeLastRun": "18:01:22",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -278,7 +278,7 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-16",
-    "generatedAt": "2026-12-16T17:31:27-05:00"
+    "generatedAt": "2026-12-16T18:01:22-05:00"
   },
   {
     "homeABV": "COL",
@@ -542,7 +542,7 @@
     },
     "outcome": "COL, COL: 1.07933 v NYI: 0.77193      Expected difference: 1.14686, (COL: 3.54265 v NYI: 2.39579) (COL: 72.27% , NYI: 27.73%)",
     "startingTime": "21:05:00",
-    "timeLastRun": "17:31:54",
+    "timeLastRun": "18:01:49",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -552,7 +552,7 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-16",
-    "generatedAt": "2026-12-16T17:31:54-05:00"
+    "generatedAt": "2026-12-16T18:01:49-05:00"
   },
   {
     "homeABV": "ANA",
@@ -816,7 +816,7 @@
     },
     "outcome": "ANA, ANA: 1.27691 v VAN: 0.50572      Expected difference: 1.61527, (ANA: 4.1942 v VAN: 2.57893) (ANA: 75.25% , VAN: 24.75%)",
     "startingTime": "21:05:00",
-    "timeLastRun": "17:32:17",
+    "timeLastRun": "18:02:12",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -826,7 +826,7 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-16",
-    "generatedAt": "2026-12-16T17:32:17-05:00"
+    "generatedAt": "2026-12-16T18:02:12-05:00"
   },
   {
     "homeABV": "VGK",
@@ -1083,7 +1083,7 @@
     },
     "outcome": "VGK, VGK: 0.97095 v SJS: 0.79208      Expected difference: 1.14191, (VGK: 3.73086 v SJS: 2.58895) (VGK: 67.85% , SJS: 32.15%)",
     "startingTime": "22:05:00",
-    "timeLastRun": "17:32:39",
+    "timeLastRun": "18:02:35",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -1093,6 +1093,6 @@
     "correctLines": 0,
     "totalLines": 2,
     "gameDate": "2026-12-16",
-    "generatedAt": "2026-12-16T17:32:39-05:00"
+    "generatedAt": "2026-12-16T18:02:35-05:00"
   }
 ]
