@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.6.6
+0.6.9
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -797,3 +797,7 @@ VERSION 0.6.6 CHANGES
 Version 0.6.7: Fresh Overview Scores
 - Refresh now reloads the replay index and season data; replay JSON is network-first with an offline cache fallback.
 - This does not alter the prediction model, live Game History, or the Pi scheduler.
+
+Version 0.6.9: Player Comparison
+
+Search comparison rows published by the signed-in dashboard’s existing data source. Published prospect rows are searchable even when a player has no NHL game history. This tab does not alter matchup predictions.

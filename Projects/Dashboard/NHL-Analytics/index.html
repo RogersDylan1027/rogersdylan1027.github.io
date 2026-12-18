@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>NHL Analytics · Version 0.6.8</title>
-  <meta name="description" content="My Dashboard NHL Analytics · Version 0.6.8 · Playoff odds by date">
+  <title>NHL Analytics · Version 0.6.9</title>
+  <meta name="description" content="My Dashboard NHL Analytics · Version 0.6.9 · Playoff odds by date">
   <meta name="theme-color" content="#f2f5f9" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0b111c" media="(prefers-color-scheme: dark)">
   <script src="../dashboard-config.js?v=0.11.4-nhl1"></script>
@@ -142,6 +142,9 @@
     }
     @media(max-width:980px){.podds-confs{grid-template-columns:minmax(0,1fr)}.podds-acc-grid{grid-template-columns:minmax(0,1fr)}}
     @media(max-width:640px){.podds-misses{grid-template-columns:minmax(0,1fr)}.podds-table{font-size:12px}.podds-table th,.podds-table td{padding:6px 4px}.podds-p{min-width:44px}.podds-date{width:100%}.podds-date input{flex:1;min-width:0}.podds-acc th{font-size:9px}}
+    .compare-search{display:block;width:min(100%,28rem);min-height:44px;margin:6px 0;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text)}
+    .compare-matches{display:flex;gap:8px;flex-wrap:wrap}.compare-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+    .compare-sim{font-weight:700;color:var(--accent)}.compare-stats,.stat-foot{color:var(--muted)}.compare-player .panel{margin-top:12px}.compare-player .stat-strip{display:flex;flex-wrap:wrap;gap:16px}.compare-player .stat label,.compare-player .stat strong{display:block}
   </style>
 </head>
 <body>
@@ -149,7 +152,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <button class="back" id="backBtn" type="button" aria-label="Back to Dashboard">Dashboard</button>
-      <div class="brand"><h1>NHL Analytics</h1><p>Version 0.6.8 · Current model Overview</p></div>
+      <div class="brand"><h1>NHL Analytics</h1><p>Version 0.6.9 · Current model Overview</p></div>
       <button class="refresh" id="refreshBtn" type="button" aria-label="Refresh NHL data">Refresh</button>
     </div>
     <div class="nav-wrap"><nav class="tabs" role="tablist" aria-label="NHL Analytics sections">
@@ -158,6 +161,7 @@
       <button role="tab" aria-selected="false" aria-controls="podds" tabindex="-1" class="tab" data-view="podds">Playoff Odds</button>
       <button role="tab" aria-selected="false" aria-controls="games" tabindex="-1" class="tab" data-view="games">Games</button>
       <button role="tab" aria-selected="false" aria-controls="betting" tabindex="-1" class="tab" data-view="betting">Betting</button>
+      <button id="compareTab" role="tab" aria-selected="false" aria-controls="compare" tabindex="-1" class="tab" data-view="compare">Player Comparison</button>
       <button role="tab" aria-selected="false" aria-controls="roster" tabindex="-1" class="tab" data-view="roster">Roster Simulation</button>
       <button role="tab" aria-selected="false" aria-controls="model" tabindex="-1" class="tab admin-only hidden" data-view="model" data-admin-only="true">Model Diagnostics</button>
     </nav></div>
@@ -232,6 +236,16 @@
       <div id="gamesTable"></div><button id="loadMoreGames" class="load-more hidden" type="button">Load more</button>
     </section>
 
+    <section id="compare" role="tabpanel" aria-labelledby="compareTab" class="view">
+      <div class="view-head"><div><h2>Player Comparison</h2><p>Search published NHL and prospect comparisons.</p></div></div>
+      <div class="panel">
+        <label for="compareSearch">Player name</label>
+        <input id="compareSearch" class="compare-search" type="search" maxlength="60" autocomplete="off" placeholder="Search by player name">
+        <p id="compareStatus" role="status"></p>
+        <div id="compareMatches" class="compare-matches"></div>
+      </div>
+      <div id="compareResult"></div>
+    </section>
     <section id="roster" role="tabpanel" class="view">
       <div class="view-head"><div><h2>Roster Simulation</h2><p>Build custom NHL rosters and simulate matchups without leaving NHL Analytics.</p></div><div class="source-note">Embedded NHL Game Simulator</div></div>
       <section class="panel roster-panel">
@@ -258,7 +272,7 @@
   </main>
   <footer class="footer">NHL Analytics reads model outputs produced by the NHL-Predictions repository. It does not recalculate or replace the prediction model.</footer>
 </div>
-<script src="./nhl-analytics.js?v=0.6.8"></script>
+<script src="./nhl-analytics.js?v=0.6.9"></script>
 <script src="./playoff-odds.js?v=0.6.6"></script>
 </body>
 </html>
