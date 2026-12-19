@@ -1688,43 +1688,183 @@
     "homeScorers": "Matt Boldy, MIN: 0.31817      (0.489492307692308)",
     "awayScorers": {},
     "allHomePoints": {
-      "Matt Boldy": ["0.9943", "71.49%", "3.7686"],
-      "Bobby Brink": ["0.14", "42.54%", "1.8048"],
-      "Blake Coleman": ["0.39", "48.18%", "2.3289"],
-      "Joel Eriksson Ek": ["0.5375", "55.99%", "3.3245"],
-      "Marcus Foligno": ["0.035", "22.1%", "1.092"],
-      "Nick Foligno": ["0.0176", "17.05%", "0.5587"],
-      "Dylan Gambrell": ["0.0143", "16.17%", "1.5234"],
-      "Ryan Hartman": ["0.172", "43.7%", "1.7031"],
-      "Michael McCarron": ["0.1118", "27.97%", "2.2289"],
-      "Maxim Shabanov": ["0.2008", "42.29%", "1.7059"],
-      "Nico Sturm": ["0.0073", "15.41%", "0.5986"],
-      "Danila Yurov": ["0.1501", "32.48%", "1.8083"],
-      "Zach Bogosian": ["0.0206", "16.01%", "0.9094"],
-      "Jonas Brodin": ["0.0285", "27.37%", "1.0488"],
-      "Brock Faber": ["0.2279", "45.78%", "2.4705"],
-      "Quinn Hughes": ["0.3831", "65.41%", "2.8571"],
-      "Olli Maatta": ["0.0168", "22.38%", "0.6625"],
-      "Jared Spurgeon": ["0.0472", "27.7%", "1.1253"]
+      "Matt Boldy": [
+        "0.9943",
+        "71.49%",
+        "3.7686"
+      ],
+      "Bobby Brink": [
+        "0.14",
+        "42.54%",
+        "1.8048"
+      ],
+      "Blake Coleman": [
+        "0.39",
+        "48.18%",
+        "2.3289"
+      ],
+      "Joel Eriksson Ek": [
+        "0.5375",
+        "55.99%",
+        "3.3245"
+      ],
+      "Marcus Foligno": [
+        "0.035",
+        "22.1%",
+        "1.092"
+      ],
+      "Nick Foligno": [
+        "0.0176",
+        "17.05%",
+        "0.5587"
+      ],
+      "Dylan Gambrell": [
+        "0.0143",
+        "16.17%",
+        "1.5234"
+      ],
+      "Ryan Hartman": [
+        "0.172",
+        "43.7%",
+        "1.7031"
+      ],
+      "Michael McCarron": [
+        "0.1118",
+        "27.97%",
+        "2.2289"
+      ],
+      "Maxim Shabanov": [
+        "0.2008",
+        "42.29%",
+        "1.7059"
+      ],
+      "Nico Sturm": [
+        "0.0073",
+        "15.41%",
+        "0.5986"
+      ],
+      "Danila Yurov": [
+        "0.1501",
+        "32.48%",
+        "1.8083"
+      ],
+      "Zach Bogosian": [
+        "0.0206",
+        "16.01%",
+        "0.9094"
+      ],
+      "Jonas Brodin": [
+        "0.0285",
+        "27.37%",
+        "1.0488"
+      ],
+      "Brock Faber": [
+        "0.2279",
+        "45.78%",
+        "2.4705"
+      ],
+      "Quinn Hughes": [
+        "0.3831",
+        "65.41%",
+        "2.8571"
+      ],
+      "Olli Maatta": [
+        "0.0168",
+        "22.38%",
+        "0.6625"
+      ],
+      "Jared Spurgeon": [
+        "0.0472",
+        "27.7%",
+        "1.1253"
+      ]
     },
     "allAwayPoints": {
-      "Leo Carlsson": ["0.3229", "56.4%", "1.8052"],
-      "Judd Caulfield": ["0.0923", "28.15%", "1.2111"],
-      "Sam Colangelo": ["0.0307", "16.49%", "1.2755"],
-      "Cutter Gauthier": ["1.2304", "55.86%", "3.8196"],
-      "Mikael Granlund": ["0.2314", "49.96%", "1.5634"],
-      "A.J. Greer": ["0.0852", "22.71%", "1.4726"],
-      "Alex Killorn": ["0.1024", "28.3%", "1.2272"],
-      "Nikita Nesterenko": ["0.0452", "15.64%", "0.9591"],
-      "Ryan Poehling": ["0.1099", "34.36%", "1.267"],
-      "Beckett Sennecke": ["0.4633", "53.12%", "2.1986"],
-      "Anton Wahlberg": ["0.036", "17.48%", "1.5825"],
-      "Drew Helleson": ["0.0146", "17.25%", "0.9135"],
-      "Jackson LaCombe": ["0.0647", "44.08%", "0.8055"],
-      "Tristan Luneau": ["0.0901", "30.85%", "1.3765"],
-      "Pavel Mintyukov": ["0.0492", "22.69%", "1.0976"],
-      "Ian Moore": ["0.0707", "23.51%", "1.3179"],
-      "Stian Solberg": ["0.156", "29.93%", "1.7314"]
+      "Leo Carlsson": [
+        "0.3229",
+        "56.4%",
+        "1.8052"
+      ],
+      "Judd Caulfield": [
+        "0.0923",
+        "28.15%",
+        "1.2111"
+      ],
+      "Sam Colangelo": [
+        "0.0307",
+        "16.49%",
+        "1.2755"
+      ],
+      "Cutter Gauthier": [
+        "1.2304",
+        "55.86%",
+        "3.8196"
+      ],
+      "Mikael Granlund": [
+        "0.2314",
+        "49.96%",
+        "1.5634"
+      ],
+      "A.J. Greer": [
+        "0.0852",
+        "22.71%",
+        "1.4726"
+      ],
+      "Alex Killorn": [
+        "0.1024",
+        "28.3%",
+        "1.2272"
+      ],
+      "Nikita Nesterenko": [
+        "0.0452",
+        "15.64%",
+        "0.9591"
+      ],
+      "Ryan Poehling": [
+        "0.1099",
+        "34.36%",
+        "1.267"
+      ],
+      "Beckett Sennecke": [
+        "0.4633",
+        "53.12%",
+        "2.1986"
+      ],
+      "Anton Wahlberg": [
+        "0.036",
+        "17.48%",
+        "1.5825"
+      ],
+      "Drew Helleson": [
+        "0.0146",
+        "17.25%",
+        "0.9135"
+      ],
+      "Jackson LaCombe": [
+        "0.0647",
+        "44.08%",
+        "0.8055"
+      ],
+      "Tristan Luneau": [
+        "0.0901",
+        "30.85%",
+        "1.3765"
+      ],
+      "Pavel Mintyukov": [
+        "0.0492",
+        "22.69%",
+        "1.0976"
+      ],
+      "Ian Moore": [
+        "0.0707",
+        "23.51%",
+        "1.3179"
+      ],
+      "Stian Solberg": [
+        "0.156",
+        "29.93%",
+        "1.7314"
+      ]
     },
     "allHomeShotChances": {
       "Matt Boldy": {
@@ -1947,8 +2087,14 @@
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
     "awayLogLoss": {},
-    "bettingLines": ["MIN: Money Line", "Matt Boldy: +1 Point"],
-    "correctBettingLines": [0, 0],
+    "bettingLines": [
+      "MIN: Money Line",
+      "Matt Boldy: +1 Point"
+    ],
+    "correctBettingLines": [
+      0,
+      0
+    ],
     "correctLines": 0,
     "totalLines": 2,
     "gameDate": "2026-12-18",
@@ -2216,7 +2362,7 @@
     },
     "outcome": "CAR, COL: 0.98685 v CAR: 1.30846      Expected difference: 0.31903, (COL: 3.00185 v CAR: 3.32088) (COL: 47.07% , CAR: 52.93%)",
     "startingTime": "21:05:00",
-    "timeLastRun": "19:59:02",
+    "timeLastRun": "20:28:47",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -2226,7 +2372,7 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-18",
-    "generatedAt": "2026-12-18T19:59:02-05:00"
+    "generatedAt": "2026-12-18T20:28:47-05:00"
   },
   {
     "homeABV": "VGK",
@@ -2497,7 +2643,7 @@
     },
     "outcome": "VGK, VGK: 0.81638 v NYI: 0.90726      Expected difference: 0.70515, (VGK: 3.30157 v NYI: 2.59642) (VGK: 60.27% , NYI: 39.73%)",
     "startingTime": "22:05:00",
-    "timeLastRun": "19:59:15",
+    "timeLastRun": "20:29:03",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -2507,6 +2653,6 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-18",
-    "generatedAt": "2026-12-18T19:59:15-05:00"
+    "generatedAt": "2026-12-18T20:29:03-05:00"
   }
 ]
