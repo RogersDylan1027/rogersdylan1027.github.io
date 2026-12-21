@@ -2352,7 +2352,7 @@
     },
     "outcome": "NJD, NJD: 1.41153 v NSH: 0.85829      Expected difference: 1.05315, (NJD: 3.72186 v NSH: 2.66871) (NJD: 66.33% , NSH: 33.67%)",
     "startingTime": "19:05:00",
-    "timeLastRun": "18:29:33",
+    "timeLastRun": "18:59:36",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -2362,7 +2362,7 @@
     "correctLines": 0,
     "totalLines": 2,
     "gameDate": "2026-12-20",
-    "generatedAt": "2026-12-20T18:29:33-05:00"
+    "generatedAt": "2026-12-20T18:59:36-05:00"
   },
   {
     "homeABV": "NYI",
@@ -2402,6 +2402,7 @@
       "Max Sasson": ["0.0539", "20.82%", "1.0534"],
       "Vladimir Tarasenko": ["0.2058", "41.76%", "1.903"],
       "Mika Zibanejad": ["0.4568", "58.78%", "2.1355"],
+      "Sean Durzi": ["0.0481", "26.72%", "0.8942"],
       "Adam Fox": ["0.1108", "52.32%", "1.5149"],
       "Vladislav Gavrikov": ["0.094", "30.17%", "1.3763"],
       "Scott Morrow": ["0.025", "16.06%", "1.6195"],
@@ -2579,6 +2580,12 @@
         "3+": "38.97%",
         "4+": "19.53%"
       },
+      "Sean Durzi": {
+        "1+": "59.46%",
+        "2+": "23.42%",
+        "3+": "7.47%",
+        "4+": "2.13%"
+      },
       "Adam Fox": {
         "1+": "79.45%",
         "2+": "47.35%",
@@ -2610,9 +2617,9 @@
         "4+": "2.55%"
       }
     },
-    "outcome": "NYI (OTW), NYI: 0.67686 v NYR: 0.73899      Expected difference: 0.33521, (NYI: 2.98056 v NYR: 2.64535) (NYI: 52.46% , NYR: 47.54%)",
+    "outcome": "NYI (OTW), NYI: 0.67686 v NYR: 0.75438      Expected difference: 0.32938, (NYI: 2.98056 v NYR: 2.65118) (NYI: 52.2% , NYR: 47.8%)",
     "startingTime": "19:05:00",
-    "timeLastRun": "18:29:53",
+    "timeLastRun": "18:59:57",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -2622,13 +2629,13 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-20",
-    "generatedAt": "2026-12-20T18:29:53-05:00"
+    "generatedAt": "2026-12-20T18:59:57-05:00"
   },
   {
     "homeABV": "EDM",
     "awayABV": "ANA",
     "homeGoalie": "EDM: Devon Levi",
-    "awayGoalie": {},
+    "awayGoalie": "ANA: Lukas Dostal",
     "homeScorers": ["Leon Draisaitl, EDM: 0.45351      (0.697707692307692)", "Connor McDavid, EDM: 0.36736      (0.565169230769231)", "Evan Bouchard, EDM: 0.1896      (0.291692307692308)"],
     "awayScorers": {},
     "allHomePoints": {
@@ -2893,7 +2900,7 @@
     },
     "outcome": "EDM, EDM: 1.43914 v ANA: 1.26069      Expected difference: 0.60722, (EDM: 3.78258 v ANA: 3.17536) (EDM: 57.45% , ANA: 42.55%)",
     "startingTime": "19:05:00",
-    "timeLastRun": "18:30:10",
+    "timeLastRun": "19:00:13",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -2903,7 +2910,7 @@
     "correctLines": 0,
     "totalLines": 4,
     "gameDate": "2026-12-20",
-    "generatedAt": "2026-12-20T18:30:10-05:00"
+    "generatedAt": "2026-12-20T19:00:13-05:00"
   },
   {
     "homeABV": "COL",
@@ -3167,7 +3174,7 @@
     },
     "outcome": "COL, COL: 1.23103 v SEA: 0.86061      Expected difference: 1.55296, (COL: 3.99606 v SEA: 2.4431) (COL: 74.23% , SEA: 25.77%)",
     "startingTime": "20:05:00",
-    "timeLastRun": "18:30:25",
+    "timeLastRun": "19:00:28",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -3177,6 +3184,6 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-20",
-    "generatedAt": "2026-12-20T18:30:25-05:00"
+    "generatedAt": "2026-12-20T19:00:29-05:00"
   }
 ]
