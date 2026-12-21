@@ -7,44 +7,188 @@
     "homeScorers": {},
     "awayScorers": {},
     "allHomePoints": {
-      "Teddy Blueger": ["0.0418", "20.12%", "1.0764"],
-      "Easton Cowan": ["0.1306", "35.51%", "1.6492"],
-      "Brandon Duhaime": ["0.0118", "12.65%", "0.9593"],
-      "Zack MacEwen": ["0.0265", "16.02%", "0.8717"],
-      "Kirill Marchenko": ["0.339", "53.95%", "2.0322"],
-      "Auston Matthews": ["0.7328", "64.47%", "2.7541"],
-      "Gavin McKenna": ["0.1244", "37.77%", "1.4445"],
-      "William Nylander": ["0.3835", "56.52%", "2.0117"],
-      "Nick Paul": ["0.0737", "31.68%", "1.3304"],
-      "Jack Roslovic": ["0.272", "45.4%", "2.1718"],
-      "Colton Sissons": ["0.0436", "21.32%", "0.9425"],
-      "John Tavares": ["0.2797", "48.2%", "1.9536"],
-      "Ben Danford": ["0.0081", "14.03%", "0.9837"],
-      "Oliver Ekman-Larsson": ["0.0196", "20.89%", "0.9071"],
-      "Jake McCabe": ["0.0177", "17.89%", "0.9983"],
-      "Darren Raddysh": ["0.2258", "49.37%", "2.3626"],
-      "Morgan Rielly": ["0.0713", "33.15%", "1.0448"],
-      "Troy Stecher": ["0.0259", "19.34%", "1.139"]
+      "Teddy Blueger": [
+        "0.0418",
+        "20.12%",
+        "1.0764"
+      ],
+      "Easton Cowan": [
+        "0.1306",
+        "35.51%",
+        "1.6492"
+      ],
+      "Brandon Duhaime": [
+        "0.0118",
+        "12.65%",
+        "0.9593"
+      ],
+      "Zack MacEwen": [
+        "0.0265",
+        "16.02%",
+        "0.8717"
+      ],
+      "Kirill Marchenko": [
+        "0.339",
+        "53.95%",
+        "2.0322"
+      ],
+      "Auston Matthews": [
+        "0.7328",
+        "64.47%",
+        "2.7541"
+      ],
+      "Gavin McKenna": [
+        "0.1244",
+        "37.77%",
+        "1.4445"
+      ],
+      "William Nylander": [
+        "0.3835",
+        "56.52%",
+        "2.0117"
+      ],
+      "Nick Paul": [
+        "0.0737",
+        "31.68%",
+        "1.3304"
+      ],
+      "Jack Roslovic": [
+        "0.272",
+        "45.4%",
+        "2.1718"
+      ],
+      "Colton Sissons": [
+        "0.0436",
+        "21.32%",
+        "0.9425"
+      ],
+      "John Tavares": [
+        "0.2797",
+        "48.2%",
+        "1.9536"
+      ],
+      "Ben Danford": [
+        "0.0081",
+        "14.03%",
+        "0.9837"
+      ],
+      "Oliver Ekman-Larsson": [
+        "0.0196",
+        "20.89%",
+        "0.9071"
+      ],
+      "Jake McCabe": [
+        "0.0177",
+        "17.89%",
+        "0.9983"
+      ],
+      "Darren Raddysh": [
+        "0.2258",
+        "49.37%",
+        "2.3626"
+      ],
+      "Morgan Rielly": [
+        "0.0713",
+        "33.15%",
+        "1.0448"
+      ],
+      "Troy Stecher": [
+        "0.0259",
+        "19.34%",
+        "1.139"
+      ]
     },
     "allAwayPoints": {
-      "Anthony Beauvillier": ["0.0699", "25.34%", "1.2056"],
-      "Pierre-Luc Dubois": ["0.1977", "43.8%", "1.5202"],
-      "Jordan Kyrou": ["0.2235", "44.72%", "1.6242"],
-      "Ryan Leonard": ["0.391", "49.19%", "2.8493"],
-      "Ivan Miroshnichenko": ["0.0595", "19.24%", "1.2689"],
-      "Alex Ovechkin": ["0.1963", "36.47%", "1.7086"],
-      "Aliaksei Protas": ["0.2079", "48.36%", "1.9133"],
-      "Ilya Protas": ["0.0918", "41.25%", "1.2487"],
-      "Justin Sourdif": ["0.0679", "26.28%", "1.3949"],
-      "Dylan Strome": ["0.1948", "46.27%", "1.7867"],
-      "Alex Tuch": ["0.6855", "59.13%", "2.5336"],
-      "Tom Wilson": ["0.2711", "46.9%", "1.6631"],
-      "Vincent Desharnais": ["0.002", "15.47%", "0.6085"],
-      "Martin Fehérváry": ["0.01", "17.88%", "0.6281"],
-      "Cole Hutson": ["0.5593", "50.93%", "2.4856"],
-      "Matt Roy": ["0.061", "28.71%", "1.5026"],
-      "Rasmus Sandin": ["0.0375", "31.29%", "1.3511"],
-      "Jack St. Ivany": ["0.0117", "17.88%", "0.827"]
+      "Anthony Beauvillier": [
+        "0.0699",
+        "25.34%",
+        "1.2056"
+      ],
+      "Pierre-Luc Dubois": [
+        "0.1977",
+        "43.8%",
+        "1.5202"
+      ],
+      "Jordan Kyrou": [
+        "0.2235",
+        "44.72%",
+        "1.6242"
+      ],
+      "Ryan Leonard": [
+        "0.391",
+        "49.19%",
+        "2.8493"
+      ],
+      "Ivan Miroshnichenko": [
+        "0.0595",
+        "19.24%",
+        "1.2689"
+      ],
+      "Alex Ovechkin": [
+        "0.1963",
+        "36.47%",
+        "1.7086"
+      ],
+      "Aliaksei Protas": [
+        "0.2079",
+        "48.36%",
+        "1.9133"
+      ],
+      "Ilya Protas": [
+        "0.0918",
+        "41.25%",
+        "1.2487"
+      ],
+      "Justin Sourdif": [
+        "0.0679",
+        "26.28%",
+        "1.3949"
+      ],
+      "Dylan Strome": [
+        "0.1948",
+        "46.27%",
+        "1.7867"
+      ],
+      "Alex Tuch": [
+        "0.6855",
+        "59.13%",
+        "2.5336"
+      ],
+      "Tom Wilson": [
+        "0.2711",
+        "46.9%",
+        "1.6631"
+      ],
+      "Vincent Desharnais": [
+        "0.002",
+        "15.47%",
+        "0.6085"
+      ],
+      "Martin Fehérváry": [
+        "0.01",
+        "17.88%",
+        "0.6281"
+      ],
+      "Cole Hutson": [
+        "0.5593",
+        "50.93%",
+        "2.4856"
+      ],
+      "Matt Roy": [
+        "0.061",
+        "28.71%",
+        "1.5026"
+      ],
+      "Rasmus Sandin": [
+        "0.0375",
+        "31.29%",
+        "1.3511"
+      ],
+      "Jack St. Ivany": [
+        "0.0117",
+        "17.88%",
+        "0.827"
+      ]
     },
     "allHomeShotChances": {
       "Teddy Blueger": {
@@ -549,7 +693,7 @@
     },
     "outcome": "FLA, FLA: 1.29764 v STL: 0.69759      Expected difference: 0.91207, (FLA: 3.56621 v STL: 2.65414) (FLA: 67.52% , STL: 32.48%)",
     "startingTime": "19:05:00",
-    "timeLastRun": "14:00:00",
+    "timeLastRun": "14:29:40",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -559,7 +703,7 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-21",
-    "generatedAt": "2026-12-21T14:00:00-05:00"
+    "generatedAt": "2026-12-21T14:29:40-05:00"
   },
   {
     "homeABV": "PHI",
@@ -830,7 +974,7 @@
     },
     "outcome": "CBJ, PHI: 0.58967 v CBJ: 0.7381      Expected difference: 0.01, (PHI: 2.84104 v CBJ: 2.85104) (PHI: 47.43% , CBJ: 52.57%)",
     "startingTime": "19:05:00",
-    "timeLastRun": "14:00:16",
+    "timeLastRun": "14:30:01",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -840,7 +984,7 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-21",
-    "generatedAt": "2026-12-21T14:00:16-05:00"
+    "generatedAt": "2026-12-21T14:30:02-05:00"
   },
   {
     "homeABV": "VAN",
@@ -1104,7 +1248,7 @@
     },
     "outcome": "UTA, VAN: 0.35534 v UTA: 0.96867      Expected difference: 1.18585, (VAN: 2.51593 v UTA: 3.70178) (VAN: 28.28% , UTA: 71.72%)",
     "startingTime": "21:05:00",
-    "timeLastRun": "14:00:32",
+    "timeLastRun": "14:30:17",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -1114,12 +1258,12 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-21",
-    "generatedAt": "2026-12-21T14:00:32-05:00"
+    "generatedAt": "2026-12-21T14:30:17-05:00"
   },
   {
     "homeABV": "VGK",
     "awayABV": "CAR",
-    "homeGoalie": {},
+    "homeGoalie": "VGK: Adin Hill",
     "awayGoalie": {},
     "homeScorers": {},
     "awayScorers": {},
@@ -1385,7 +1529,7 @@
     },
     "outcome": "CAR, VGK: 0.83266 v CAR: 1.0752      Expected difference: 0.62457, (VGK: 2.78221 v CAR: 3.40678) (VGK: 39.84% , CAR: 60.16%)",
     "startingTime": "22:05:00",
-    "timeLastRun": "14:00:47",
+    "timeLastRun": "14:30:32",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -1395,6 +1539,6 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-21",
-    "generatedAt": "2026-12-21T14:00:47-05:00"
+    "generatedAt": "2026-12-21T14:30:32-05:00"
   }
 ]
