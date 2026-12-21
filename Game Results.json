@@ -693,7 +693,7 @@
     },
     "outcome": "FLA, FLA: 1.29764 v STL: 0.69759      Expected difference: 0.91207, (FLA: 3.56621 v STL: 2.65414) (FLA: 67.52% , STL: 32.48%)",
     "startingTime": "19:05:00",
-    "timeLastRun": "16:29:46",
+    "timeLastRun": "16:59:44",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -703,12 +703,12 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-21",
-    "generatedAt": "2026-12-21T16:29:46-05:00"
+    "generatedAt": "2026-12-21T16:59:44-05:00"
   },
   {
     "homeABV": "PHI",
     "awayABV": "CBJ",
-    "homeGoalie": {},
+    "homeGoalie": "PHI: Joseph Woll",
     "awayGoalie": "CBJ: Cam Talbot",
     "homeScorers": {},
     "awayScorers": {},
@@ -974,7 +974,7 @@
     },
     "outcome": "CBJ, PHI: 0.58967 v CBJ: 0.7381      Expected difference: 0.01, (PHI: 2.84104 v CBJ: 2.85104) (PHI: 47.43% , CBJ: 52.57%)",
     "startingTime": "19:05:00",
-    "timeLastRun": "16:30:10",
+    "timeLastRun": "17:00:04",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -984,7 +984,7 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-21",
-    "generatedAt": "2026-12-21T16:30:10-05:00"
+    "generatedAt": "2026-12-21T17:00:04-05:00"
   },
   {
     "homeABV": "VAN",
@@ -1248,7 +1248,7 @@
     },
     "outcome": "UTA, VAN: 0.35534 v UTA: 0.96867      Expected difference: 1.18585, (VAN: 2.51593 v UTA: 3.70178) (VAN: 28.28% , UTA: 71.72%)",
     "startingTime": "21:05:00",
-    "timeLastRun": "16:30:25",
+    "timeLastRun": "17:00:21",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -1258,7 +1258,7 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-21",
-    "generatedAt": "2026-12-21T16:30:25-05:00"
+    "generatedAt": "2026-12-21T17:00:21-05:00"
   },
   {
     "homeABV": "VGK",
@@ -1529,7 +1529,7 @@
     },
     "outcome": "CAR, VGK: 0.83266 v CAR: 1.0752      Expected difference: 0.62457, (VGK: 2.78221 v CAR: 3.40678) (VGK: 39.84% , CAR: 60.16%)",
     "startingTime": "22:05:00",
-    "timeLastRun": "16:30:40",
+    "timeLastRun": "17:00:36",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -1539,6 +1539,6 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-21",
-    "generatedAt": "2026-12-21T16:30:40-05:00"
+    "generatedAt": "2026-12-21T17:00:36-05:00"
   }
 ]
