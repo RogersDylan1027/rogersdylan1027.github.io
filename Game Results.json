@@ -402,19 +402,19 @@
     "outcome": "TBL, TBL: 1.00746 v STL: 0.89588      Expected difference: 0.90495, (TBL: 3.56385 v STL: 2.6589) (TBL: 66.88% , STL: 33.12%)",
     "startingTime": "19:05:00",
     "timeLastRun": "18:59:39",
-    "homeMeanSquaredError": {},
-    "awayMeanSquaredError": {},
-    "homeLogLoss": {},
-    "awayLogLoss": {},
+    "homeMeanSquaredError": 0.1065,
+    "awayMeanSquaredError": 0.2132,
+    "homeLogLoss": 0.3797,
+    "awayLogLoss": 0.6197,
     "bettingLines": [
       "TBL: Money Line",
       "Nikita Kucherov: +1 Point"
     ],
     "correctBettingLines": [
       0,
-      0
+      1
     ],
-    "correctLines": 0,
+    "correctLines": 1,
     "totalLines": 2,
     "gameDate": "2026-12-22",
     "generatedAt": "2026-12-22T18:59:39-05:00"
@@ -833,19 +833,19 @@
     "outcome": "BOS (OTW), NYI: 0.74604 v BOS: 0.92854      Expected difference: 0.01, (NYI: 2.96896 v BOS: 2.97896) (NYI: 48.79% , BOS: 51.21%)",
     "startingTime": "19:05:00",
     "timeLastRun": "19:00:06",
-    "homeMeanSquaredError": {},
-    "awayMeanSquaredError": {},
-    "homeLogLoss": {},
-    "awayLogLoss": {},
+    "homeMeanSquaredError": 0.3147,
+    "awayMeanSquaredError": 0.1455,
+    "homeLogLoss": 0.8506,
+    "awayLogLoss": 0.4675,
     "bettingLines": [
       "BOS: Money Line",
       "David Pastrnak: +1 Point"
     ],
     "correctBettingLines": [
       0,
-      0
+      1
     ],
-    "correctLines": 0,
+    "correctLines": 1,
     "totalLines": 2,
     "gameDate": "2026-12-22",
     "generatedAt": "2026-12-22T19:00:06-05:00"
@@ -1264,19 +1264,19 @@
     "outcome": "NJD, NYR: 0.84415 v NJD: 1.39553      Expected difference: 0.69423, (NYR: 2.78851 v NJD: 3.48274) (NYR: 37.23% , NJD: 62.77%)",
     "startingTime": "19:05:00",
     "timeLastRun": "19:00:21",
-    "homeMeanSquaredError": {},
-    "awayMeanSquaredError": {},
-    "homeLogLoss": {},
-    "awayLogLoss": {},
+    "homeMeanSquaredError": 0.247,
+    "awayMeanSquaredError": 0.2119,
+    "homeLogLoss": 0.6925,
+    "awayLogLoss": 0.6165,
     "bettingLines": [
       "NJD: Money Line",
       "Jack Hughes: +1 Point"
     ],
     "correctBettingLines": [
       0,
-      0
+      1
     ],
-    "correctLines": 0,
+    "correctLines": 1,
     "totalLines": 2,
     "gameDate": "2026-12-22",
     "generatedAt": "2026-12-22T19:00:21-05:00"
@@ -1673,13 +1673,13 @@
     "outcome": "BUF, PIT: 0.76712 v BUF: 1.04799      Expected difference: 0.01, (PIT: 3.18886 v BUF: 3.19886) (PIT: 47.24% , BUF: 52.76%)",
     "startingTime": "19:05:00",
     "timeLastRun": "19:00:36",
-    "homeMeanSquaredError": {},
-    "awayMeanSquaredError": {},
-    "homeLogLoss": {},
-    "awayLogLoss": {},
+    "homeMeanSquaredError": 0.3352,
+    "awayMeanSquaredError": 0.3375,
+    "homeLogLoss": 0.8865,
+    "awayLogLoss": 0.9276,
     "bettingLines": "BUF: Money Line",
-    "correctBettingLines": 0,
-    "correctLines": 0,
+    "correctBettingLines": 1,
+    "correctLines": 1,
     "totalLines": 1,
     "gameDate": "2026-12-22",
     "generatedAt": "2026-12-22T19:00:36-05:00"
@@ -2087,10 +2087,10 @@
     "outcome": "MTL, CBJ: 0.90648 v MTL: 1.06133      Expected difference: 0.03993, (CBJ: 3.00386 v MTL: 3.04379) (CBJ: 45.35% , MTL: 54.65%)",
     "startingTime": "19:05:00",
     "timeLastRun": "19:00:50",
-    "homeMeanSquaredError": {},
-    "awayMeanSquaredError": {},
-    "homeLogLoss": {},
-    "awayLogLoss": {},
+    "homeMeanSquaredError": 0.2229,
+    "awayMeanSquaredError": 0.2111,
+    "homeLogLoss": 0.6219,
+    "awayLogLoss": 0.6041,
     "bettingLines": "MTL: Money Line",
     "correctBettingLines": 0,
     "correctLines": 0,
@@ -2512,13 +2512,13 @@
     "outcome": "DET, DET: 0.89944 v TOR: 0.87844      Expected difference: 0.65731, (DET: 3.31356 v TOR: 2.65625) (DET: 63.05% , TOR: 36.95%)",
     "startingTime": "19:05:00",
     "timeLastRun": "19:01:05",
-    "homeMeanSquaredError": {},
-    "awayMeanSquaredError": {},
-    "homeLogLoss": {},
-    "awayLogLoss": {},
+    "homeMeanSquaredError": 0.3019,
+    "awayMeanSquaredError": 0.2085,
+    "homeLogLoss": 0.8119,
+    "awayLogLoss": 0.5951,
     "bettingLines": "DET: Money Line",
-    "correctBettingLines": 0,
-    "correctLines": 0,
+    "correctBettingLines": 1,
+    "correctLines": 1,
     "totalLines": 1,
     "gameDate": "2026-12-22",
     "generatedAt": "2026-12-22T19:01:05-05:00"
@@ -2926,10 +2926,10 @@
     "outcome": "NSH, NSH: 1.00412 v WPG: 1.08181      Expected difference: 0.40138, (NSH: 3.28183 v WPG: 2.88045) (NSH: 53.09% , WPG: 46.91%)",
     "startingTime": "20:05:00",
     "timeLastRun": "19:59:32",
-    "homeMeanSquaredError": {},
-    "awayMeanSquaredError": {},
-    "homeLogLoss": {},
-    "awayLogLoss": {},
+    "homeMeanSquaredError": 0.1929,
+    "awayMeanSquaredError": 0.1306,
+    "homeLogLoss": 0.5703,
+    "awayLogLoss": 0.4283,
     "bettingLines": [
       "NSH: Money Line",
       "Filip Forsberg: +1 Point"
@@ -3357,19 +3357,19 @@
     "outcome": "DAL, DAL: 0.97717 v CGY: 0.54468      Expected difference: 1.23932, (DAL: 3.49886 v CGY: 2.25954) (DAL: 71.33% , CGY: 28.67%)",
     "startingTime": "20:05:00",
     "timeLastRun": "19:59:51",
-    "homeMeanSquaredError": {},
-    "awayMeanSquaredError": {},
-    "homeLogLoss": {},
-    "awayLogLoss": {},
+    "homeMeanSquaredError": 0.2727,
+    "awayMeanSquaredError": 0.1942,
+    "homeLogLoss": 0.7668,
+    "awayLogLoss": 0.5641,
     "bettingLines": [
       "DAL: Money Line",
       "Jason Robertson: +1 Point"
     ],
     "correctBettingLines": [
-      0,
-      0
+      1,
+      1
     ],
-    "correctLines": 0,
+    "correctLines": 2,
     "totalLines": 2,
     "gameDate": "2026-12-22",
     "generatedAt": "2026-12-22T19:59:51-05:00"
@@ -3780,10 +3780,10 @@
     "outcome": "MIN, MIN: 1.43676 v LAK: 0.97634      Expected difference: 1.07152, (MIN: 3.63813 v LAK: 2.56661) (MIN: 67.02% , LAK: 32.98%)",
     "startingTime": "20:05:00",
     "timeLastRun": "20:00:07",
-    "homeMeanSquaredError": {},
-    "awayMeanSquaredError": {},
-    "homeLogLoss": {},
-    "awayLogLoss": {},
+    "homeMeanSquaredError": 0.204,
+    "awayMeanSquaredError": 0.3442,
+    "homeLogLoss": 0.6096,
+    "awayLogLoss": 0.9177,
     "bettingLines": [
       "MIN: Money Line",
       "Matt Boldy: +1 Point",
@@ -3792,9 +3792,9 @@
     "correctBettingLines": [
       0,
       0,
-      0
+      1
     ],
-    "correctLines": 0,
+    "correctLines": 1,
     "totalLines": 3,
     "gameDate": "2026-12-22",
     "generatedAt": "2026-12-22T20:00:07-05:00"
@@ -4213,13 +4213,13 @@
     "outcome": "ANA, ANA: 1.25567 v VGK: 1.02066      Expected difference: 0.01, (ANA: 3.36441 v VGK: 3.35441) (ANA: 54.37% , VGK: 45.63%)",
     "startingTime": "21:35:00",
     "timeLastRun": "21:29:43",
-    "homeMeanSquaredError": {},
-    "awayMeanSquaredError": {},
-    "homeLogLoss": {},
-    "awayLogLoss": {},
+    "homeMeanSquaredError": 0.1804,
+    "awayMeanSquaredError": 0.1381,
+    "homeLogLoss": 0.545,
+    "awayLogLoss": 0.442,
     "bettingLines": "ANA: Money Line",
-    "correctBettingLines": 0,
-    "correctLines": 0,
+    "correctBettingLines": 1,
+    "correctLines": 1,
     "totalLines": 1,
     "gameDate": "2026-12-22",
     "generatedAt": "2026-12-22T21:29:43-05:00"
@@ -4638,19 +4638,19 @@
     "outcome": "SEA (OTW), SEA: 0.84625 v SJS: 0.97879      Expected difference: 0.24019, (SEA: 3.32803 v SJS: 3.08784) (SEA: 51.55% , SJS: 48.45%)",
     "startingTime": "21:45:00",
     "timeLastRun": "21:30:03",
-    "homeMeanSquaredError": {},
-    "awayMeanSquaredError": {},
-    "homeLogLoss": {},
-    "awayLogLoss": {},
+    "homeMeanSquaredError": 0.1492,
+    "awayMeanSquaredError": 0.1864,
+    "homeLogLoss": 0.4712,
+    "awayLogLoss": 0.5471,
     "bettingLines": [
       "SEA: Money Line",
       "Macklin Celebrini: +1 Point"
     ],
     "correctBettingLines": [
       0,
-      0
+      1
     ],
-    "correctLines": 0,
+    "correctLines": 1,
     "totalLines": 2,
     "gameDate": "2026-12-22",
     "generatedAt": "2026-12-22T21:30:03-05:00"
