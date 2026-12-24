@@ -1,20 +1,21 @@
-// NHL Analytics 0.6.1: Playoff Odds by date, with conference wild-card standings and a walk-forward History-says probability.
+// NHL Analytics 0.6.10: Playoff Odds by date, with conference wild-card standings and a walk-forward History-says probability.
 // Standings and every input use only games before the chosen date. Helpers from nhl-analytics.js are on window.NHLA.
 (() => {
   "use strict";
   const BASE = "./data/playoff-odds/";
+  const DATA_V = "?v=0.6.10";   // a new address skips copies an older service worker kept
   const A = () => window.NHLA;
   const $ = id => document.getElementById(id);
   const esc = v => String(v ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
   const DIV_NAMES = { A: "Atlantic", M: "Metropolitan", C: "Central", P: "Pacific", NTH: "North", EST: "East", CEN: "Central", WST: "West" };
   const CONF_NAMES = { E: "Eastern Conference", W: "Western Conference" };
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-  const S = { index: null, files: new Map(), cases: null, season: "", date: "", team: "", metric: "brier", view: "wildcard", sort: "standings", seq: 0, started: false };
+  const S = { index: null, files: new Map(), cases: null, season: "", date: "", team: "", metric: "brier", view: "wildcard", sort: "standings", seq: 0, started: false, latest: false, day: "" };
   const fetchJson = url => fetch(url, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status + " " + r.statusText); return r.json(); });
-  const idx = () => S.index ? Promise.resolve(S.index) : fetchJson(BASE + "index.json").then(j => (S.index = j));
-  const casesFile = () => S.cases ? Promise.resolve(S.cases) : fetchJson(BASE + "history-cases.json").then(j => (S.cases = j)).catch(() => (S.cases = { rows: [] }));
+  const idx = () => S.index ? Promise.resolve(S.index) : fetchJson(BASE + "index.json" + DATA_V).then(j => (S.index = j));
+  const casesFile = () => S.cases ? Promise.resolve(S.cases) : fetchJson(BASE + "history-cases.json" + DATA_V).then(j => (S.cases = j)).catch(() => (S.cases = { rows: [] }));
   function seasonFile(key) {
-    if (!S.files.has(key)) S.files.set(key, fetchJson(BASE + "season-" + key + ".json").catch(e => { S.files.delete(key); throw e; }));
+    if (!S.files.has(key)) S.files.set(key, fetchJson(BASE + "season-" + key + ".json" + DATA_V).catch(e => { S.files.delete(key); throw e; }));
     return S.files.get(key);
   }
   const shift = (d, n) => { const x = new Date(d + "T12:00:00Z"); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
@@ -28,7 +29,19 @@
     while (lo <= hi) { const m = (lo + hi) >> 1; if (doc.dates[m][0] <= date) { best = m; lo = m + 1; } else hi = m - 1; }
     return best;
   }
-  function lastDate(doc, entry) { return entry.complete ? doc.dates[doc.dates.length - 1][0] : entry.last; }
+  const today = () => { const x = new Date(); return x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0"); };
+  // entry.last is the day after the newest results; entry.next is the next day with games. Nothing changes in between, so on
+  // days without games (the holiday break, the All-Star break) today's odds are the newest row and the tab can open on today.
+  function lastDate(doc, entry) {
+    if (entry.complete) return doc.dates[doc.dates.length - 1][0];
+    const t = today();
+    return entry.next && entry.next > entry.last && t > entry.last ? (t < entry.next ? t : entry.next) : entry.last;
+  }
+  // Forget loaded files so the next render reads the newest ones. A tab sitting on the latest date moves to the new latest date.
+  function forget() {
+    S.index = null; S.cases = null; S.files.clear();
+    if (S.latest) S.date = "";
+  }
   const tip = (label, text) => '<button type="button" class="podds-tip" aria-label="' + esc(label) + ': ' + esc(text) + '" data-tip="' + esc(text) + '">?</button>';
 
   function rec(x, games) {
@@ -111,6 +124,7 @@
       const first = doc.dates[0][0], last = lastDate(doc, entry);
       if (!S.date || S.date < first || S.date > last) S.date = defaultDate(doc, entry);
       const di = rowFor(doc, S.date), row = doc.dates[di];
+      S.latest = !entry.complete && S.date === last; S.day = today();
       const inp = $("poddsDate"); inp.min = first; inp.max = last; inp.value = S.date;
       $("poddsPrev").disabled = S.date <= first; $("poddsNext").disabled = S.date >= last;
       renderChips(doc, entry);
@@ -376,6 +390,11 @@
     if(det) det.addEventListener("click",()=>{const on=$("podds").classList.toggle("podds-show-extra");det.setAttribute("aria-pressed",on?"true":"false");det.textContent=on?"Show fewer columns":"Show more columns";});
     const view = $("poddsView");
     if (view) view.addEventListener("click", e => { const b = e.target.closest("[data-view]"); if (!b) return; S.view = b.dataset.view; render(); });
+    const active = () => $("podds").classList.contains("active");
+    const refresh = $("refreshBtn");
+    if (refresh) refresh.addEventListener("click", () => { forget(); if (active()) render(); });
+    // An app left open overnight: reload on the first look of a new day.
+    document.addEventListener("visibilitychange", () => { if (!document.hidden && S.day && S.day !== today()) { forget(); if (active()) render(); } });
     document.addEventListener("click", e => {
       const b = e.target.closest(".podds-tip");
       document.querySelectorAll(".podds-tip.open").forEach(x => { if (x !== b) x.classList.remove("open"); });
