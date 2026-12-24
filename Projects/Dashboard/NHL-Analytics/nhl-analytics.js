@@ -1097,39 +1097,98 @@
   let compareSeq = 0, compareTimer, compareOpened = false;
   const compareSearchValue = value => String(value).normalize("NFD").replace(/[\u0300-\u036f]/g, "")
     .toLowerCase().replace(/[^a-z0-9 .'-]/g, " ").replace(/\s+/g, " ").trim().slice(0, 40);
+  // The light name list (no comparison data) is read once per visit, a page of 1,000 rows at a time,
+  // then every keystroke filters it on the phone, so each matching player can be picked from the first letter.
+  const COMPARE_PAGE = 1000, COMPARE_CHUNK = 100;
+  let compareListPromise = null, compareShown = [], compareRendered = 0, compareClient = null;
+  async function loadComparisonList(client) {
+    const rows = [];
+    for (let from = 0; from < 100000; from += COMPARE_PAGE) {
+      const { data, error } = await client.from("nhl_player_comparisons").select("player_id,name,pos,team,league")
+        .order("name").order("player_id").range(from, from + COMPARE_PAGE - 1);
+      if (error) throw error;
+      const page = Array.isArray(data) ? data : [];
+      rows.push(...page);
+      if (page.length < COMPARE_PAGE) break;
+    }
+    return rows.map(p => {
+      const name = String(p.name || ""), n = compareSearchValue(name);
+      return { id: p.player_id, name, pos: p.pos || "", where: p.team || p.league || "", n, words: n.split(/[ .'-]+/).filter(Boolean),
+        place: compareSearchValue([p.team, p.league].filter(Boolean).join(" ")) };
+    });
+  }
+  function comparisonList(client, reload) {
+    if (reload || !compareListPromise) compareListPromise = loadComparisonList(client).catch(err => { compareListPromise = null; throw err; });
+    return compareListPromise;
+  }
+  // Order: whole name starts with the text, then a first or last name starts with it, then the name contains it,
+  // then team or league matches. Each group keeps the list's A to Z order.
+  function rankComparisonMatches(list, q) {
+    const groups = [[], [], [], []];
+    for (const p of list) {
+      if (p.n.startsWith(q)) groups[0].push(p);
+      else if (p.words.some(w => w.startsWith(q))) groups[1].push(p);
+      else if (p.n.includes(q)) groups[2].push(p);
+      else if (p.place.includes(q) || (p.n + " " + p.place).includes(q)) groups[3].push(p);
+    }
+    return groups.flat();
+  }
+  function renderMoreComparisonMatches() {
+    const matches = $("compareMatches");
+    matches.querySelector(".compare-more")?.remove();
+    const frag = document.createDocumentFragment(), end = Math.min(compareShown.length, compareRendered + COMPARE_CHUNK);
+    for (let i = compareRendered; i < end; i++) {
+      const player = compareShown[i], button = document.createElement("button"), who = document.createElement("strong"), meta = document.createElement("span");
+      button.type = "button";
+      button.className = "compare-pick";
+      who.textContent = player.name;
+      meta.textContent = [player.where, player.pos].filter(Boolean).join(" · ");
+      button.append(who, meta);
+      button.addEventListener("click", () => loadPlayerComparison(compareClient, player.id));
+      frag.append(button);
+    }
+    compareRendered = end;
+    if (compareRendered < compareShown.length) {
+      const more = document.createElement("button");
+      more.type = "button";
+      more.className = "compare-more";
+      more.textContent = "Show " + Math.min(COMPARE_CHUNK, compareShown.length - compareRendered) + " more of " + (compareShown.length - compareRendered).toLocaleString() + " left";
+      more.addEventListener("click", renderMoreComparisonMatches);
+      frag.append(more);
+    }
+    matches.append(frag);
+  }
+  function compareMatchesScrolled() {
+    const m = $("compareMatches");
+    if (compareRendered < compareShown.length && m.scrollTop + m.clientHeight > m.scrollHeight - 240) renderMoreComparisonMatches();
+  }
 
-  async function searchPlayerComparisons() {
-    const seq = ++compareSeq, status = $("compareStatus"), matches = $("compareMatches");
-    const q = compareSearchValue($("compareSearch").value);
-    status.textContent = "Checking published comparisons…";
-    matches.replaceChildren();
-    $("compareResult").replaceChildren();
+  async function searchPlayerComparisons(reload) {
+    const seq = ++compareSeq, status = $("compareStatus"), matches = $("compareMatches"), input = $("compareSearch");
+    const q = compareSearchValue(input.value);
     try {
       const client = dashboardSupabaseClient();
       if (!client) throw new Error("not ready");
-      const table = client.from("nhl_player_comparisons");
-      const result = q
-        ? await table.select("player_id,name,pos,team,league").ilike("name_search", "%" + q + "%").order("name").limit(12)
-        : await table.select("player_id").limit(1);
+      if (reload === true || !compareListPromise) { status.textContent = "Loading players…"; matches.replaceChildren(); $("compareResult").replaceChildren(); }
+      const list = await comparisonList(client, reload === true);
       if (seq !== compareSeq) return;
-      if (result.error) throw result.error;
-      const rows = Array.isArray(result.data) ? result.data : [];
-      if (!q) {
-        const none = !rows.length;
-        $("compareSearch").disabled = none;
-        status.textContent = none ? "" : "Enter a player’s name to search.";
-        if (none) $("compareResult").innerHTML = '<div class="panel"><div class="empty"><strong>No player comparisons are published yet.</strong><br>They will show here after the first publish. Search turns on then.</div></div>';
+      compareClient = client;
+      const none = !list.length;
+      input.disabled = none;
+      compareShown = []; compareRendered = 0;
+      matches.replaceChildren();
+      matches.scrollTop = 0;
+      if (none) {
+        status.textContent = "";
+        $("compareResult").innerHTML = '<div class="panel"><div class="empty"><strong>No player comparisons are published yet.</strong><br>They will show here after the first publish. Search turns on then.</div></div>';
         return;
       }
-      status.textContent = rows.length ? rows.length + " matching players." : "No published comparison matches that name.";
-      for (const player of rows) {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "compare-pick";
-        button.textContent = [player.name, player.team || player.league, player.pos].filter(Boolean).join(" · ");
-        button.addEventListener("click", () => loadPlayerComparison(client, player.player_id));
-        matches.append(button);
-      }
+      if (!q) { status.textContent = "Start typing a name. " + list.length.toLocaleString() + " players to choose from."; return; }
+      compareShown = rankComparisonMatches(list, q);
+      status.textContent = compareShown.length
+        ? compareShown.length.toLocaleString() + (compareShown.length === 1 ? " matching player." : " matching players.")
+        : "No published comparison matches that name.";
+      renderMoreComparisonMatches();
     } catch (_) {
       if (seq === compareSeq) status.textContent = "Comparisons unavailable. Check your dashboard sign-in or try again.";
     }
@@ -1154,11 +1213,9 @@
     }
   }
   function queueComparisonSearch() {
-    ++compareSeq;
     clearTimeout(compareTimer);
-    $("compareMatches").replaceChildren();
     $("compareResult").replaceChildren();
-    compareTimer = setTimeout(searchPlayerComparisons, 200);
+    compareTimer = setTimeout(searchPlayerComparisons, 90);
   }
   function statLine(line) {
     if (!line || typeof line !== "object") return "—";
@@ -1414,7 +1471,7 @@
     tabs[next].focus();switchView(tabs[next].dataset.view);
   });
   document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>switchView(btn.dataset.view)));
-  $("backBtn").addEventListener("click",()=>location.href="../");$("refreshBtn").addEventListener("click",()=>{loadData();if(location.hash==="#compare"){clearTimeout(compareTimer);searchPlayerComparisons();}});
+  $("backBtn").addEventListener("click",()=>location.href="../");$("refreshBtn").addEventListener("click",()=>{loadData();if(location.hash==="#compare"){clearTimeout(compareTimer);searchPlayerComparisons(true);}});
   ["gameSearch","teamFilter","dateFrom","dateTo"].forEach(id=>$(id).addEventListener(id==="gameSearch"?"input":"change",applyGameFilters));
   $("gamesSeason").addEventListener("change",event=>setSelectedSeason(event.target.value));
   $("overviewSeason").addEventListener("change",event=>{OV.season=event.target.value;OV.month="";renderOverview();});
@@ -1433,6 +1490,7 @@
   $("loadMoreGames").addEventListener("click",()=>{state.shown+=100;renderGamesTable();});
   window.NHLA={teamLogo,teamInfo,loadBlackouts,blackoutFor};
   $("compareSearch").addEventListener("input",queueComparisonSearch);
+  $("compareMatches").addEventListener("scroll",compareMatchesScrolled,{passive:true});
   const initial=location.hash.slice(1);if(["overview","podds","today","future","games","model","betting","roster","compare"].includes(initial))switchView(initial);
   loadSelectedPicks();
   setupRosterSimulation();
