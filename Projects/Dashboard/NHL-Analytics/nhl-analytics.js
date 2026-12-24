@@ -445,19 +445,34 @@
     try {
       const rows = [];
       for (let from = 0; from < 10000; from += 1000) {
-        const { data, error } = await client.from("nhl_sim_players").select("player_id,name,pos,team").order("team").order("player_id").range(from, from + 999);
+        const { data, error } = await client.from("nhl_sim_players").select("*").order("player_id").range(from, from + 999);
         if (error) throw error;
         rows.push(...(data || [])); if (!data || data.length < 1000) break;
       }
       if (!rows.length) return crOff("The player list for custom rosters isn't published yet, so rosters can't be built. The team matchups above still work.");
-      cr.players = rows.map(p => { const n = compareSearchValue(p.name); return { id: String(p.player_id), name: String(p.name || ""), pos: String(p.pos || ""), team: String(p.team || ""), n, words: n.split(/[ .'-]+/).filter(Boolean), place: compareSearchValue(p.team) }; });
-      cr.byId = new Map(cr.players.map(p => [p.id, p])); cr.teams = [...new Set(cr.players.map(p => p.team))].sort();
+      cr.players = crPlayers(rows);
+      cr.byId = new Map(cr.players.map(p => [p.id, p])); cr.teams = [...new Set(cr.players.filter(p => p.nhl).map(p => p.team))].sort();
       cr.off = ""; crSay("crOff", ""); $("crRunBox").classList.remove("hidden");
       crRenderPickers(); crRenderSlots(); crRenderSaved(); await crLoadRecent();
     } catch (error) {
       const missing = /PGRST205|42P01|does not exist|schema cache/i.test(String(error?.code || "") + " " + String(error?.message || ""));
       crOff(missing ? "Custom rosters aren't switched on yet." : "Players could not be loaded (" + String(error?.message || error) + ").");
     }
+  }
+  // NHL players come under their team code; drafted prospects under their league (OHL, SHL, NCAA…), perhaps with
+  // no NHL id and no NHL team. Prospects are marked, and players who share a name and a place get the end of their
+  // id too, so each line reads differently.
+  function crPlayers(rows) {
+    const list = rows.filter(p => p && p.player_id != null && p.name).map(p => {
+      const name = String(p.name), team = String(p.team || ""), league = String(p.league || "").trim();
+      const nhl = TEAM_CODE.test(team) && !!teamInfo(team).name && (!league || /^nhl$/i.test(league));
+      const where = nhl ? team : (league || team || "Prospect"), n = compareSearchValue(name);
+      return { id: String(p.player_id), name, pos: String(p.pos || ""), team: nhl ? team : "", league, nhl, where, n, words: n.split(/[ .'-]+/).filter(Boolean), place: compareSearchValue(where + " " + team + " " + league) };
+    });
+    const seen = new Map();
+    for (const p of list) { p.meta = (p.nhl ? p.where : p.where + " prospect") + " · " + p.pos; const k = p.n + "|" + p.meta; seen.set(k, (seen.get(k) || 0) + 1); }
+    for (const p of list) if (seen.get(p.n + "|" + p.meta) > 1) p.meta += " · #" + p.id.replace(/^.*:/, "").slice(-4);
+    return list;
   }
   function crOff(text) { cr.off = text; crSay("crOff", text, true); $("crRunBox").classList.add("hidden"); }
   function crSideOptions() {
@@ -503,7 +518,7 @@
     const box = $("crSlots"), d = cr.draft.slots;
     box.innerHTML = ["F", "D", "G"].map(g => '<h4>' + (g === "F" ? "Forwards" : g === "D" ? "Defencemen" : "Goalies") + '</h4>' + CR_SLOTS.filter(([x]) => x === g).map(([x, i]) => {
       const key = x + i, p = cr.byId.get(d[key]);
-      return '<button type="button" class="cr-slot' + (p ? "" : " empty") + (cr.slot === key ? " active" : "") + '" data-cr-slot="' + key + '">' + (p ? esc(p.name) + '<span>' + esc(p.team + " · " + p.pos) + '</span>' : 'Pick a ' + CR_WORD[x] + '<span>' + key + '</span>') + '</button>';
+      return '<button type="button" class="cr-slot' + (p ? "" : " empty") + (cr.slot === key ? " active" : "") + '" data-cr-slot="' + key + '">' + (p ? esc(p.name) + '<span>' + esc(p.meta) + '</span>' : 'Pick a ' + CR_WORD[x] + '<span>' + key + '</span>') + '</button>';
     }).join("")).join("");
     box.querySelectorAll("[data-cr-slot]").forEach(b => b.addEventListener("click", () => crOpenPicker(b.dataset.crSlot)));
   }
@@ -516,13 +531,13 @@
   function crFilter() {
     const key = cr.slot; if (!key) return;
     const taken = new Set(Object.entries(cr.draft.slots).filter(([k]) => k !== key).map(([, v]) => v));
-    const pool = cr.players.filter(p => CR_GROUP[key[0]].includes(p.pos) && !taken.has(p.id));
+    const pool = cr.players.filter(p => CR_GROUP[key[0]].includes(p.pos) && (key[0] !== "G" || p.nhl) && !taken.has(p.id)); // goalies: NHL teams only
     const q = compareSearchValue($("crSearch").value), hits = q ? rankComparisonMatches(pool, q) : pool, list = hits.slice(0, 200);
     $("crPickerStatus").textContent = hits.length ? hits.length.toLocaleString() + (q ? " matching" : " to choose from") + (hits.length > list.length ? ", first 200 shown. Keep typing to narrow it." : ".") : "No " + CR_WORD[key[0]] + " matches that name.";
     const box = $("crMatches"); box.replaceChildren();
     for (const p of list) {
       const b = document.createElement("button"), who = document.createElement("strong"), meta = document.createElement("span");
-      b.type = "button"; b.className = "compare-pick"; who.textContent = p.name; meta.textContent = p.team + " · " + p.pos; b.append(who, meta);
+      b.type = "button"; b.className = "compare-pick"; who.textContent = p.name; meta.textContent = p.meta; b.append(who, meta);
       b.addEventListener("click", () => { cr.draft.slots[key] = p.id; const next = CR_SLOTS.map(([x, i]) => x + i).find(k => !cr.draft.slots[k]); if (next) crOpenPicker(next); else crClosePicker(); });
       box.append(b);
     }
