@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.6.11
+0.6.12
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -830,3 +830,16 @@ VERSION 0.6.11 CHANGES
 - Playoff Odds: the line under the date names the break. The standings and odds are the same numbers.
 - "Regular Season Over" is shown by name only: playoff games can still be on.
 - Game days, off days without a name, and a missing blackouts.json all keep the earlier wording.
+
+Version 0.6.12: Player Comparison
+
+Search published NHL player and prospect comparisons from a new Player Comparison tab.
+
+VERSION 0.6.12 CHANGES
+======================
+- New Player Comparison tab between Betting and Roster Simulation. It searches nhl_player_comparisons by name for
+  signed-in NHL Analytics users (the same Supabase rules as before) and shows a player's own seasons, the most similar
+  players, blends, and the expected next season. Prospect rows work even with no NHL games.
+- While no comparisons are published, the tab says so and the search box stays off.
+- Display only: the prediction model, Roster Simulation, the Pi scheduler and the database are unchanged.
+- Brought onto 0.6.11 from the December 10 draft (PR 26), which reserved 0.6.9.
