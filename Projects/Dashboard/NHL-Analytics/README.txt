@@ -890,10 +890,12 @@ VERSION 0.7.4 CHANGES
 - A line under the pickers says when the matchups were published. From two days old it warns that rosters, goalies and
   form are as of that run.
 - Opening a matchup's player list keeps its own open state and no longer re-binds Today's buttons.
-- Custom rosters, below the matchups: build a roster of 12 forwards, 6 defencemen and 2 goalies from any team (search as
+- Custom rosters, below the matchups: build a roster of 12 forwards, 6 defencemen and 2 goalies from anyone on an NHL
+  roster today or a drafted prospect (prospects show their league; goalies come from NHL rosters only) (search as
   you type, no one twice, every spot filled, up to 20 rosters saved on this device), pick Away and Home from NHL teams
   or your rosters and each goalie, and Simulate. A game with a custom roster has no home ice, so its sides read
-  Team 1 and Team 2. Injured players can be picked and play. The page sends the lineup to the nhl-custom-sim function, the real
+  Team 1 and Team 2. Injured players can be picked and play. A result can carry notes from the model run: a
+  matchup more lopsided than any real game it learned from, and prospects in the lineup. The page sends the lineup to the nhl-custom-sim function, the real
   model runs it privately on GitHub (about 3 minutes) and the result shows on the Today card. Leaving the page is fine:
   the run carries on and shows when you come back. Your last 5 runs are listed. Limits: one run at a time, 10 a day,
   200 a month across everyone to start. Until the database change and function are switched on, the section says so.

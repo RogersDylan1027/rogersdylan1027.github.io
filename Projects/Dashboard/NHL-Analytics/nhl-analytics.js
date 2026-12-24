@@ -432,7 +432,7 @@
   // only for their own runs. The page holds no model math. Rosters are saved on this device only.
   const CR_STORE = "nhlCustomRosters:v1", CR_PENDING = "nhlCustomSimPending:v1", CR_POLL_MS = 8000, CR_GIVE_UP_MS = 15 * 60000;
   const CR_SLOTS = [...Array.from({ length: 12 }, (_, i) => ["F", i + 1]), ...Array.from({ length: 6 }, (_, i) => ["D", i + 1]), ["G", 1], ["G", 2]];
-  const CR_GROUP = { F: ["C", "L", "R"], D: ["D"], G: ["G"] }, CR_WORD = { F: "forward", D: "defenceman", G: "goalie" };
+  const CR_GROUP = { F: ["C", "L", "R", "F"], D: ["D"], G: ["G"] }, CR_WORD = { F: "forward", D: "defenceman", G: "goalie" };
   const cr = { opened: false, players: null, byId: new Map(), teams: [], off: "", draft: { name: "", slots: {} }, editing: "", slot: "", pollTimer: 0, tickTimer: 0, current: null };
   function crSaved() { try { const v = JSON.parse(localStorage.getItem(CR_STORE) || "[]"); return Array.isArray(v) ? v.filter(r => r && typeof r.name === "string" && r.slots && typeof r.slots === "object") : []; } catch (_) { return []; } }
   function crSaveAll(list) { try { localStorage.setItem(CR_STORE, JSON.stringify(list.slice(0, 20))); } catch (_) {} }
@@ -459,18 +459,19 @@
       crOff(missing ? "Custom rosters aren't switched on yet." : "Players could not be loaded (" + String(error?.message || error) + ").");
     }
   }
-  // NHL players come under their team code; drafted prospects under their league (OHL, SHL, NCAA…), perhaps with
-  // no NHL id and no NHL team. Prospects are marked, and players who share a name and a place get the end of their
-  // id too, so each line reads differently.
+  // NHL players come under their team code. Off a roster (team null), drafted prospects come under their league
+  // (OHL, KHL, Czechia…), perhaps with no NHL id (ohl:8963) and position F; an off-roster player with NHL games this
+  // season has league NHL. Players who share a name and a place get the end of their id too.
   function crPlayers(rows) {
     const list = rows.filter(p => p && p.player_id != null && p.name).map(p => {
       const name = String(p.name), team = String(p.team || ""), league = String(p.league || "").trim();
       const nhl = TEAM_CODE.test(team) && !!teamInfo(team).name && (!league || /^nhl$/i.test(league));
       const where = nhl ? team : (league || team || "Prospect"), n = compareSearchValue(name);
-      return { id: String(p.player_id), name, pos: String(p.pos || ""), team: nhl ? team : "", league, nhl, where, n, words: n.split(/[ .'-]+/).filter(Boolean), place: compareSearchValue(where + " " + team + " " + league) };
+      const prospect = !nhl && !/^nhl$/i.test(league);
+      return { id: String(p.player_id), name, pos: String(p.pos || ""), team: nhl ? team : "", league, nhl, prospect, where, n, words: n.split(/[ .'-]+/).filter(Boolean), place: compareSearchValue(where + " " + team + " " + league) };
     });
     const seen = new Map();
-    for (const p of list) { p.meta = (p.nhl ? p.where : p.where + " prospect") + " · " + p.pos; const k = p.n + "|" + p.meta; seen.set(k, (seen.get(k) || 0) + 1); }
+    for (const p of list) { p.meta = (p.nhl ? p.where : p.prospect ? p.where + " prospect" : "NHL, no team") + " · " + p.pos; const k = p.n + "|" + p.meta; seen.set(k, (seen.get(k) || 0) + 1); }
     for (const p of list) if (seen.get(p.n + "|" + p.meta) > 1) p.meta += " · #" + p.id.replace(/^.*:/, "").slice(-4);
     return list;
   }
@@ -619,9 +620,22 @@
       let card = simCard(normalizeGame(crRelabel(row.result), ""));
       if (neutral) card = card.replace(/<em class="home-tag">Home<\/em>/g, "").replace(/aria-label="([^"]*?) at ([^"]*?), simulated"/, 'aria-label="$1 vs $2, simulated, neutral ice"');
       $("crResult").innerHTML = card.replace("Published rosters", neutral ? "Your lineup · neutral ice" : "Your lineup").replace(/<p class="sim-meta">[\s\S]*?<\/p>/, '<p class="sim-meta">Run by your real model on today\'s data for this lineup. No betting picks are tracked here.</p>');
+      // lopsided comes from the model run (its own test, kept private); a missing field means false.
+      if (row.result.lopsided === true) $("crResult").insertAdjacentHTML("beforeend", '<p class="sim-age stale cr-lopsided-note" role="note">This matchup is more lopsided than any real game the model has learned from, so treat the win % as a rough guess.</p>');
+      const pros = crProspectCount(row.request);
+      if (pros) $("crResult").insertAdjacentHTML("beforeend", '<p class="sim-age stale cr-prospect-note" role="note">Prospects are rated as if they were NHL-ready today. Most never get there, so their numbers likely run high.' + (pros >= 9 ? " This team is far from anything the model was tested on." : "") + '</p>');
       setupPlayerPredictionToggles();
     } else crSay("crStatus", "The run didn't finish: " + String(row.error || "unknown error") + " Tap Simulate to try again.", true);
     crLoadRecent();
+  }
+  // Prospects in a run's lineup: from the list, or by an id without an NHL number if the list has changed since.
+  function crProspectCount(request) {
+    let n = 0;
+    for (const k of ["home", "away"]) {
+      const s = request?.[k]; if (!s || s.kind !== "custom") continue;
+      for (const id of [...(s.forwards || []), ...(s.defence || []), ...(s.goalies || [])]) { const p = cr.byId.get(String(id)); if (p ? p.prospect : String(id).includes(":")) n++; }
+    }
+    return n;
   }
   function crSideLabel(s) { return !s ? "?" : s.kind === "team" ? s.team : s.name; }
   async function crLoadRecent() {
