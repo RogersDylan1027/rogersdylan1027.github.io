@@ -427,10 +427,198 @@
       '<section class="gc-players" aria-label="Top point chances"><h4>Top point chances</h4><div class="tp-grid">'+topPlayerList(g.away,g.awayPlayerPredictions,g.awayScorerNames)+topPlayerList(g.home,g.homePlayerPredictions,g.homeScorerNames)+'</div></section>'+
       playerPredictionsBlock(g,"sim","sim:")+'<p class="sim-meta">From the NHL model\'s published run, with each team\'s roster and likely goalies at that time. No betting picks are tracked here.</p></article>';
   }
+  // Custom rosters: the page builds a lineup and asks the nhl-custom-sim function to run it. The real model runs
+  // privately on GitHub (about 3 minutes) and the result comes back to nhl_custom_sims, which each person reads
+  // only for their own runs. The page holds no model math. Rosters are saved on this device only.
+  const CR_STORE = "nhlCustomRosters:v1", CR_PENDING = "nhlCustomSimPending:v1", CR_POLL_MS = 8000, CR_GIVE_UP_MS = 15 * 60000;
+  const CR_SLOTS = [...Array.from({ length: 12 }, (_, i) => ["F", i + 1]), ...Array.from({ length: 6 }, (_, i) => ["D", i + 1]), ["G", 1], ["G", 2]];
+  const CR_GROUP = { F: ["C", "L", "R"], D: ["D"], G: ["G"] }, CR_WORD = { F: "forward", D: "defenceman", G: "goalie" };
+  const cr = { opened: false, players: null, byId: new Map(), teams: [], off: "", draft: { name: "", slots: {} }, editing: "", slot: "", pollTimer: 0, tickTimer: 0, current: null };
+  function crSaved() { try { const v = JSON.parse(localStorage.getItem(CR_STORE) || "[]"); return Array.isArray(v) ? v.filter(r => r && typeof r.name === "string" && r.slots && typeof r.slots === "object") : []; } catch (_) { return []; } }
+  function crSaveAll(list) { try { localStorage.setItem(CR_STORE, JSON.stringify(list.slice(0, 20))); } catch (_) {} }
+  function crSay(id, text, warn) { const el = $(id); el.textContent = text || ""; el.classList.toggle("hidden", !text); el.classList.toggle("stale", !!warn); }
+  async function crOpen(force=false) {
+    if (cr.opened && !force) return; cr.opened = true;
+    const client = dashboardSupabaseClient();
+    if (!client?.from) return crOff("Sign in to your dashboard account to build custom rosters.");
+    crSay("crOff", "Loading players…");
+    try {
+      const rows = [];
+      for (let from = 0; from < 10000; from += 1000) {
+        const { data, error } = await client.from("nhl_sim_players").select("player_id,name,pos,team").order("team").order("player_id").range(from, from + 999);
+        if (error) throw error;
+        rows.push(...(data || [])); if (!data || data.length < 1000) break;
+      }
+      if (!rows.length) return crOff("Custom rosters aren't switched on yet: no players are published.");
+      cr.players = rows.map(p => { const n = compareSearchValue(p.name); return { id: String(p.player_id), name: String(p.name || ""), pos: String(p.pos || ""), team: String(p.team || ""), n, words: n.split(/[ .'-]+/).filter(Boolean), place: compareSearchValue(p.team) }; });
+      cr.byId = new Map(cr.players.map(p => [p.id, p])); cr.teams = [...new Set(cr.players.map(p => p.team))].sort();
+      cr.off = ""; crSay("crOff", ""); $("crRunBox").classList.remove("hidden");
+      crRenderPickers(); crRenderSlots(); crRenderSaved(); await crLoadRecent();
+    } catch (error) {
+      const missing = /PGRST205|42P01|does not exist|schema cache/i.test(String(error?.code || "") + " " + String(error?.message || ""));
+      crOff(missing ? "Custom rosters aren't switched on yet." : "Players could not be loaded (" + String(error?.message || error) + ").");
+    }
+  }
+  function crOff(text) { cr.off = text; crSay("crOff", text, true); $("crRunBox").classList.add("hidden"); }
+  function crSideOptions() {
+    const saved = crSaved();
+    return '<optgroup label="NHL teams">' + cr.teams.map(t => '<option value="team:' + esc(t) + '">' + esc(t + (teamInfo(t).name ? " · " + teamInfo(t).name : "")) + '</option>').join("") + '</optgroup>' +
+      (saved.length ? '<optgroup label="Your rosters">' + saved.map((r, i) => '<option value="custom:' + i + '">' + esc(r.name) + '</option>').join("") + '</optgroup>' : "");
+  }
+  function crRenderPickers() {
+    const away = $("crAway"), home = $("crHome"), keepA = away.value, keepH = home.value, opts = crSideOptions();
+    away.innerHTML = opts; home.innerHTML = opts;
+    const values = [...away.options].map(o => o.value);
+    away.value = values.includes(keepA) ? keepA : (values[0] || "");
+    home.value = values.includes(keepH) && keepH !== away.value ? keepH : (values.find(v => v !== away.value) || "");
+    crRenderGoalies();
+  }
+  function crSide(value) {
+    const [kind, key] = String(value || "").split(":");
+    if (kind === "team") return { kind, team: key };
+    const r = crSaved()[Number(key)]; return r ? { kind: "custom", roster: r } : null;
+  }
+  function crGoalieOptions(side) {
+    if (!side) return "";
+    if (side.kind === "team") return '<option value="">Model\'s pick</option>' + cr.players.filter(p => p.team === side.team && p.pos === "G").map(p => '<option value="' + esc(p.id) + '">' + esc(p.name) + '</option>').join("");
+    return ["G1", "G2"].map(k => { const p = cr.byId.get(side.roster.slots[k]); return p ? '<option value="' + esc(p.id) + '">' + esc(p.name) + '</option>' : ""; }).join("");
+  }
+  function crRenderGoalies() { $("crAwayGoalie").innerHTML = crGoalieOptions(crSide($("crAway").value)); $("crHomeGoalie").innerHTML = crGoalieOptions(crSide($("crHome").value)); }
+  function crRequestSide(value, goalie) {
+    const side = crSide(value); if (!side) return null;
+    if (side.kind === "team") return { kind: "team", team: side.team, goalie: goalie || null };
+    const ids = g => CR_SLOTS.filter(([x]) => x === g).map(([x, i]) => side.roster.slots[x + i]);
+    return { kind: "custom", name: side.roster.name, forwards: ids("F"), defence: ids("D"), goalies: ids("G"), goalie: goalie || side.roster.slots.G1 };
+  }
+  // Builder: 12 forwards, 6 defencemen, 2 goalies from any team, every slot filled, no one twice.
+  function crRenderSlots() {
+    const box = $("crSlots"), d = cr.draft.slots;
+    box.innerHTML = ["F", "D", "G"].map(g => '<h4>' + (g === "F" ? "Forwards" : g === "D" ? "Defencemen" : "Goalies") + '</h4>' + CR_SLOTS.filter(([x]) => x === g).map(([x, i]) => {
+      const key = x + i, p = cr.byId.get(d[key]);
+      return '<button type="button" class="cr-slot' + (p ? "" : " empty") + (cr.slot === key ? " active" : "") + '" data-cr-slot="' + key + '">' + (p ? esc(p.name) + '<span>' + esc(p.team + " · " + p.pos) + '</span>' : 'Pick a ' + CR_WORD[x] + '<span>' + key + '</span>') + '</button>';
+    }).join("")).join("");
+    box.querySelectorAll("[data-cr-slot]").forEach(b => b.addEventListener("click", () => crOpenPicker(b.dataset.crSlot)));
+  }
+  function crOpenPicker(key) {
+    cr.slot = key; crRenderSlots();
+    $("crPicker").classList.remove("hidden"); $("crPickerLabel").textContent = "Find a " + CR_WORD[key[0]] + " for " + key;
+    $("crSearch").value = ""; crFilter(); $("crSearch").focus();
+  }
+  function crClosePicker() { cr.slot = ""; $("crPicker").classList.add("hidden"); crRenderSlots(); }
+  function crFilter() {
+    const key = cr.slot; if (!key) return;
+    const taken = new Set(Object.entries(cr.draft.slots).filter(([k]) => k !== key).map(([, v]) => v));
+    const pool = cr.players.filter(p => CR_GROUP[key[0]].includes(p.pos) && !taken.has(p.id));
+    const q = compareSearchValue($("crSearch").value), hits = q ? rankComparisonMatches(pool, q) : pool, list = hits.slice(0, 200);
+    $("crPickerStatus").textContent = hits.length ? hits.length.toLocaleString() + (q ? " matching" : " to choose from") + (hits.length > list.length ? ", first 200 shown. Keep typing to narrow it." : ".") : "No " + CR_WORD[key[0]] + " matches that name.";
+    const box = $("crMatches"); box.replaceChildren();
+    for (const p of list) {
+      const b = document.createElement("button"), who = document.createElement("strong"), meta = document.createElement("span");
+      b.type = "button"; b.className = "compare-pick"; who.textContent = p.name; meta.textContent = p.team + " · " + p.pos; b.append(who, meta);
+      b.addEventListener("click", () => { cr.draft.slots[key] = p.id; const next = CR_SLOTS.map(([x, i]) => x + i).find(k => !cr.draft.slots[k]); if (next) crOpenPicker(next); else crClosePicker(); });
+      box.append(b);
+    }
+  }
+  function crSaveDraft() {
+    const name = $("crName").value.trim().replace(/[<>"&\\]/g, "");
+    if (!name) return crSay("crBuilderMsg", "Give the roster a name first.", true);
+    if (cr.teams.includes(name.toUpperCase())) return crSay("crBuilderMsg", "That name is an NHL team code. Pick another.", true);
+    const missing = CR_SLOTS.filter(([x, i]) => !cr.byId.get(cr.draft.slots[x + i])).length;
+    if (missing) return crSay("crBuilderMsg", "Fill every spot first: " + missing + " left.", true);
+    const list = crSaved(), clash = list.findIndex(r => r.name.toLowerCase() === name.toLowerCase());
+    if (clash >= 0 && list[clash].name !== cr.editing) return crSay("crBuilderMsg", "You already have a roster with that name.", true);
+    const at = cr.editing ? list.findIndex(r => r.name === cr.editing) : -1, entry = { name, slots: { ...cr.draft.slots } };
+    if (at >= 0) list[at] = entry; else { if (list.length >= 20) return crSay("crBuilderMsg", "You can keep up to 20 rosters. Delete one first.", true); list.push(entry); }
+    crSaveAll(list); cr.editing = ""; cr.draft = { name: "", slots: {} }; $("crName").value = ""; crClosePicker();
+    crSay("crBuilderMsg", name + " is saved on this device and is now in the Away and Home lists.");
+    crRenderPickers(); crRenderSaved();
+  }
+  function crRenderSaved() {
+    const list = crSaved(), box = $("crSaved");
+    box.innerHTML = list.length ? '<div class="cr-list"><h4>Your rosters</h4>' + list.map((r, i) => '<div class="cr-row"><div>' + esc(r.name) + ' <span>' + (CR_SLOTS.every(([x, n]) => cr.byId.has(r.slots[x + n])) ? "ready" : "a player left the league list: edit it") + '</span></div><div><button type="button" class="secondary" data-cr-edit="' + i + '">Edit</button> <button type="button" class="secondary" data-cr-del="' + i + '">Delete</button></div></div>').join("") + '</div>' : "";
+    box.querySelectorAll("[data-cr-edit]").forEach(b => b.addEventListener("click", () => { const r = crSaved()[Number(b.dataset.crEdit)]; if (!r) return; cr.editing = r.name; cr.draft = { name: r.name, slots: { ...r.slots } }; $("crName").value = r.name; $("crBuilder").open = true; crRenderSlots(); crSay("crBuilderMsg", "Editing " + r.name + ". Save to keep the changes."); }));
+    box.querySelectorAll("[data-cr-del]").forEach(b => b.addEventListener("click", () => { const l = crSaved(); l.splice(Number(b.dataset.crDel), 1); crSaveAll(l); crRenderPickers(); crRenderSaved(); }));
+  }
+  // Runs: ask, then watch the row until it is done or failed. Leaving the page is fine: the run carries on,
+  // and coming back shows it (the id is kept on this device, and the last runs are listed).
+  async function crRun() {
+    const client = dashboardSupabaseClient(); if (!client?.functions) return crSay("crStatus", "Sign in to your dashboard account first.", true);
+    const away = crRequestSide($("crAway").value, $("crAwayGoalie").value), home = crRequestSide($("crHome").value, $("crHomeGoalie").value);
+    if (!away || !home) return crSay("crStatus", "Pick an away and a home side.", true);
+    if (away.kind === "team" && home.kind === "team" && away.team === home.team) return crSay("crStatus", "Pick two different teams.", true);
+    if ([away, home].some(s => s.kind === "custom" && [...s.forwards, ...s.defence, ...s.goalies].some(id => !cr.byId.has(id)))) return crSay("crStatus", "A saved roster has a player who is no longer listed. Edit it first.", true);
+    $("crRun").disabled = true; crSay("crStatus", "Starting the run…"); $("crResult").replaceChildren();
+    let id = "";
+    try {
+      const { data, error } = await client.functions.invoke("nhl-custom-sim", { body: { request: { home, away } } });
+      if (error) { let msg = "The run could not be started."; try { const b = await error.context?.json?.(); if (b?.message) msg = b.message; } catch (_) {} throw new Error(msg); }
+      id = String(data?.id || ""); if (!id) throw new Error("The run could not be started.");
+    } catch (error) { $("crRun").disabled = false; return crSay("crStatus", String(error.message || error), true); }
+    try { localStorage.setItem(CR_PENDING, JSON.stringify({ id, at: Date.now() })); } catch (_) {}
+    crWatch(id, Date.now());
+  }
+  function crWatch(id, startedAt) {
+    clearTimeout(cr.pollTimer); clearInterval(cr.tickTimer); cr.current = id; $("crRun").disabled = true;
+    const tick = () => { const s = Math.max(0, Math.round((Date.now() - startedAt) / 1000)); crSay("crStatus", "Simulating with your real model… " + Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0") + " so far. It usually takes about 3 minutes. You can leave this page: the result will be here when you come back."); };
+    tick(); cr.tickTimer = setInterval(tick, 1000);
+    const poll = async () => {
+      if (cr.current !== id) return;
+      const client = dashboardSupabaseClient();
+      try {
+        const { data, error } = await client.from("nhl_custom_sims").select("id,status,request,result,error,created_at").eq("id", id).maybeSingle();
+        if (error) throw error;
+        if (data?.status === "done" || data?.status === "failed") return crFinish(data);
+      } catch (_) { /* keep watching; a dropped connection on a phone is normal */ }
+      if (Date.now() - startedAt > CR_GIVE_UP_MS) return crFinish({ id, status: "failed", error: "No answer after 15 minutes. Try again." });
+      cr.pollTimer = setTimeout(poll, CR_POLL_MS);
+    };
+    cr.pollTimer = setTimeout(poll, 1500);
+  }
+  // The model labels a custom side HOM or AWY (a code no NHL team uses) and sends its roster name as homeName or
+  // awayName. Put the name back everywhere the code appears, so the card reads "Bandits" and the outcome still parses.
+  function crRelabel(result) {
+    let r = JSON.parse(JSON.stringify(result));
+    for (const [code, key, nameKey] of [["HOM", "homeABV", "homeName"], ["AWY", "awayABV", "awayName"]]) {
+      const name = typeof r[nameKey] === "string" ? r[nameKey].replace(/[<>"&\\]/g, "").trim().slice(0, 30) : "";
+      if (r[key] !== code || !name) continue;
+      const swap = v => typeof v === "string" ? v.replace(new RegExp("\\b" + code + "\\b", "g"), () => name) : v;
+      r[key] = name; r.outcome = swap(r.outcome);
+      for (const k of ["homeScorers", "awayScorers"]) r[k] = Array.isArray(r[k]) ? r[k].map(swap) : swap(r[k]);
+    }
+    return r;
+  }
+  function crFinish(row) {
+    clearTimeout(cr.pollTimer); clearInterval(cr.tickTimer); cr.current = null; $("crRun").disabled = false;
+    try { localStorage.removeItem(CR_PENDING); } catch (_) {}
+    if (row.status === "done" && row.result && typeof row.result === "object") {
+      crSay("crStatus", "Done: simulated by your real model.");
+      $("crResult").innerHTML = simCard(normalizeGame(crRelabel(row.result), "")).replace("Published rosters", "Your lineup").replace(/<p class="sim-meta">[\s\S]*?<\/p>/, '<p class="sim-meta">Run by your real model on today\'s data for this lineup. No betting picks are tracked here.</p>');
+      setupPlayerPredictionToggles();
+    } else crSay("crStatus", "The run didn't finish: " + String(row.error || "unknown error") + " Tap Simulate to try again.", true);
+    crLoadRecent();
+  }
+  function crSideLabel(s) { return !s ? "?" : s.kind === "team" ? s.team : s.name; }
+  async function crLoadRecent() {
+    const client = dashboardSupabaseClient(); if (!client?.from) return;
+    try {
+      const { data, error } = await client.from("nhl_custom_sims").select("id,status,request,result,error,created_at").order("created_at", { ascending: false }).limit(5);
+      if (error) throw error;
+      const rows = data || [], box = $("crRecent");
+      box.innerHTML = rows.length ? '<div class="cr-list"><h4>Your last runs</h4>' + rows.map(r => '<div class="cr-row"><div>' + esc(crSideLabel(r.request?.away) + " at " + crSideLabel(r.request?.home)) + ' <span>' + esc(simDate(r.created_at)) + ' · ' + esc(r.status === "done" ? "done" : r.status === "failed" ? "didn't finish" : "running") + '</span></div>' + (r.status === "done" ? '<button type="button" class="secondary" data-cr-show="' + esc(r.id) + '">Show</button>' : "") + '</div>').join("") + '</div>' : "";
+      box.querySelectorAll("[data-cr-show]").forEach(b => b.addEventListener("click", () => { const r = rows.find(x => x.id === b.dataset.crShow); if (r) crFinish(r); }));
+      const open = rows.find(r => r.status === "queued" || r.status === "running");
+      if (open && !cr.current) crWatch(open.id, new Date(open.created_at).getTime());
+    } catch (_) { /* the list is a convenience */ }
+  }
   function setupRosterSimulation() {
     $("simAway").addEventListener("change", runSimulation);
     $("simHome").addEventListener("change", runSimulation);
     $("simSwap").addEventListener("click", () => { const a = $("simAway"), h = $("simHome"), v = a.value; a.value = h.value; h.value = v; runSimulation(); });
+    $("crAway").addEventListener("change", crRenderGoalies); $("crHome").addEventListener("change", crRenderGoalies);
+    $("crRun").addEventListener("click", crRun); $("crSave").addEventListener("click", crSaveDraft);
+    $("crClear").addEventListener("click", () => { cr.editing = ""; cr.draft = { name: "", slots: {} }; $("crName").value = ""; crClosePicker(); crSay("crBuilderMsg", ""); });
+    $("crSearch").addEventListener("input", () => { clearTimeout(cr.searchTimer); cr.searchTimer = setTimeout(crFilter, 90); });
+    $("crPickerClose").addEventListener("click", crClosePicker);
   }
 
   // "no-cache" = always revalidate (ETag / If-Modified-Since) but reuse the body on a 304. The old
@@ -1555,7 +1743,7 @@
   }
   function renderAll(){state.filtered=[...seasonFilteredGames()];renderOverview();renderToday();renderGames();renderBetting();if(state.isAdmin)renderModel();}
   function rerenderCharts(id){document.dispatchEvent(new CustomEvent("nhla:view",{detail:id}));if(!state.games.length)return;if(id==="overview")renderOverview();else if(id==="betting")renderBetting();else if(id==="model"&&state.isAdmin)renderModel();}
-  function switchView(id){if(id==="model"&&!state.isAdmin)id="overview";document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll(".tab").forEach(b=>{const on=b.dataset.view===id;b.classList.toggle("active",on);b.setAttribute("aria-selected",on?"true":"false");b.tabIndex=on?0:-1;});history.replaceState(null,"","#"+id);rerenderCharts(id);if(id==="compare"&&!compareOpened){compareOpened=true;searchPlayerComparisons();}if(id==="roster"&&!sim.opened){sim.opened=true;loadMatchupIndex();}window.scrollTo({top:0,behavior:"smooth"});}
+  function switchView(id){if(id==="model"&&!state.isAdmin)id="overview";document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll(".tab").forEach(b=>{const on=b.dataset.view===id;b.classList.toggle("active",on);b.setAttribute("aria-selected",on?"true":"false");b.tabIndex=on?0:-1;});history.replaceState(null,"","#"+id);rerenderCharts(id);if(id==="compare"&&!compareOpened){compareOpened=true;searchPlayerComparisons();}if(id==="roster"&&!sim.opened){sim.opened=true;loadMatchupIndex();crOpen();}window.scrollTo({top:0,behavior:"smooth"});}
   let resizeTimer;window.addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>rerenderCharts(document.querySelector(".view.active")?.id),200);});
   document.querySelector(".tabs")?.addEventListener("keydown",event=>{
     if(!["ArrowLeft","ArrowRight","Home","End"].includes(event.key))return;
@@ -1565,7 +1753,7 @@
     tabs[next].focus();switchView(tabs[next].dataset.view);
   });
   document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>switchView(btn.dataset.view)));
-  $("backBtn").addEventListener("click",()=>location.href="../");$("refreshBtn").addEventListener("click",()=>{loadData();if(location.hash==="#compare"){clearTimeout(compareTimer);searchPlayerComparisons(true);}if(location.hash==="#roster"&&sim.opened)loadMatchupIndex(true);});
+  $("backBtn").addEventListener("click",()=>location.href="../");$("refreshBtn").addEventListener("click",()=>{loadData();if(location.hash==="#compare"){clearTimeout(compareTimer);searchPlayerComparisons(true);}if(location.hash==="#roster"&&sim.opened){loadMatchupIndex(true);if(!cr.current)crOpen(true);}});
   ["gameSearch","teamFilter","dateFrom","dateTo"].forEach(id=>$(id).addEventListener(id==="gameSearch"?"input":"change",applyGameFilters));
   $("gamesSeason").addEventListener("change",event=>setSelectedSeason(event.target.value));
   $("overviewSeason").addEventListener("change",event=>{OV.season=event.target.value;OV.month="";renderOverview();});
