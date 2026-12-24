@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const VERSION = "0.6.10";
+  const VERSION = "0.6.11";
   const HISTORY_URL = "/All%20Results.json";
   const TODAY_URL = "/Game%20Results.json";
   const PICKS_STORAGE_KEY = "nhlAnalyticsModelPicks:v1";
@@ -349,15 +349,30 @@
   // an index.json with no pointCuts (and season files with no pointBins). A versioned query string is a new cache key.
   const dataUrl = url => url + (url.includes("?") ? "&" : "?") + "v=" + VERSION;
 
+  // Named breaks in the NHL schedule (data/blackouts.json). Without the file every message stays as it was.
+  let blackoutDays=[],blackoutsLoad=null;
+  function loadBlackouts(force){
+    if(!blackoutsLoad||force)blackoutsLoad=fetchJson(dataUrl("./data/blackouts.json")).then(d=>{blackoutDays=Array.isArray(d?.blackouts)?d.blackouts:[];}).catch(()=>{});
+    return blackoutsLoad;
+  }
+  // The break that covers every day from..to, or null. "Regular Season Over" has no end in sight, so it claims neither "no games" nor a return date.
+  function blackoutFor(from,to=from){
+    const b=blackoutDays.find(x=>x.start<=from&&from<=to&&to<=x.end);
+    if(!b)return null;
+    const end=new Date(b.end+"T12:00:00Z"),open=end-new Date(b.start+"T12:00:00Z")>60*864e5;
+    end.setUTCDate(end.getUTCDate()+1);
+    return {name:b.name,open,back:open?null:end.toISOString().slice(0,10)};
+  }
   async function loadData() {
     $("refreshBtn").disabled=true; setStatus("Loading NHL prediction data…","");
-    const [historyResult,todayResult]=await Promise.allSettled([fetchJson(HISTORY_URL),fetchJson(TODAY_URL)]);
+    const [historyResult,todayResult]=await Promise.allSettled([fetchJson(HISTORY_URL),fetchJson(TODAY_URL),loadBlackouts(true)]);
     if(historyResult.status==="fulfilled"&&Array.isArray(historyResult.value)){state.history=historyResult.value;state.games=state.history.flatMap(day=>Array.isArray(day?.games)?day.games.map(g=>normalizeGame(g,day.date||"")):[]);state.games.sort((a,b)=>(b.date||"").localeCompare(a.date||"")||String(b.startingTime||"").localeCompare(String(a.startingTime||"")));}else{state.history=[];state.games=[];}
     state.today=todayResult.status==="fulfilled"&&Array.isArray(todayResult.value)?todayResult.value.map(g=>normalizeGame(g,"")):[];
     state.loadedAt=new Date();state.shown=100;populateTeamFilter();populateSeasonSelectors();await loadOfficialFinals();await loadAccountPickHistory();
     resetOverviewReplay();
     renderAll();
-    if(state.today.length&&isStaleToday())setStatus("Game Results.json is from "+formatDate(todayDataDate())+", not today. Showing the last available predictions.","warn");else if(state.games.length&&state.today.length)setStatus("Historical and current-day NHL data loaded.","good");else if(state.games.length||state.today.length)setStatus("Part of the NHL data loaded. One source is currently unavailable.","warn");else setStatus("NHL data could not be loaded. Check the JSON outputs and try again.","bad");
+    const off=isStaleToday()?blackoutFor(easternDateKey()):null;
+    if(state.today.length&&off)setStatus(off.name+(off.open?".":": no NHL games today.")+" Showing the predictions from "+formatDate(todayDataDate())+".","good");else if(state.today.length&&isStaleToday())setStatus("Game Results.json is from "+formatDate(todayDataDate())+", not today. Showing the last available predictions.","warn");else if(state.games.length&&state.today.length)setStatus("Historical and current-day NHL data loaded.","good");else if(state.games.length||state.today.length)setStatus("Part of the NHL data loaded. One source is currently unavailable.","warn");else setStatus("NHL data could not be loaded. Check the JSON outputs and try again.","bad");
     $("refreshBtn").disabled=false;
   }
   function setStatus(message,type){const el=$("dataStatus");el.className="status"+(type?" "+type:"");el.querySelector("span:last-child").textContent=message;}
@@ -1081,12 +1096,13 @@
   function renderToday(){
     const games=state.today,predicted=games.filter(g=>g.outcome.winner).length,confirmedGoalies=sum(games.map(g=>(goalieName(g.homeGoalie)?1:0)+(goalieName(g.awayGoalie)?1:0))),totalGoalieSlots=games.length*2,betCount=sum(games.map(g=>g.bets.length));
     const dataDate=todayDataDate(),stale=isStaleToday();
-    const heading=dataDate?longDate(dataDate):longDate(easternDateKey());
+    const heading=dataDate?longDate(dataDate):longDate(easternDateKey()),off=stale||!games.length?blackoutFor(easternDateKey()):null;
+    const offText=off?"<strong>"+esc(off.name)+(off.open?".":": no NHL games today.")+"</strong>"+(off.back?" Games are back "+esc(longDate(off.back))+".":""):"";
     const pill=(value,label)=>'<div class="day-pill"><strong>'+esc(value)+'</strong><span>'+esc(label)+'</span></div>';
     $("todaySummary").innerHTML='<div class="day-head"><div><p class="eyebrow">'+(stale?"Last available slate":"Tonight's slate")+'</p><h3>'+esc(heading)+'</h3></div><div class="day-pills">'+
       pill(String(games.length),games.length===1?"game":"games")+pill(String(predicted),"predicted")+pill(confirmedGoalies+"/"+totalGoalieSlots,"goalies set")+pill(String(betCount),"model picks")+pill(lastUpdateText(),"last model run")+
-      '</div></div>'+(stale?'<div class="stale-banner" role="note"><strong>Not today\'s predictions.</strong> This file is for '+esc(longDate(dataDate))+'. Today\'s forecasts appear after the morning Start Day run.</div>':'');
-    $("todayGames").innerHTML=games.length?sortTodayGames(games).map(g=>todayCard(g,games.indexOf(g))).join(""):'<div class="panel empty">No current-day games are available in Game Results.json.</div>';
+      '</div></div>'+(stale&&off?'<div class="stale-banner" role="note">'+offText+' These predictions are from '+esc(longDate(dataDate))+'.</div>':stale?'<div class="stale-banner" role="note"><strong>Not today\'s predictions.</strong> This file is for '+esc(longDate(dataDate))+'. Today\'s forecasts appear after the morning Start Day run.</div>':'');
+    $("todayGames").innerHTML=games.length?sortTodayGames(games).map(g=>todayCard(g,games.indexOf(g))).join(""):'<div class="panel empty">'+(off?offText:'No current-day games are available in Game Results.json.')+'</div>';
     setupPlayerPredictionToggles();bindModelPickButtons();
   }
   function teamRow(g,side){
@@ -1143,8 +1159,14 @@
   }
   function populateTeamFilter(){const teams=[...new Set(state.games.flatMap(g=>[g.home,g.away]).filter(t=>t&&t!=="?"))].sort(),select=$("teamFilter"),current=select.value;select.innerHTML='<option value="">All teams</option>'+teams.map(t=>'<option value="'+esc(t)+'">'+esc(t)+'</option>').join("");select.value=teams.includes(current)?current:"";}
   function applyGameFilters(){const q=$("gameSearch").value.trim().toLowerCase(),team=$("teamFilter").value,from=$("dateFrom").value,to=$("dateTo").value;state.filtered=seasonFilteredGames().filter(g=>{if(team&&g.home!==team&&g.away!==team)return false;if(from&&g.date<from)return false;if(to&&g.date>to)return false;if(q){const text=[g.home,g.away,g.homeGoalie,g.awayGoalie,g.outcome.raw,g.bets.join(" "),...g.homeScorersList,...g.awayScorersList].join(" ").toLowerCase();if(!text.includes(q))return false;}return true;});state.shown=100;renderGamesTable();}
+  // One break covers the whole date filter: name it instead of the plain empty message.
+  function noGamesText(){
+    const from=$("dateFrom").value,to=$("dateTo").value,off=from&&to?blackoutFor(from,to):null;
+    if(!off)return "No games match this view.";
+    return esc(off.name)+(off.open?".":": no NHL games "+(from===to?"on "+esc(formatDate(from)):"from "+esc(formatDate(from))+" to "+esc(formatDate(to)))+".");
+  }
   function expandableGameHistory(games){
-    if(!games.length)return'<div class="empty">No games match this view.</div>';
+    if(!games.length)return'<div class="empty">'+noGamesText()+'</div>';
     return '<div class="game-history-list">'+games.map(g=>{
       const gameSummary=scoredBettingSummary([g]);
       const accuracyMeta=gameSummary.total?gameSummary.correct+' / '+gameSummary.total+' · '+pct(gameSummary.accuracy):'No scored picks';
@@ -1288,7 +1310,7 @@
   $("ovMonths").addEventListener("click",event=>{const b=event.target.closest("[data-month],[data-season]");if(!b)return;if(b.dataset.season){OV.season=b.dataset.season;OV.month="";}else OV.month=OV.month===b.dataset.month?"":b.dataset.month;renderOverview();});
   $("clearFilters").addEventListener("click",()=>{$("gameSearch").value="";$("teamFilter").value="";$("dateFrom").value="";$("dateTo").value="";applyGameFilters();});
   $("loadMoreGames").addEventListener("click",()=>{state.shown+=100;renderGamesTable();});
-  window.NHLA={teamLogo,teamInfo};
+  window.NHLA={teamLogo,teamInfo,loadBlackouts,blackoutFor};
   const initial=location.hash.slice(1);if(["overview","podds","today","games","model","betting","roster"].includes(initial))switchView(initial);
   loadSelectedPicks();
   setupRosterSimulation();

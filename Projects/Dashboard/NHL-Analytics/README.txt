@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.6.10
+0.6.11
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -815,3 +815,18 @@ VERSION 0.6.10 CHANGES
 - Odds for 2026-27 run through the games of 2026-12-22 (dates 2026-12-07 to 2026-12-23 added). Every date already
   published keeps its exact numbers. The Overview's games-left counts read the same file.
 - The prediction model, the live picks and the Pi scheduler are unchanged. 0.6.9 is reserved by an open draft.
+
+Version 0.6.11: Blackout Days By Name
+
+On a break in the NHL schedule the page names it instead of using the generic wording.
+
+VERSION 0.6.11 CHANGES
+======================
+- New data/blackouts.json: every named break since 2013-14 (name, start, end). This season's come from Blackouts.json
+  in NHL-Predictions, past seasons from replay/past_blackouts.json there, with sources. It is built by
+  replay/build_blackouts.py, which leaves out any day that has a game.
+- Today: "Christmas: no NHL games today. Games are back Saturday, December 26." in place of "Not today's predictions".
+- Games: when the date filter falls inside one break, the empty message names it.
+- Playoff Odds: the line under the date names the break. The standings and odds are the same numbers.
+- "Regular Season Over" is shown by name only: playoff games can still be on.
+- Game days, off days without a name, and a missing blackouts.json all keep the earlier wording.

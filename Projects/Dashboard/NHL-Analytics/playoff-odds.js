@@ -1,9 +1,9 @@
-// NHL Analytics 0.6.10: Playoff Odds by date, with conference wild-card standings and a walk-forward History-says probability.
+// NHL Analytics 0.6.11: Playoff Odds by date, with conference wild-card standings and a walk-forward History-says probability.
 // Standings and every input use only games before the chosen date. Helpers from nhl-analytics.js are on window.NHLA.
 (() => {
   "use strict";
   const BASE = "./data/playoff-odds/";
-  const DATA_V = "?v=0.6.10";   // a new address skips copies an older service worker kept
+  const DATA_V = "?v=0.6.11";   // a new address skips copies an older service worker kept
   const A = () => window.NHLA;
   const $ = id => document.getElementById(id);
   const esc = v => String(v ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
@@ -41,6 +41,11 @@
   function forget() {
     S.index = null; S.cases = null; S.files.clear();
     if (S.latest) S.date = "";
+  }
+  // A named break in the schedule is called by its name; every other day keeps the plain wording.
+  function dayText(date) {
+    const off = A()?.blackoutFor?.(date);
+    return off && !off.open ? esc(off.name) + ": no NHL games on " + esc(niceDate(date)) : (off ? esc(off.name) + " · " : "") + "standings before games on " + esc(niceDate(date));
   }
   const tip = (label, text) => '<button type="button" class="podds-tip" aria-label="' + esc(label) + ': ' + esc(text) + '" data-tip="' + esc(text) + '">?</button>';
 
@@ -119,6 +124,7 @@
       $("poddsSeason").innerHTML = index.seasons.slice().reverse().map(s => '<option value="' + s.season + '"' + (s.season === entry.season ? " selected" : "") + ">" + esc(s.label) + (s.complete ? "" : " (in progress)") + "</option>").join("");
       $("poddsLoading").classList.remove("hidden");
       const doc = await seasonFile(entry.season);
+      await A()?.loadBlackouts?.();
       if (seq !== S.seq) return;
       $("poddsLoading").classList.add("hidden");
       const first = doc.dates[0][0], last = lastDate(doc, entry);
@@ -130,7 +136,7 @@
       renderChips(doc, entry);
       const list = teamsOf(doc, row);
       if (!S.team || !doc.teams.includes(S.team)) S.team = list.slice().sort((a, b) => b.r.po - a.r.po)[0].t;
-      $("poddsNote").innerHTML = esc(doc.label) + " · standings before games on " + esc(niceDate(S.date)) + " · " + Number(doc.sims).toLocaleString() + " simulations of the rest of the season" + (entry.complete ? "" : " · results through " + esc(niceDate(shift(entry.last, -1))));
+      $("poddsNote").innerHTML = esc(doc.label) + " · " + dayText(S.date) + " · " + Number(doc.sims).toLocaleString() + " simulations of the rest of the season" + (entry.complete ? "" : " · results through " + esc(niceDate(shift(entry.last, -1))));
       $("poddsFormat").textContent = doc.formatText;
       const formatNote = $("poddsFormatBanner");
       if (formatNote) {
