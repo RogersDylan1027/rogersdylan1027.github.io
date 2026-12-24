@@ -891,7 +891,8 @@ VERSION 0.7.4 CHANGES
   form are as of that run.
 - Opening a matchup's player list keeps its own open state and no longer re-binds Today's buttons.
 - Swap players, below the matchups: pick an NHL team, see its lineup as the model would dress it (by line, with
-  goalies), tap a player and choose who plays instead, drafted prospects included, then simulate against any team or
+  goalies), tap a player and choose who plays instead, drafted prospects included (a call-up starts in the last spot of his
+  position and the others move up; he can be moved), then simulate against any team or
   your roster. One run returns the same game before and after, with the team's win chance for each. A game with
   swapped players has no home ice. Until team lineups are published, the section says so.
 - Custom rosters, below that: build a roster of 12 forwards, 6 defencemen and 2 goalies from anyone on an NHL
