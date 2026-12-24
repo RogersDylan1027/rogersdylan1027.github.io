@@ -276,8 +276,9 @@
         <div class="panel-head"><h3 id="crTitle">Custom rosters</h3><span class="panel-note">Runs your real model, about 3 minutes</span></div>
         <p id="crOff" class="sim-age hidden" role="status"></p>
         <div id="crRunBox" class="hidden">
-          <div class="sim-pickers"><div class="field"><label for="crAway">Away</label><select id="crAway"></select></div><span aria-hidden="true"></span><div class="field"><label for="crHome">Home</label><select id="crHome"></select></div></div>
-          <div class="sim-pickers cr-goalies"><div class="field"><label for="crAwayGoalie">Away goalie</label><select id="crAwayGoalie"></select></div><span aria-hidden="true"></span><div class="field"><label for="crHomeGoalie">Home goalie</label><select id="crHomeGoalie"></select></div></div>
+          <div class="sim-pickers"><div class="field"><label for="crAway" id="crAwayLabel">Away</label><select id="crAway"></select></div><span aria-hidden="true"></span><div class="field"><label for="crHome" id="crHomeLabel">Home</label><select id="crHome"></select></div></div>
+          <div class="sim-pickers cr-goalies"><div class="field"><label for="crAwayGoalie" id="crAwayGoalieLabel">Away goalie</label><select id="crAwayGoalie"></select></div><span aria-hidden="true"></span><div class="field"><label for="crHomeGoalie" id="crHomeGoalieLabel">Home goalie</label><select id="crHomeGoalie"></select></div></div>
+          <p id="crNeutral" class="sim-age hidden" role="note">Neutral ice: with a custom roster in the game there's no home ice, so it doesn't matter which side is which.</p>
           <button id="crRun" class="cr-primary" type="button">Simulate</button>
           <p id="crStatus" class="sim-age hidden" role="status" aria-live="polite"></p>
           <div id="crResult"></div>

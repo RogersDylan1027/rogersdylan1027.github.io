@@ -483,7 +483,15 @@
     if (side.kind === "team") return '<option value="">Model\'s pick</option>' + cr.players.filter(p => p.team === side.team && p.pos === "G").map(p => '<option value="' + esc(p.id) + '">' + esc(p.name) + '</option>').join("");
     return ["G1", "G2"].map(k => { const p = cr.byId.get(side.roster.slots[k]); return p ? '<option value="' + esc(p.id) + '">' + esc(p.name) + '</option>' : ""; }).join("");
   }
-  function crRenderGoalies() { $("crAwayGoalie").innerHTML = crGoalieOptions(crSide($("crAway").value)); $("crHomeGoalie").innerHTML = crGoalieOptions(crSide($("crHome").value)); }
+  function crRenderGoalies() { $("crAwayGoalie").innerHTML = crGoalieOptions(crSide($("crAway").value)); $("crHomeGoalie").innerHTML = crGoalieOptions(crSide($("crHome").value)); crRenderNeutral(); }
+  // A game with a custom roster has no home ice (Dylan's call), so the two sides get neutral names there.
+  function crNeutral() { return [$("crAway").value, $("crHome").value].some(v => String(v).startsWith("custom:")); }
+  function crRenderNeutral() {
+    const n = crNeutral();
+    $("crAwayLabel").textContent = n ? "Team 1" : "Away"; $("crHomeLabel").textContent = n ? "Team 2" : "Home";
+    $("crAwayGoalieLabel").textContent = n ? "Team 1 goalie" : "Away goalie"; $("crHomeGoalieLabel").textContent = n ? "Team 2 goalie" : "Home goalie";
+    $("crNeutral").classList.toggle("hidden", !n);
+  }
   function crRequestSide(value, goalie) {
     const side = crSide(value); if (!side) return null;
     if (side.kind === "team") return { kind: "team", team: side.team, goalie: goalie || null };
@@ -530,7 +538,7 @@
     const at = cr.editing ? list.findIndex(r => r.name === cr.editing) : -1, entry = { name, slots: { ...cr.draft.slots } };
     if (at >= 0) list[at] = entry; else { if (list.length >= 20) return crSay("crBuilderMsg", "You can keep up to 20 rosters. Delete one first.", true); list.push(entry); }
     crSaveAll(list); cr.editing = ""; cr.draft = { name: "", slots: {} }; $("crName").value = ""; crClosePicker();
-    crSay("crBuilderMsg", name + " is saved on this device and is now in the Away and Home lists.");
+    crSay("crBuilderMsg", name + " is saved on this device and is now in both team lists.");
     crRenderPickers(); crRenderSaved();
   }
   function crRenderSaved() {
@@ -544,7 +552,7 @@
   async function crRun() {
     const client = dashboardSupabaseClient(); if (!client?.functions) return crSay("crStatus", "Sign in to your dashboard account first.", true);
     const away = crRequestSide($("crAway").value, $("crAwayGoalie").value), home = crRequestSide($("crHome").value, $("crHomeGoalie").value);
-    if (!away || !home) return crSay("crStatus", "Pick an away and a home side.", true);
+    if (!away || !home) return crSay("crStatus", crNeutral() ? "Pick both teams." : "Pick an away and a home side.", true);
     if (away.kind === "team" && home.kind === "team" && away.team === home.team) return crSay("crStatus", "Pick two different teams.", true);
     if ([away, home].some(s => s.kind === "custom" && [...s.forwards, ...s.defence, ...s.goalies].some(id => !cr.byId.has(id)))) return crSay("crStatus", "A saved roster has a player who is no longer listed. Edit it first.", true);
     $("crRun").disabled = true; crSay("crStatus", "Starting the run…"); $("crResult").replaceChildren();
@@ -592,7 +600,10 @@
     try { localStorage.removeItem(CR_PENDING); } catch (_) {}
     if (row.status === "done" && row.result && typeof row.result === "object") {
       crSay("crStatus", "Done: simulated by your real model.");
-      $("crResult").innerHTML = simCard(normalizeGame(crRelabel(row.result), "")).replace("Published rosters", "Your lineup").replace(/<p class="sim-meta">[\s\S]*?<\/p>/, '<p class="sim-meta">Run by your real model on today\'s data for this lineup. No betting picks are tracked here.</p>');
+      const neutral = ["home", "away"].some(k => row.request?.[k]?.kind === "custom") || ["homeName", "awayName"].some(k => k in row.result);
+      let card = simCard(normalizeGame(crRelabel(row.result), ""));
+      if (neutral) card = card.replace(/<em class="home-tag">Home<\/em>/g, "").replace(/aria-label="([^"]*?) at ([^"]*?), simulated"/, 'aria-label="$1 vs $2, simulated, neutral ice"');
+      $("crResult").innerHTML = card.replace("Published rosters", neutral ? "Your lineup · neutral ice" : "Your lineup").replace(/<p class="sim-meta">[\s\S]*?<\/p>/, '<p class="sim-meta">Run by your real model on today\'s data for this lineup. No betting picks are tracked here.</p>');
       setupPlayerPredictionToggles();
     } else crSay("crStatus", "The run didn't finish: " + String(row.error || "unknown error") + " Tap Simulate to try again.", true);
     crLoadRecent();
@@ -604,7 +615,7 @@
       const { data, error } = await client.from("nhl_custom_sims").select("id,status,request,result,error,created_at").order("created_at", { ascending: false }).limit(5);
       if (error) throw error;
       const rows = data || [], box = $("crRecent");
-      box.innerHTML = rows.length ? '<div class="cr-list"><h4>Your last runs</h4>' + rows.map(r => '<div class="cr-row"><div>' + esc(crSideLabel(r.request?.away) + " at " + crSideLabel(r.request?.home)) + ' <span>' + esc(simDate(r.created_at)) + ' · ' + esc(r.status === "done" ? "done" : r.status === "failed" ? "didn't finish" : "running") + '</span></div>' + (r.status === "done" ? '<button type="button" class="secondary" data-cr-show="' + esc(r.id) + '">Show</button>' : "") + '</div>').join("") + '</div>' : "";
+      box.innerHTML = rows.length ? '<div class="cr-list"><h4>Your last runs</h4>' + rows.map(r => '<div class="cr-row"><div>' + esc(crSideLabel(r.request?.away) + ([r.request?.away, r.request?.home].some(x => x?.kind === "custom") ? " vs " : " at ") + crSideLabel(r.request?.home)) + ' <span>' + esc(simDate(r.created_at)) + ' · ' + esc(r.status === "done" ? "done" : r.status === "failed" ? "didn't finish" : "running") + '</span></div>' + (r.status === "done" ? '<button type="button" class="secondary" data-cr-show="' + esc(r.id) + '">Show</button>' : "") + '</div>').join("") + '</div>' : "";
       box.querySelectorAll("[data-cr-show]").forEach(b => b.addEventListener("click", () => { const r = rows.find(x => x.id === b.dataset.crShow); if (r) crFinish(r); }));
       const open = rows.find(r => r.status === "queued" || r.status === "running");
       if (open && !cr.current) crWatch(open.id, new Date(open.created_at).getTime());
