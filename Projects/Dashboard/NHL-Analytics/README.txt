@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.6.6
+0.6.10
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -797,3 +797,21 @@ VERSION 0.6.6 CHANGES
 Version 0.6.7: Fresh Overview Scores
 - Refresh now reloads the replay index and season data; replay JSON is network-first with an offline cache fallback.
 - This does not alter the prediction model, live Game History, or the Pi scheduler.
+
+Version 0.6.10: Playoff Odds On Today's Date
+
+The Playoff Odds tab now opens on today's date and always reads the newest odds file.
+
+VERSION 0.6.10 CHANGES
+======================
+- data/playoff-odds/index.json carries "next" for the season in progress: the next day with games. Standings and
+  odds do not change on days without games, so the tab can show today's date up to that day. When results are
+  missing for a day that had games, the tab stops at that day, as before.
+- Refresh now reloads the Playoff Odds files too, and an app left open overnight reloads them on the first look
+  of a new day.
+- The dashboard service worker was cache-first for data/playoff-odds, so a phone that had opened the tab kept
+  showing the copy from its previous visit. These files are now network-first with the saved copy as the offline
+  fallback, like the replay files since 0.6.7. History-cases.json is included.
+- Odds for 2026-27 run through the games of 2026-12-22 (dates 2026-12-07 to 2026-12-23 added). Every date already
+  published keeps its exact numbers. The Overview's games-left counts read the same file.
+- The prediction model, the live picks and the Pi scheduler are unchanged. 0.6.9 is reserved by an open draft.
