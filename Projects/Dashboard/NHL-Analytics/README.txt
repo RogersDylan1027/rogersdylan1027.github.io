@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.7.1
+0.7.3
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -849,11 +849,23 @@ VERSION 0.7.0 CHANGES
 - Player shots are left out.
 - Today, Games, Overview, Playoff Odds and the other tabs are unchanged.
 
-Version 0.7.1: Player Comparison
+Version 0.7.2: How Far Ahead To Trust Future Games
+
+The Future tab shows how well picks made that far ahead did in past seasons.
+
+VERSION 0.7.2 CHANGES
+=====================
+- Under the picked date: how often picks made about that far ahead were right, next to the same games on game morning. It changes with the date.
+- How Far Ahead Can You Trust This? lists the tested distances (about 15, 31, 61 and 91 days), how many listed skaters played,
+  and how the 1+ point chances held up.
+- The figures come from a test on 2013-14 to 2025-26 with only what was known at the time. They are written in the page and don't change daily.
+- No forecast, data file or other tab changes. 0.7.1 is kept for the Player Comparison tab.
+
+Version 0.7.3: Player Comparison
 
 Search published NHL player and prospect comparisons from a new Player Comparison tab.
 
-VERSION 0.7.1 CHANGES
+VERSION 0.7.3 CHANGES
 ======================
 - New Player Comparison tab between Betting and Roster Simulation. It searches nhl_player_comparisons by name for
   signed-in NHL Analytics users (the same Supabase rules as before) and shows a player's own seasons, the most similar
@@ -863,4 +875,4 @@ VERSION 0.7.1 CHANGES
   names that start with the typed text come first, then names containing it, then team or league matches.
 - While no comparisons are published, the tab says so and the search box stays off.
 - Display only: the prediction model, Roster Simulation, the Pi scheduler and the database are unchanged.
-- Brought onto 0.7.0 from the December 10 draft (PR 26), which reserved 0.6.9.
+- Brought onto 0.7.2 from the December 10 draft (PR 26). 0.6.9 and then 0.7.1 were held for it, but both ended up below the live version, so it ships as 0.7.3.
