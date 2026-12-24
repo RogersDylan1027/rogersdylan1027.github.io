@@ -49,7 +49,7 @@ self.addEventListener("fetch", event => {
   // Prefer current data online; keep the last good data for offline use.
   const nhlData = BASE_PATH + "NHL-Analytics/data/";
   if (request.mode !== "navigate" && url.pathname.startsWith(nhlData) &&
-      /^(blackouts|replay\/(index|season-[0-9]{8})|playoff-odds\/(index|history-cases|season-[0-9]{8}))\.json$/.test(url.pathname.slice(nhlData.length))) {
+      /^(blackouts|future\/games|replay\/(index|season-[0-9]{8})|playoff-odds\/(index|history-cases|season-[0-9]{8}))\.json$/.test(url.pathname.slice(nhlData.length))) {
     event.respondWith((async () => {
       let response;
       try { response = await fetch(request, { cache: "no-cache" }); } catch { /* offline */ }
