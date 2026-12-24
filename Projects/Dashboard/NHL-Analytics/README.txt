@@ -890,7 +890,11 @@ VERSION 0.7.4 CHANGES
 - A line under the pickers says when the matchups were published. From two days old it warns that rosters, goalies and
   form are as of that run.
 - Opening a matchup's player list keeps its own open state and no longer re-binds Today's buttons.
-- Custom rosters, below the matchups: build a roster of 12 forwards, 6 defencemen and 2 goalies from anyone on an NHL
+- Swap players, below the matchups: pick an NHL team, see its lineup as the model would dress it (by line, with
+  goalies), tap a player and choose who plays instead, drafted prospects included, then simulate against any team or
+  your roster. One run returns the same game before and after, with the team's win chance for each. A game with
+  swapped players has no home ice. Until team lineups are published, the section says so.
+- Custom rosters, below that: build a roster of 12 forwards, 6 defencemen and 2 goalies from anyone on an NHL
   roster today or a drafted prospect (prospects show their league; goalies come from NHL rosters only) (search as
   you type, no one twice, every spot filled, up to 20 rosters saved on this device), pick Away and Home from NHL teams
   or your rosters and each goalie, and Simulate. A game with a custom roster has no home ice, so its sides read
