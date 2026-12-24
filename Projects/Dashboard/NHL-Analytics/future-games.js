@@ -2,7 +2,7 @@
 // Reads data/future/games.json, written by replay/future_games.py in NHL-Predictions (results only: chances and scores). Helpers are on window.NHLA.
 (() => {
   "use strict";
-  const URL_ = "./data/future/games.json?v=0.7.0";
+  const URL_ = "./data/future/games.json?v=0.7.2";
   const A = () => window.NHLA, $ = id => document.getElementById(id);
   const esc = v => String(v ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
   const S = { doc: null, days: [], date: "", night: null, started: false, seq: 0, day: "" };
@@ -19,6 +19,14 @@
   // Same labels and cuts as the Today tab.
   function tier(p) {
     return p < .525 ? ["Toss-up", 0] : p < .55 ? ["Slight edge", 0] : p < .62 ? ["Lean", 1] : p < .70 ? ["Solid", 2] : ["Strong", 3];
+  }
+  // Past seasons, 2013-14 to 2025-26: how often the pick was right when made 15, 31, 61 and 91 days ahead, and for the same games on game morning.
+  // A date gets the nearest of those distances, and the line names it.
+  const TESTED = [[46, "about a month", 58.7, 59.3], [76, "about two months", 58.8, 59.5], [Infinity, "about three months", 57.8, 59.5]];
+  function trust(n) {
+    if (n <= 23) return "In past seasons, picks made up to about two weeks ahead were right 59% of the time, the same as on game morning.";
+    const [, when, right, morning] = TESTED.find(t => n <= t[0]);
+    return "In past seasons, picks made " + when + " ahead were right " + right + "% of the time, against " + morning + "% on game morning.";
   }
   // One possible night: the winner is drawn from the win chance, overtime from last season's rate, and the score around the projected goals.
   function poisson(m) { let k = 0, p = Math.random(); const L = Math.exp(-m); while (p > L) { k++; p *= Math.random(); } return k; }
@@ -88,7 +96,7 @@
       const pill = (v, l) => '<div class="day-pill"><strong>' + v + "</strong><span>" + l + "</span></div>", toss = games.filter(g => Math.max(g.p, 1 - g.p) < .525).length, tired = games.filter(g => g.b2bA || g.b2bH).length;
       $("futSummary").innerHTML = '<div class="day-head"><div><p class="eyebrow">' + (n === 1 ? "Tomorrow" : n + " days ahead") + "</p><h3>" + esc(long(S.date)) + '</h3></div><div class="day-pills">' + pill(games.length, games.length === 1 ? "game" : "games") +
         pill(toss, toss === 1 ? "toss-up" : "toss-ups") + (tired ? pill(tired, tired === 1 ? "back-to-back" : "back-to-backs") : "") + '</div></div><div class="fut-play"><button type="button" class="fut-btn" data-play>' + (S.night ? "Play it again" : "Play out this night") + "</button><p>" +
-        (S.night ? "One possible night. Favorites won " + games.filter((g, i) => (g.p >= .5) === S.night[i].homeWon).length + " of " + games.length + " this time." : "Rolls the dice once per game, weighted by the win chances.") + "</p></div>";
+        (S.night ? "One possible night. Favorites won " + games.filter((g, i) => (g.p >= .5) === S.night[i].homeWon).length + " of " + games.length + " this time." : "Rolls the dice once per game, weighted by the win chances.") + '</p></div><p class="panel-note podds-note">' + trust(n) + "</p>";
       const open = keep ? openCards() : [];
       $("futGames").innerHTML = games.map(card).join("");
       document.querySelectorAll("#futGames .fut-more").forEach((d, i) => { d.open = !!open[i]; });

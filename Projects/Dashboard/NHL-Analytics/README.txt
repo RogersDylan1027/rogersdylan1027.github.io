@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.7.0
+0.7.2
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -848,3 +848,15 @@ VERSION 0.7.0 CHANGES
 - How far ahead to trust the numbers is not measured yet, and the tab says so.
 - Player shots are left out.
 - Today, Games, Overview, Playoff Odds and the other tabs are unchanged.
+
+Version 0.7.2: How Far Ahead To Trust Future Games
+
+The Future tab shows how well picks made that far ahead did in past seasons.
+
+VERSION 0.7.2 CHANGES
+=====================
+- Under the picked date: how often picks made about that far ahead were right, next to the same games on game morning. It changes with the date.
+- How Far Ahead Can You Trust This? lists the tested distances (about 15, 31, 61 and 91 days), how many listed skaters played,
+  and how the 1+ point chances held up.
+- The figures come from a test on 2013-14 to 2025-26 with only what was known at the time. They are written in the page and don't change daily.
+- No forecast, data file or other tab changes. 0.7.1 is kept for the Player Comparison tab.

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>NHL Analytics · Version 0.7.0</title>
-  <meta name="description" content="My Dashboard NHL Analytics · Version 0.7.0 · Playoff odds by date">
+  <title>NHL Analytics · Version 0.7.2</title>
+  <meta name="description" content="My Dashboard NHL Analytics · Version 0.7.2 · Playoff odds by date">
   <meta name="theme-color" content="#f2f5f9" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0b111c" media="(prefers-color-scheme: dark)">
   <script src="../dashboard-config.js?v=0.11.4-nhl4"></script>
@@ -153,7 +153,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <button class="back" id="backBtn" type="button" aria-label="Back to Dashboard">Dashboard</button>
-      <div class="brand"><h1>NHL Analytics</h1><p>Version 0.7.0 · Current model Overview</p></div>
+      <div class="brand"><h1>NHL Analytics</h1><p>Version 0.7.2 · Current model Overview</p></div>
       <button class="refresh" id="refreshBtn" type="button" aria-label="Refresh NHL data">Refresh</button>
     </div>
     <div class="nav-wrap"><nav class="tabs" role="tablist" aria-label="NHL Analytics sections">
@@ -238,7 +238,11 @@
       <div id="futSummary" aria-live="polite"></div>
       <div id="futGames" class="today-grid"></div>
       <p class="panel-note podds-note" id="futNote" style="margin-top:12px"></p>
-      <section class="panel ov-method"><div class="panel-head"><h3>How Far Ahead Can You Trust This?</h3></div><div id="futTrust"><p>Not measured yet for days further out. The answer goes here once past seasons have been tested.</p></div>
+      <section class="panel ov-method"><div class="panel-head"><h3>How Far Ahead Can You Trust This?</h3></div><div id="futTrust"><p>Up to about two weeks ahead, the picks were as good as on game morning. After that they slowly get worse, and more of the listed skaters end up not playing.</p>
+        <ul class="podds-method"><li><strong>About two weeks ahead:</strong> 59.0% of picks were right, against 59.1% for the same games on game morning. 84% of the listed skaters played.</li><li><strong>About a month:</strong> 58.7% right, against 59.3%. 80% played.</li><li><strong>About two months:</strong> 58.8% right, against 59.5%. 77% played.</li><li><strong>About three months:</strong> 57.8% right, against 59.5%. 74% played.</li></ul>
+        <p>For scale, always picking the home team is right 54% of the time.</p>
+        <p><strong>Point chances</strong> hold up at every distance for players who dress: they averaged 34%, and about 35% got a point. The highest ones run low. Players given about 70% got a point 76 to 77% of the time.</p>
+        <p>Tested on 13 past seasons, 2013-14 to 2025-26, with only what was known at the time. Injuries, trades and confirmed goalies weren't part of the test, and they aren't part of this tab.</p></div>
         <ul class="podds-method"><li><strong>Known ahead of time:</strong> the schedule, home ice and who played the day before.</li><li><strong>Held as they are today:</strong> each team's rating, shot share and recent expected goals. If a team gets hot or cold, its future games move at the next update.</li><li><strong>Not known yet:</strong> starting goalies, injuries, trades and lineups. For the win chance and score, each team's goalies and skaters of the last 10 games stand in for them. For player chances, it's the skaters who dressed last game and the opponent's goalies, weighted by their last 10 starts.</li><li><strong>Player chances:</strong> the chance of 1+ point if the player is in the lineup. A far-off chance doesn't include the risk of an injury or trade by then, and a player who missed their team's last game isn't listed until they're back.</li><li><strong>Overtime:</strong> every game gets the same chance of it, last season's league rate, because the model can't tell which games will need it.</li></ul></section>
     </section>
     <section id="games" role="tabpanel" class="view">
@@ -273,8 +277,8 @@
   </main>
   <footer class="footer">NHL Analytics reads model outputs produced by the NHL-Predictions repository. It does not recalculate or replace the prediction model.</footer>
 </div>
-<script src="./nhl-analytics.js?v=0.7.0"></script>
+<script src="./nhl-analytics.js?v=0.7.2"></script>
 <script src="./playoff-odds.js?v=0.7.0"></script>
-<script src="./future-games.js?v=0.7.0"></script>
+<script src="./future-games.js?v=0.7.2"></script>
 </body>
 </html>
