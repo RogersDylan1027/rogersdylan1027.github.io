@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.6.11
+0.7.0
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -830,3 +830,21 @@ VERSION 0.6.11 CHANGES
 - Playoff Odds: the line under the date names the break. The standings and odds are the same numbers.
 - "Regular Season Over" is shown by name only: playoff games can still be on.
 - Game days, off days without a name, and a missing blackouts.json all keep the earlier wording.
+
+Version 0.7.0: Future Games
+
+A Future tab for the games still to come: pick a game day and see each matchup played out by the model, teams and players.
+
+VERSION 0.7.0 CHANGES
+=====================
+- New Future tab (#future), next to Today, with the same date controls as Playoff Odds. Only days with games left can be picked.
+- Each game: win chance, projected score, overtime chance, back-to-backs, and every expected skater's chance of 1+ point.
+- Play Out This Night rolls each game once, weighted by its win chance. It changes nothing that is saved.
+- Each game names what it assumes: the team's last lineup, and its goalies weighted by their last 10 starts. Later injuries,
+  trades and goalie changes are not known.
+- Breaks are named as on the other tabs, and the current day points to Today.
+- New future-games.js and data/future/games.json. The file holds results only and is built by replay/future_games.py in
+  NHL-Predictions. The service worker reads it from the network first, like the replay and playoff odds.
+- How far ahead to trust the numbers is not measured yet, and the tab says so.
+- Player shots are left out.
+- Today, Games, Overview, Playoff Odds and the other tabs are unchanged.
