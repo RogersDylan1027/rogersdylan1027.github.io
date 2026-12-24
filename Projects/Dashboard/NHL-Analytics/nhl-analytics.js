@@ -449,7 +449,7 @@
         if (error) throw error;
         rows.push(...(data || [])); if (!data || data.length < 1000) break;
       }
-      if (!rows.length) return crOff("Custom rosters aren't switched on yet: no players are published.");
+      if (!rows.length) return crOff("The player list for custom rosters isn't published yet, so rosters can't be built. The team matchups above still work.");
       cr.players = rows.map(p => { const n = compareSearchValue(p.name); return { id: String(p.player_id), name: String(p.name || ""), pos: String(p.pos || ""), team: String(p.team || ""), n, words: n.split(/[ .'-]+/).filter(Boolean), place: compareSearchValue(p.team) }; });
       cr.byId = new Map(cr.players.map(p => [p.id, p])); cr.teams = [...new Set(cr.players.map(p => p.team))].sort();
       cr.off = ""; crSay("crOff", ""); $("crRunBox").classList.remove("hidden");

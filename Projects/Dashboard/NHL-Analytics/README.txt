@@ -895,5 +895,5 @@ VERSION 0.7.4 CHANGES
   or your rosters and each goalie, and Simulate. The page sends the lineup to the nhl-custom-sim function, the real
   model runs it privately on GitHub (about 3 minutes) and the result shows on the Today card. Leaving the page is fine:
   the run carries on and shows when you come back. Your last 5 runs are listed. Limits: one run at a time, 10 a day,
-  300 a month across everyone. Until the database change and function are switched on, the section says so.
+  200 a month across everyone to start. Until the database change and function are switched on, the section says so.
 - The page holds no model math. The prediction model, the other tabs and the Pi are unchanged.
