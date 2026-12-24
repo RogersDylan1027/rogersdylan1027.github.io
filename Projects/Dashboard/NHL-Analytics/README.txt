@@ -858,6 +858,9 @@ VERSION 0.7.1 CHANGES
 - New Player Comparison tab between Betting and Roster Simulation. It searches nhl_player_comparisons by name for
   signed-in NHL Analytics users (the same Supabase rules as before) and shows a player's own seasons, the most similar
   players, blends, and the expected next season. Prospect rows work even with no NHL games.
+- Search: the light name list (no comparison data) is read once per visit, 1,000 rows at a time, and filtered on each
+  keystroke. From the first letter every match can be picked from a scrollable list with the count. First or last
+  names that start with the typed text come first, then names containing it, then team or league matches.
 - While no comparisons are published, the tab says so and the search box stays off.
 - Display only: the prediction model, Roster Simulation, the Pi scheduler and the database are unchanged.
 - Brought onto 0.7.0 from the December 10 draft (PR 26), which reserved 0.6.9.
