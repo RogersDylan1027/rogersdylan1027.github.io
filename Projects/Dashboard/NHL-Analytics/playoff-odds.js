@@ -1,9 +1,9 @@
-// NHL Analytics 0.6.11: Playoff Odds by date, with conference wild-card standings and a walk-forward History-says probability.
+// NHL Analytics 0.7.0: Playoff Odds by date, with conference wild-card standings and a walk-forward History-says probability.
 // Standings and every input use only games before the chosen date. Helpers from nhl-analytics.js are on window.NHLA.
 (() => {
   "use strict";
   const BASE = "./data/playoff-odds/";
-  const DATA_V = "?v=0.6.11";   // a new address skips copies an older service worker kept
+  const DATA_V = "?v=0.7.0";   // a new address skips copies an older service worker kept
   const A = () => window.NHLA;
   const $ = id => document.getElementById(id);
   const esc = v => String(v ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
