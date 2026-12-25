@@ -1097,8 +1097,6 @@ VERSION 0.9.11 CHANGES
 - Ranked goalies and ranked players with no comparison show their chance too.
 - Players who aren't ranked show the reason, the same one as on Prospects, and no number.
 - NHL players keep "Before his NHL career" as it was: a look back at what an older method said then, not a chance now.
-- "Last season's AHL stats" now says those players aren't rated yet. It said their chances read too high, but that test had left out players
-  who were in the NHL by then, and a new one is under way.
 - The chance comes from one place, the ranking file, so any later correction shows on both tabs by itself.
 - No rank, chance on Prospects or comparison changed. No other tab, forecast or database change.
 - 0.9.10 is the Roster Simulation update, which waits for approval.

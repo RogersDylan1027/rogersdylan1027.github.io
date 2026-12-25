@@ -40,7 +40,7 @@
     nhl: p => p.nhl ? "In the NHL, " + num(p.nhl, "career game", "career games") : "In the NHL",
     ex: p => "Played " + num(p.nhl, "NHL game", "NHL games") + " before, so he’s no longer a prospect",
     age: () => "24 or older, and the ranking is for younger players",
-    old: (p, season) => "Newest stats are from " + p.own.season + (+p.own.season.slice(0, 4) === +season.slice(0, 4) - 1 ? (p.own.league === "AHL" ? ". Players on last season’s AHL stats aren’t rated yet" : ". He wasn’t in the last ranking update") : ", too old to rate fairly"),
+    old: (p, season) => "Newest stats are from " + p.own.season + (+p.own.season.slice(0, 4) === +season.slice(0, 4) - 1 ? (p.own.league === "AHL" ? ". Chances from last season’s AHL stats read too high in testing" : ". He wasn’t in the last ranking update") : ", too old to rate fairly"),
     eu: () => "Too few games in Europe to rate",
     bd: () => "No birth date, and the ranking needs his age",
     few: () => "Too few games to rate this season",
