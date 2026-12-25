@@ -1114,5 +1114,6 @@ VERSION 0.9.12 CHANGES
 - Each place comes from the player's own stats, adjusted for how hard each league is to score in, using only seasons that had ended by that draft.
 - Likely, not proven. In the 2005 to 2021 drafts, 62 of these players landed in the first 32 and 43 made it (69%), against 16 of the 62 juniors
   they came in ahead of (26%). Our data is missing many Europeans who never made it; allowing for that, it's about 60%.
-- College players get no place: only 22 past ones could be tested. Europeans in junior leagues get none either: the test put them too high.
+- College players get no place: only 22 past ones could be tested. 42 college picks show a rough guess beside the actual pick instead,
+  marked not proven, like Gavin McKenna 1st (1st to 4th). It's never in the program's column, the order or a score. Europeans in junior leagues get none either: the test put them too high.
 - No other tab, forecast or database change. 0.9.10 is the Roster Simulation update, which waits for approval.
