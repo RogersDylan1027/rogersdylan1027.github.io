@@ -41,7 +41,7 @@
     eu: () => "Too few games in Europe to rate",
     bd: () => "No birth date, and the ranking needs his age",
     few: () => "Too few games to rate this season",
-    late: () => "Wasn’t in the last ranking update, because his birth date was missing",
+    late: () => "Wasn’t in the last ranking update",
     none: () => "No stats for him in the leagues covered" };
   const pstat = p => Array.isArray(p.draft) ? "d" : p.draft ? "n" : "u";
   const ptext = p => pstat(p) === "d" ? "Drafted " + p.draft[0] + ", #" + p.draft[1] + (p.draft[2] ? " " + p.draft[2] : "") : pstat(p) === "n" ? "First draft in " + p.draft : "Undrafted";
