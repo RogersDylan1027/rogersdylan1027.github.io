@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.9.2
+0.9.3
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -975,3 +975,20 @@ VERSION 0.9.2 CHANGES
 - A player's rank is now his place among players eligible by the chosen draft. The team, position and league menus don't change it.
 - Searching a name also finds players from a later draft and says which year to pick.
 - No data file, chance, order between players, other tab, forecast or database changed.
+
+Version 0.9.3: European and college picks on the Draft tab
+
+European and college picks show their own stats, and goalies are easier to spot.
+
+VERSION 0.9.3 CHANGES
+=====================
+- Draft tab, NHL draft column: 711 skaters picked in 2005 to 2026 show their own stats from the season before the draft, 584 from
+  European leagues and 127 from college. They're in the list without pressing the button that shows every pick, with a "Europe" or
+  "College" tag and "no rank".
+- They have no program rank. The data only has Europeans a team picked, and how much a college point is worth isn't settled, so
+  ranking them wouldn't be fair. The program's order, the redraft and every score are unchanged: teams 14.2, program 11.3.
+- A pick needs 10 games in one league. Picks without that keep "No stats for this league". Goalies have no line.
+- Sources: the NHL's player pages, already used by Player Comparison (235 picks), and Wikipedia as saved on December 24, 2026 (476
+  picks, CC BY-SA 4.0). The page credits both and says that many college tables cite Elite Prospects.
+- Goalies carry a "Goalie" tag in every column, and a line says how many are in the program's first 32.
+- No other tab, forecast or database change.
