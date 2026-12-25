@@ -995,16 +995,19 @@ VERSION 0.9.3 CHANGES
 
 Version 0.9.4: College skaters on Prospects
 
-700 college skaters join the Prospects list.
+333 college skaters join the Prospects list.
 
 VERSION 0.9.4 CHANGES
 =====================
-- Prospects tab: 700 skaters whose newest stats are from college, 108 drafted and 592 not. Each is rated on his last college season on
-  file, 2025-26 (333) or 2024-25 (367), and has an old stats tag. The "Hide old stats" button takes them off the list.
-- Likely, not proven, and the page says so. One finished season could test it, 2020-21: 20 were expected to play 100 NHL games and 21
-  did. The top 100 held 51 who made it with college skaters in, against 49 without.
+- Prospects tab: 333 skaters whose newest stats are from college last season, 36 drafted and 297 not. Each has an old stats tag, and the
+  "Hide old stats" button takes them off the list. Another 367 whose newest stats are two seasons old stay out: too few past players can
+  test them.
+- Likely, not proven, and the page says so. The test most like this list used stats one season old: 11.3 were expected to play 100 NHL
+  games and 18 did, so most college chances likely read low.
+- No college chance goes above 80%, because the test has too little data at the top. Three players show "80%+", which means 80% or more,
+  and keep their order.
 - Nobody else's chance changed, and no two of the others swapped order. Places move down where a college skater comes in ahead.
-- New College choice in the league menu. 108 college picks leave the not-ranked lists.
+- New College choice in the league menu. 36 college picks leave the not-ranked lists.
 - College stats are from Wikipedia as saved on December 24, 2026 (CC BY-SA 4.0), credited on the page, which says that nearly all of
   those tables cite Elite Prospects.
 - No other tab, forecast or database change.
