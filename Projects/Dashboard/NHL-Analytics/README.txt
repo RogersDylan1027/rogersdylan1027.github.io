@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.9.7
+0.9.8
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -1032,3 +1032,17 @@ VERSION 0.9.7 CHANGES
   those tables cite Elite Prospects.
 - Until the new table is published, both tabs work as in 0.9.4.
 - Versions 0.9.5 and 0.9.6 are other changes that wait for approval. No database change.
+
+Version 0.9.8: Europeans in the Prospects ranking
+
+Four Europeans and two more college picks join the ranking.
+
+VERSION 0.9.8 CHANGES
+=====================
+- Prospects tab: Alberts Smits, Alexander Command, Gleb Pugachyov and Stanislav Svozil are ranked on their European stats. A point in each league
+  counts for what it's worth in the NHL, learned from everyone who changed leagues.
+- Their chances are estimates, marked with "~". The order is likely: among Europeans who reached the NHL it scored .717, against .592 for raw points and
+  .739 for the leagues already ranked (.5 is a coin flip, 1 is perfect). The chance isn't proven, and could be half or double.
+- Ilia Morozov and Adam Valentini, 2026 college picks, join the college skaters. Their team pages weren't saved, so they were missed before.
+- Nobody else's chance or order changed. Places move down where one of the six comes in ahead.
+- No other tab, forecast or database change.
