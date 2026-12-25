@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.9.13
+0.9.14
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -1136,3 +1136,22 @@ VERSION 0.9.13 CHANGES
 - Europeans in junior leagues still get no place: the rerun again put them too high.
 - The program's order, the redraft, goalies, the college guesses and every score against NHL teams are unchanged. No other tab, forecast or
   database change.
+
+Version 0.9.14: College players counted once
+
+College players who reached the NHL were in our data twice, which put the estimated places a little off. They now count once.
+
+VERSION 0.9.14 CHANGES
+======================
+- What was wrong: the data behind the estimates listed college twice, once by team and once for the players who reached the NHL. A player in both
+  looked like he had changed leagues, so what a point is worth in each league came out a little off, by about 1% in the typical case.
+- Europe on the Draft tab: 34 of the 86 estimated places move up, by 1 to 4, like Alberts Smits, 27th to 25th in 2026. 177 of the 214 estimates
+  change in a place or a range. Ivar Stenberg stays 2nd and Viggo Bjorck 4th. Nobody gains or loses an estimate.
+- Still likely, not proven. The whole test was rerun: in the 2005 to 2021 drafts, 67 players from men's leagues landed in the first 32 and 43 made
+  it (64%), against 18 of the 67 juniors they came in ahead of (27%). Allowing for missing players, it's about 58%. Europeans in junior leagues
+  still get no place.
+- College rough guesses: 10 of the 22 shown as one place move down, by 1 to 7, like Tage Thompson, 24th to 31st in 2016. Ilia Morozov, 29th in 2026,
+  now shows only a range. Gavin McKenna stays 1st. The ranges were worked out again, and 32 of the 42 guesses change.
+- Prospects: Gleb Pugachyov goes from 167th to 161st, and the six players he passes go down one. Stanislav Svozil goes from 209th to 210th, behind
+  Emil Hemming. Alexander Command keeps his place. All three still show "Est." and no number, and nobody else's chance changes.
+- The program's order, the redraft, goalies, juniors and every score against NHL teams are unchanged. No forecast or database change.
