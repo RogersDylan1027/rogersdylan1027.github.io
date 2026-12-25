@@ -1052,5 +1052,7 @@ VERSION 0.9.8 CHANGES
   the leagues already ranked (.5 is a coin flip, 1 is perfect). The chance could be half or double, so the page shows "Est." and no number.
 - Ilia Morozov and Adam Valentini, 2026 college picks, join the college skaters. Their team pages weren't saved, so they were missed before.
 - Last season's AHL stats aren't used: their chances read high in the test. Players in the NHL with no other stats this season stay outside the order.
-- Nobody else's chance or order changed. Places move down where one of the 1,023 comes in ahead.
+- The 3,105 already ranked keep their chance and their order among themselves, but many places move down, because new players come in ahead: Brady Martin goes
+  from 4th to 11th.
+- Player Comparison: 11,782 people, up from 11,485 in 0.9.7. The other 297 are last season's BCHL players, who join with their ranks.
 - No other tab, forecast or database change.
