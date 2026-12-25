@@ -1018,10 +1018,14 @@ Player Comparison and Prospects hold the same people, everyone who played colleg
 
 VERSION 0.9.7 CHANGES
 =====================
-- Player Comparison: 11,485 people, up from 4,244. 6,217 of them played college. A player whose newest usable stats are from college or an
-  earlier season is compared on those, with an "Old stats" tag that says which season. His college seasons are listed under every comparison.
-- A comparison built on college stats says that it hasn't been tested yet.
-- Someone who can't be compared fairly can still be found. He has his own stats and the reason: goalies, no stats, no birth date, too few
+- Player Comparison: 11,485 people, up from 4,244. 6,217 of them played college. 5,764 have a comparison, 449 of those on college stats.
+- A player who wasn't on the list before is compared only on stats from last season or this one. Last season's get an "Old stats" tag that says so. Everyone's
+  college seasons are listed on his page.
+- Older stats get no comparison. In testing, college stats a season older were further off than an average player's of the same age. Nothing has tested older
+  junior, AHL, ECHL or European stats, so they have the same limit.
+- A comparison built on college stats says what testing found: better than the average player for the few who went straight to the NHL, no better for those who
+  went to the AHL or ECHL first, where it read about 17% high.
+- Someone who can't be compared fairly can still be found. He has his own stats and the reason: goalies, no stats, old stats, no birth date, too few
   games, or a league whose stats can't be read as NHL stats yet.
 - Prospects: everyone who isn't ranked is in a "Not ranked" list below the ranking, with his own stats and the reason. Search and every
   menu work on both. NHL players are marked and stay outside the order, because the ranking is a chance of making the NHL.

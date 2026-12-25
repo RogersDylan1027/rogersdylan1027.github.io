@@ -1274,8 +1274,8 @@
   // The one player list's extra fields: old stats label, why there's no comparison, his own line, his college seasons.
   const oldTag = p => p.old ? ' <span class="old-tag">Old stats: ' + esc(p.old) + "</span>" : "";
   const lineText = x => (x.gp === 1 ? "1 game" : x.gp + " games") + (x.sa ? ", " + Number(x.sa).toLocaleString() + " shots faced, ." + String(Math.round(1000 * x.sv / x.sa)).padStart(3, "0") : Number.isFinite(x.g) ? ", " + x.g + " G, " + x.a + " A" : "");
-  // The one line about how far to trust a comparison built on a college line. Change it here once the test is back, or empty it to take it off.
-  const COLLEGE_NOTE = "This comparison is built on college stats. We haven’t yet tested how close these come to what players did next.";
+  // The one line about how far to trust a comparison built on a college line. From the test's first part, 2026-12-25; the second is still running. Change it here, or empty it to take it off.
+  const COLLEGE_NOTE = "This comparison is built on college stats. In testing, it beat an average player his age for the few who went straight to the NHL. For players who went to the AHL or ECHL first, it was no better and read about 17% high. “Expected to become” isn’t tested yet.";
   const collegeNote = p => COLLEGE_NOTE && /College/.test(p.current?.label || "") ? '<p class="panel-note compare-untested">' + esc(COLLEGE_NOTE) + "</p>" : "";
   function noComparison(p) {
     if (!p.why) return "";
