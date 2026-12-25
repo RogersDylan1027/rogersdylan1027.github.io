@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.8.0
+0.8.2
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -895,3 +895,27 @@ VERSION 0.8.0 CHANGES
   results only and are built by draft/build_draft_page.py in NHL-Predictions. The service worker reads them from the
   network first, like the replay and playoff odds.
 - 0.7.4 is held for Roster Simulation (PR 3). No other tab, forecast or database change.
+
+Version 0.8.1: Draft games fixed
+
+NHL games on the Draft tab were missing for players who made their debut this season.
+
+VERSION 0.8.1 CHANGES
+=====================
+- 36 drafted players who debuted in 2026-27 showed "No NHL games", Gavin McKenna (28 games) among them. They now show their games.
+- 18 players picked a year or more after their first draft said "Undrafted" in the program's column. They now say when they went.
+- No order, score or class count changed. Data and version only.
+
+Version 0.8.2: Redraft column
+
+A third column on the Draft tab: each class in order of what its players did in the NHL.
+
+VERSION 0.8.2 CHANGES
+=====================
+- New Redraft column beside NHL draft and Program. It is hindsight, and says so: career NHL points through the data date, with
+  defensemen's points raised because forwards score more. Each player shows where he really went, points and games.
+- Any league counts, so players the program couldn't rank, like Jack Eichel, are in it. Undrafted players join the class of their
+  first eligible year. Classes from 2022 on say "so far".
+- Goalies have their own list under the table, by NHL wins.
+- Phone wording is shorter so three columns fit at 320 px and up.
+- NHL games added for 7 drafted players whose names or numbers didn't link, TJ Galiardi and Frederik Andersen among them.
