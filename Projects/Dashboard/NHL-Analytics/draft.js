@@ -2,13 +2,14 @@
 // Reads data/draft/index.json and data/draft/YEAR.json, written by draft/build_draft_page.py in NHL-Predictions (results only).
 (() => {
   "use strict";
-  const V = "?v=0.9.12", DIR = "./data/draft/", STEP = 32;
+  const V = "?v=0.9.13", DIR = "./data/draft/", STEP = 32;
   const $ = id => document.getElementById(id);
   const esc = v => String(v ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
   const S = { index: null, files: new Map(), year: 0, all: false, est: true, shown: STEP, started: false, seq: 0 };
-  const get = f => fetch(DIR + f + V, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status + " " + r.statusText); return r.json(); });
-  const loadIndex = async () => S.index || (S.index = await get("index.json"));
-  const loadYear = async y => { if (!S.files.has(y)) S.files.set(y, await get(y + ".json")); return S.files.get(y); };
+  const get = f => fetch(DIR + f, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status + " " + r.statusText); return r.json(); });
+  // the index names its version in full, so the release check can see it change
+  const loadIndex = async () => S.index || (S.index = await get("index.json?v=0.9.13"));
+  const loadYear = async y => { if (!S.files.has(y)) S.files.set(y, await get(y + ".json" + V)); return S.files.get(y); };
   const nth = n => n + (n % 100 > 10 && n % 100 < 14 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
   const day = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
   const num = (n, one, many) => n.toLocaleString("en-US") + " " + (n === 1 ? one : many);

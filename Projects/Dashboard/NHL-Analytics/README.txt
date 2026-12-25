@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.9.12
+0.9.13
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -1117,3 +1117,22 @@ VERSION 0.9.12 CHANGES
 - College players get no place: only 22 past ones could be tested. 42 college picks show a rough guess beside the actual pick instead,
   marked not proven, like Gavin McKenna 1st (1st to 4th). It's never in the program's column, the order or a score. Europeans in junior leagues get none either: the test put them too high.
 - No other tab, forecast or database change. 0.9.10 is the Roster Simulation update, which waits for approval.
+
+Version 0.9.13: More Europeans on the Draft tab
+
+Europeans who had no stats here, like Viggo Bjorck, now show their own, and those from men's leagues get an estimated place or range.
+
+VERSION 0.9.13 CHANGES
+======================
+- 27 more picks from Europe's men's leagues get an estimate: 6 a place, like Bjorck 4th (1st to 14th) in 2026, and 21 a range only. That makes
+  214 in all, 86 with a place and 128 with a range.
+- 93 European picks show their own draft-year stats, from Wikipedia as saved on December 25, 2026 (CC BY-SA 4.0). No line is guessed.
+- No estimate that was already here changed its place. 176 of those 187 ranges got a little wider: 5 places in the typical case,
+  and 9 at most for players with a place. That's because the new players also teach how wide a range should be. Alberts Smits, 27th in 2026, goes from 8th to 66th to 7th to 67th.
+- Likely, not proven, as before. The whole test was rerun with the new players: in the 2005 to 2021 drafts, 65 players from men's leagues landed
+  in the first 32 and 43 made it (66%), against 16 of the 65 juniors they came in ahead of (25%). Allowing for missing players, it's about 60%.
+- The new players alone are too few to tell. 56 past ones could be checked, 23 from men's leagues and 33 from junior leagues, and none made it.
+  At most about one was expected, because the Europeans who made it were nearly all in our data already.
+- Europeans in junior leagues still get no place: the rerun again put them too high.
+- The program's order, the redraft, goalies, the college guesses and every score against NHL teams are unchanged. No other tab, forecast or
+  database change.
