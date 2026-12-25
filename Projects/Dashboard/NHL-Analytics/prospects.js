@@ -5,7 +5,7 @@
 // the same people. They get their own stats and a reason, never a rank, and nobody in the ranking moves because of them.
 (() => {
   "use strict";
-  const URL_ = "./data/prospects/index.json?v=0.9.9", STEP = 50;
+  const URL_ = "./data/prospects/index.json?v=0.9.11", STEP = 50;
   // A draft year after the latest one is offered only with ENOUGH players first eligible that year, and at most AHEAD drafts out:
   // the furthest that past seasons can check. The page opens on the latest draft.
   const ENOUGH = 100, AHEAD = 2;
@@ -26,9 +26,12 @@
   const status = r => ({ d: () => "Drafted " + r[7][0] + ", #" + r[7][1] + " " + r[7][2], u: () => "Undrafted", n: () => "First draft in " + r[7] })[kind(r)]();
   const pct = x => x < 1 ? "under 1%" : x + "%";
   const chance = r => S.v ? r[10] : r[8];
+  // A chance as it reads on screen, and what to say beside it. Both tabs use these two, so one player can't read two ways.
+  const shown = (r, v) => r[13] === 2 || r[13] === 3 ? "Est." : pct(v ? r[10] : r[8]) + (r[13] === 1 && !v ? "+" : "");
+  const caution = (r, v) => r[13] === 1 && !v ? "Shown as " + pct(r[8]) + " or more. Too few past players like him to say how much more." : r[13] === 4 ? "Passed over and on last season’s stats. Chances like his read about 1.5 times too high in testing." : r[13] > 1 ? (r[13] === 3 ? "Rough estimate" : "Estimate") + " from his " + r[2] + " stats. His chance can’t be checked, and could be half or double." : "";
   // Eligible by the chosen draft: drafted, passed over, or first eligible that year or before.
   const by = (r, y) => kind(r) !== "n" || r[7] <= y;
-  const row = (r, place, spot) => '<li><b>' + place + "</b><div><strong>" + esc(r[0]) + "</strong>" + (r[12] ? ' <span class="old-tag">Old stats: ' + esc(r[12]) + "</span>" : "") + "<small>" + r[1] + ", " + esc(r[2]) + ", age " + (r[15] ? "about " : "") + r[3] + " · " + r[4] + " GP, " + (r[1] === "G" ? r[5].toLocaleString("en-US") + " shots, ." + String(r[6]).padStart(3, "0") : r[5] + " G, " + r[6] + " A") + "</small><small><i class=\"" + kind(r) + '">' + esc(status(r)) + "</i>" + (r[11] ? " " + num(r[11], "NHL game", "NHL games") : "") + (r[4] < (r[1] === "G" ? 10 : 15) ? " <em>Few games</em>" : "") + "</small>" + (r[13] === 1 && !S.v ? "<small>Shown as " + pct(chance(r)) + " or more. Too few past players like him to say how much more.</small>" : r[13] === 4 ? "<small>Passed over and on last season’s stats. Chances like his read about 1.5 times too high in testing.</small>" : r[13] > 1 ? "<small>" + (r[13] === 3 ? "Rough estimate" : "Estimate") + " from his " + esc(r[2]) + " stats. His chance can’t be checked, and could be half or double.</small>" : "") + (spot ? '<small class="pr-spot">' + spot + "</small>" : "") + '</div><span class="pr-pct"><strong>' + (r[13] === 2 || r[13] === 3 ? "Est." : pct(chance(r)) + (r[13] === 1 && !S.v ? "+" : "")) + '</strong><span class="pr-bar" aria-hidden="true"><i style="width:' + Math.max(1, chance(r)) + '%"></i></span></span></li>';
+  const row = (r, place, spot) => '<li><b>' + place + "</b><div><strong>" + esc(r[0]) + "</strong>" + (r[12] ? ' <span class="old-tag">Old stats: ' + esc(r[12]) + "</span>" : "") + "<small>" + r[1] + ", " + esc(r[2]) + ", age " + (r[15] ? "about " : "") + r[3] + " · " + r[4] + " GP, " + (r[1] === "G" ? r[5].toLocaleString("en-US") + " shots, ." + String(r[6]).padStart(3, "0") : r[5] + " G, " + r[6] + " A") + "</small><small><i class=\"" + kind(r) + '">' + esc(status(r)) + "</i>" + (r[11] ? " " + num(r[11], "NHL game", "NHL games") : "") + (r[4] < (r[1] === "G" ? 10 : 15) ? " <em>Few games</em>" : "") + "</small>" + (caution(r, S.v) ? "<small>" + esc(caution(r, S.v)) + "</small>" : "") + (spot ? '<small class="pr-spot">' + spot + "</small>" : "") + '</div><span class="pr-pct"><strong>' + shown(r, S.v) + '</strong><span class="pr-bar" aria-hidden="true"><i style="width:' + Math.max(1, chance(r)) + '%"></i></span></span></li>';
   const why = u => u[5] ? "In the NHL this season, " + num(u[5], "game", "games") : u[6] ? "Has stats, but no birth date" : "No stats this season in the leagues covered";
   const missing = u => "<li><strong>" + esc(u[0]) + "</strong><small>" + u[1] + ", drafted " + u[2] + ", #" + u[3] + " " + esc(u[4]) + "</small><small>" + why(u) + "</small></li>";
 
@@ -37,7 +40,7 @@
     nhl: p => p.nhl ? "In the NHL, " + num(p.nhl, "career game", "career games") : "In the NHL",
     ex: p => "Played " + num(p.nhl, "NHL game", "NHL games") + " before, so he’s no longer a prospect",
     age: () => "24 or older, and the ranking is for younger players",
-    old: p => "Newest stats are from " + p.own.season + (+p.own.season.slice(0, 4) === +S.d.season.slice(0, 4) - 1 ? (p.own.league === "AHL" ? ". Chances from last season’s AHL stats read too high in testing" : ". He wasn’t in the last ranking update") : ", too old to rate fairly"),
+    old: (p, season) => "Newest stats are from " + p.own.season + (+p.own.season.slice(0, 4) === +season.slice(0, 4) - 1 ? (p.own.league === "AHL" ? ". Players on last season’s AHL stats aren’t rated yet" : ". He wasn’t in the last ranking update") : ", too old to rate fairly"),
     eu: () => "Too few games in Europe to rate",
     bd: () => "No birth date, and the ranking needs his age",
     few: () => "Too few games to rate this season",
@@ -46,7 +49,7 @@
   const pstat = p => Array.isArray(p.draft) ? "d" : p.draft ? "n" : "u";
   const ptext = p => pstat(p) === "d" ? "Drafted " + p.draft[0] + ", #" + p.draft[1] + (p.draft[2] ? " " + p.draft[2] : "") : pstat(p) === "n" ? "First draft in " + p.draft : "Undrafted";
   const line = o => o ? (o.gp === 1 ? "1 GP" : o.gp + " GP") + (o.sa ? ", " + o.sa.toLocaleString("en-US") + " shots, ." + String(Math.round(1000 * o.sv / o.sa)).padStart(3, "0") : Number.isFinite(o.g) ? ", " + o.g + " G, " + o.a + " A" : "") : "";
-  const other = p => { const lg = p.own?.league || p.league; return "<li><div><strong>" + esc(p.name) + "</strong>" + (p.own && p.own.season !== S.d.season ? ' <span class="old-tag">Old stats: ' + esc(p.own.season) + "</span>" : "") + "<small>" + [p.pos, esc(lg === "NHL" && TEAMS[p.where] ? "NHL " + p.where : lg), p.age ? "age " + p.age : ""].filter(Boolean).join(", ") + (p.own ? " · " + line(p.own) : "") + "</small></div><small>" + (p.pr === "nhl" || p.pr === "ex" ? "" : '<i class="' + pstat(p) + '">' + esc(ptext(p)) + "</i> · ") + esc((WHY[p.pr] || WHY.none)(p)) + "</small></li>"; };
+  const other = p => { const lg = p.own?.league || p.league; return "<li><div><strong>" + esc(p.name) + "</strong>" + (p.own && p.own.season !== S.d.season ? ' <span class="old-tag">Old stats: ' + esc(p.own.season) + "</span>" : "") + "<small>" + [p.pos, esc(lg === "NHL" && TEAMS[p.where] ? "NHL " + p.where : lg), p.age ? "age " + p.age : ""].filter(Boolean).join(", ") + (p.own ? " · " + line(p.own) : "") + "</small></div><small>" + (p.pr === "nhl" || p.pr === "ex" ? "" : '<i class="' + pstat(p) + '">' + esc(ptext(p)) + "</i> · ") + esc((WHY[p.pr] || WHY.none)(p, S.d.season)) + "</small></li>"; };
   // Loaded after the ranking is on screen. Before the player list is published with its Prospects field, or signed out, the page falls back to the drafted players in the ranking file.
   async function loadRest(reload) {
     if ((S.rest && !reload) || S.busy || !window.nhlPlayerList) return;
@@ -83,10 +86,23 @@
     return true;
   }
 
+  let file = null;
+  const ranking = () => file ||= (async () => {
+    const r = await fetch(URL_, { cache: "no-cache" }); if (!r.ok) throw new Error(r.status + " " + r.statusText);
+    const d = await r.json(); d.rows.forEach(x => { x.key = fold(x[0]); }); return d;
+  })().catch(e => { file = null; throw e; });
+  // The one place a player's NHL chance comes from. Player Comparison asks here too, so a new way of working out the chance, for everyone or for
+  // one group, only has to change the ranking file. p is his line on the player list: { id, pr, draft, own, nhl }. Matched by id, or by pick in
+  // case he got his NHL id since. No rank means a reason and no number.
+  window.nhlChance = async p => {
+    const d = await ranking(), r = d.rows.find(x => x[14] === p.id) || (Array.isArray(p.draft) ? d.rows.find(x => Array.isArray(x[7]) && x[7][0] === p.draft[0] && x[7][1] === p.draft[1]) : null);
+    if (!r) return { why: (WHY[p.pr === "r" ? "late" : p.pr] || WHY.none)(p, d.season) };
+    return { text: shown(r), games: r[1] === "G" ? 50 : 100, note: caution(r) || (r[1] !== "G" && r[8] >= 50 ? "Chances this high ran a bit high: past skaters given 50% or more averaged 70%, and 62% made it." : "") };
+  };
+
   async function load() {
     if (S.d) return;
-    const r = await fetch(URL_, { cache: "no-cache" }); if (!r.ok) throw new Error(r.status + " " + r.statusText);
-    const d = await r.json(); d.rows.forEach(x => { x.key = fold(x[0]); });
+    const d = await ranking();
     S.order = [d.rows, d.rows.slice().sort((a, b) => a[9] - b[9])]; S.d = d;
     $("prLeague").length = 1; for (const l of ["AHL", "ECHL", "OHL", "WHL", "QMJHL", "USHL", "US program", "BCHL", "College"]) $("prLeague").add(new Option(l)); $("prLeague").value = S.lg;
     $("prTeam").length = 1; for (const t in TEAMS) $("prTeam").add(new Option(TEAMS[t], t)); $("prTeam").value = S.tm;
@@ -127,7 +143,7 @@
     $("prTeam").addEventListener("change", e => set("tm", e.target.value));
     $("prMore").addEventListener("click", () => { S.n += STEP; render(); });
     $("prRestMore").addEventListener("click", () => { S.m += STEP; render(); });
-    $("refreshBtn")?.addEventListener("click", () => { S.d = null; S.rest = null; S.failed = false; if ($("prospects").classList.contains("active")) render(); });
+    $("refreshBtn")?.addEventListener("click", () => { file = null; S.d = null; S.rest = null; S.failed = false; if ($("prospects").classList.contains("active")) render(); });
   }
   document.addEventListener("nhla:view", e => { if (e.detail === "prospects") { init(); render(); } });
   if ($("prospects")?.classList.contains("active")) { init(); render(); }

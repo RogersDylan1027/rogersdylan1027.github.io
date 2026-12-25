@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.9.9
+0.9.11
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -1082,3 +1082,23 @@ VERSION 0.9.9 CHANGES
   McKenzie, Domenick Fensore and Casey Bailey. Cameron Hughes leaves the 2014 class, because his first draft was 2015.
 - Jost was 27th in the program's 2016 order and made it, so the program's average goes from 11.3 to 11.4. Teams stay at 14.2.
 - No other tab, forecast or database change.
+
+Version 0.9.11: One NHL chance per player
+
+Player Comparison shows the same NHL chance as Prospects, in place of an older one of its own.
+
+VERSION 0.9.11 CHANGES
+======================
+- The two tabs could show very different chances for one player: Braeden Cootes was 91% on Prospects and 18% on Player Comparison. The old
+  one didn't use draft status, and in his case it used last season's junior stats.
+- Now both show the Prospects chance. On 12,543 past players, 2016-17 to 2021-22, it was more accurate in 6 of 6 seasons (error .0400 against
+  .0462, lower is better). Where the two were 30 or more points apart, Prospects was closer.
+- It still reads high at the top, and a player given 50% or more says so.
+- Ranked goalies and ranked players with no comparison show their chance too.
+- Players who aren't ranked show the reason, the same one as on Prospects, and no number.
+- NHL players keep "Before his NHL career" as it was: a look back at what an older method said then, not a chance now.
+- "Last season's AHL stats" now says those players aren't rated yet. It said their chances read too high, but that test had left out players
+  who were in the NHL by then, and a new one is under way.
+- The chance comes from one place, the ranking file, so any later correction shows on both tabs by itself.
+- No rank, chance on Prospects or comparison changed. No other tab, forecast or database change.
+- 0.9.10 is the Roster Simulation update, which waits for approval.

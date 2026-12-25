@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const VERSION = "0.9.9";
+  const VERSION = "0.9.11";
   const HISTORY_URL = "/All%20Results.json";
   const TODAY_URL = "/Game%20Results.json";
   const PICKS_STORAGE_KEY = "nhlAnalyticsModelPicks:v1";
@@ -1232,7 +1232,11 @@
         status.textContent = "No comparison is stored for this player.";
         return;
       }
-      target.innerHTML = comparisonView({ ...row.data, ...row.data.list, name: row.name });
+      const own = row.data.list || {};
+      // His NHL chance comes from the Prospects ranking, never from this table's older one, so both tabs say the same.
+      const chance = await (window.nhlChance ? window.nhlChance({ id, pr: own.pr, draft: own.draft, own: own.own, nhl: own.nhlGp || 0 }) : Promise.reject()).catch(() => ({ failed: true }));
+      if (seq !== compareSeq) return;
+      target.innerHTML = comparisonView({ ...row.data, ...own, name: row.name, chance });
       status.textContent = (row.data.why ? "Showing " + row.name + "’s own stats." : "Showing comparison for " + row.name + ".");
     } catch (_) {
       if (seq === compareSeq) status.textContent = "This comparison could not be loaded.";
@@ -1291,16 +1295,24 @@
     if (!Array.isArray(p.college) || !p.college.length) return "";
     return comparisonSection("His college seasons", p.current && !/College/.test(p.current.label || "") ? "Shown, not used in the comparison" : "", '<div class="compare-list">' + p.college.map(c => '<div class="compare-row"><div class="compare-sim">' + esc(c[0]) + '</div><div><div class="compare-who">' + esc(c[1] || "College") + '</div><div class="compare-stats">' + (c.length > 2 ? esc(lineText({ gp: c[2], g: c[3], a: c[4] })) : "No stats we can use") + "</div></div></div>").join("") + "</div>");
   }
-  function prospectBlock(block, heading, old, college) {
+  // Ranked on Prospects: that chance. Not ranked: the reason, and no number. NHL players and people with no comparison only get this if they're ranked.
+  function chancePanel(p) {
+    const c = p.chance || {}, title = "Chance of making the NHL";
+    if (c.text) return comparisonSection(title, "Same as on Prospects", '<div class="stat-strip"><div class="stat"><label>' + c.games + ' or more NHL games</label><strong>' + esc(c.text) + '</strong></div></div><span class="stat-foot">In the next five seasons</span>' + (c.note ? '<p class="compare-line">' + esc(c.note) + '</p>' : ""));
+    if (c.failed && p.pr === "r") return comparisonSection(title, "", '<p class="compare-line">His chance could not load. It’s on the Prospects tab.</p>');
+    return p.kind === "prospect" && !p.why && c.why ? comparisonSection(title, "", '<p class="compare-line">Not shown, because he isn’t ranked on Prospects. ' + esc(c.why) + '.</p>') : "";
+  }
+  // The chance inside a block is shown only when looking back at an NHL player: it's what an older method said then, and he has no chance of his own now.
+  function prospectBlock(block, heading, old, college, then) {
     if (!block || typeof block !== "object") return "";
     const jump = block.jumpNow || {}, exp = block.expected || {};
-    const chance = comparisonNumber(exp.nhlChance);
+    const chance = then ? comparisonNumber(exp.nhlChance) : NaN;
     return (heading ? '<section class="panel compare-head"><h3>' + esc(heading) + '</h3>' + (block.summary ? '<p>' + esc(block.summary) + '</p>' : '') + '</section>' : '') +
       comparisonSection(old ? "If he had jumped to the NHL after " + old : "If he jumped to the NHL now", jump.tablesOnly ? "Translation tables alone: " + statLine(jump.tablesOnly) : "", jump.line ? collegeNote(college, "now") + statStrip(jump.line) : "") +
       comparisonSection("Most similar NHL players at that stage", "", jump.comps ? collegeNote(college, "similar") + compRows(jump.comps) : "") +
       comparisonSection("Ways to build him from NHL players", "", jump.blends ? blendRows(jump.blends) : "") +
       (old && !block.expected ? comparisonSection("What he’ll become", "", '<p class="compare-line">Not shown. His stats are too old to look ahead from.</p>') : "") +
-      comparisonSection("Expected to become", Number.isFinite(chance) ? "Chance of 100+ NHL games in the next 5 seasons: " + (chance * 100).toFixed(0) + "%" : (exp.nhlChanceNote || ""), exp.line ? collegeNote(college, "later") + (exp.ages ? '<p class="compare-caption">At ages ' + esc(exp.ages) + ', if he plays in the NHL</p>' : '') + statStrip(exp.line) : "") +
+      comparisonSection("Expected to become", Number.isFinite(chance) ? "Chance of 100+ NHL games in the next 5 seasons: " + (chance * 100).toFixed(0) + "%" : then ? (exp.nhlChanceNote || "") : "", exp.line ? collegeNote(college, "later") + (exp.ages ? '<p class="compare-caption">At ages ' + esc(exp.ages) + ', if he plays in the NHL</p>' : '') + statStrip(exp.line) : "") +
       comparisonSection("NHL players with the most similar line at those ages", "", exp.comps ? compRows(exp.comps) : "") +
       comparisonSection("Ways to build that line", "", blendRows(exp.blends)) +
       comparisonSection("Prospects who looked most like him at his age", "And what came next", exp.similarProspects ? compRows(exp.similarProspects) : "");
@@ -1310,15 +1322,15 @@
   const draftText = d => Array.isArray(d) ? "drafted " + d[0] + ", #" + d[1] + (d[2] ? " " + d[2] : "") : d ? "first draft in " + d : "";
   function comparisonView(p) {
     const head = '<section class="panel compare-head"><div class="panel-head"><div><h3>' + esc(p.name) + oldTag(p) + '</h3><p>' + esc([p.pos, Number.isFinite(comparisonNumber(p.age)) ? "age " + comparisonNumber(p.age) : "", p.current?.label, draftText(p.draft)].filter(Boolean).join(" · ")) + '</p></div>' + (p.scoring ? '<span class="panel-note">Lines in ' + esc(p.scoring) + ' scoring</span>' : '') + '</div>' + (p.why ? "" : statStrip(p.current?.line) + newerLine(p)) + (isCollege(p) && p.old && !p.prospect?.jumpNow?.line ? collegeNote(true, "old").replace("OLD", esc(p.old)) : "") + '</section>';
-    if (p.why) return '<div class="compare-player">' + head + noComparison(p) + collegeYears(p) + '</div>';
-    if (p.kind === "prospect") return '<div class="compare-player">' + head + prospectBlock(p.prospect, "", p.old, isCollege(p)) + collegeYears(p) + '</div>';
+    if (p.why) return '<div class="compare-player">' + head + chancePanel(p) + noComparison(p) + collegeYears(p) + '</div>';
+    if (p.kind === "prospect") return '<div class="compare-player">' + head + chancePanel(p) + prospectBlock(p.prospect, "", p.old, isCollege(p)) + collegeYears(p) + '</div>';
     const nhl = p.nhl || {};
     const body = comparisonSection("His own NHL seasons", "Most similar first", compRows(nhl.ownSeasons)) +
       comparisonSection("Most similar other NHL players in history", "Each as a whole player, active careers included", compRows(nhl.comps)) +
       comparisonSection("Ways to build him from other players", "Each way uses players the earlier ways don't", blendRows(nhl.blends)) +
       comparisonSection("Expected next season", "", nhl.expectedNext ? statStrip(nhl.expectedNext) : "");
-    const look = p.lookBack ? prospectBlock(p.lookBack, p.lookBack.label || "Before his NHL career") : "";
-    return '<div class="compare-player">' + head + body + look + collegeYears(p) + '</div>';
+    const look = p.lookBack ? prospectBlock(p.lookBack, p.lookBack.label || "Before his NHL career", "", false, !p.chance?.text) : "";
+    return '<div class="compare-player">' + head + chancePanel(p) + body + look + collegeYears(p) + '</div>';
   }
 
 
