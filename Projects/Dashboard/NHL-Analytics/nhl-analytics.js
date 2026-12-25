@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const VERSION = "0.9.4";
+  const VERSION = "0.9.7";
   const HISTORY_URL = "/All%20Results.json";
   const TODAY_URL = "/Game%20Results.json";
   const PICKS_STORAGE_KEY = "nhlAnalyticsModelPicks:v1";
@@ -1097,30 +1097,54 @@
   let compareSeq = 0, compareTimer, compareOpened = false;
   const compareSearchValue = value => String(value).normalize("NFD").replace(/[\u0300-\u036f]/g, "")
     .toLowerCase().replace(/[^a-z0-9 .'-]/g, " ").replace(/\s+/g, " ").trim().slice(0, 40);
-  // The light name list (no comparison data) is read once per visit, a page of 1,000 rows at a time,
+  // The light list of everyone (names, team, league) is read once per visit, pages of 1,000 rows, four at a time,
   // then every keystroke filters it on the phone, so each matching player can be picked from the first letter.
-  const COMPARE_PAGE = 1000, COMPARE_CHUNK = 100;
-  let compareListPromise = null, compareShown = [], compareRendered = 0, compareClient = null;
+  const COMPARE_PAGE = 1000, COMPARE_CHUNK = 100, COMPARE_AT_ONCE = 4, COMPARE_SHORT = 900;
+  let compareListPromise = null, compareShortPromise = null, compareShown = [], compareRendered = 0, compareClient = null, compareShortSeen = false;
   async function loadComparisonList(client) {
     const rows = [];
-    for (let from = 0; from < 100000; from += COMPARE_PAGE) {
-      const { data, error } = await client.from("nhl_player_comparisons").select("player_id,name,pos,team,league")
+    const read = async from => {
+      const { data, error } = await client.from("nhl_player_comparisons").select("player_id,name,pos,age,team,league")
         .order("name").order("player_id").range(from, from + COMPARE_PAGE - 1);
       if (error) throw error;
-      const page = Array.isArray(data) ? data : [];
-      rows.push(...page);
-      if (page.length < COMPARE_PAGE) break;
+      return Array.isArray(data) ? data : [];
+    };
+    for (let from = 0; from < 100000; from += COMPARE_PAGE * COMPARE_AT_ONCE) {
+      const pages = await Promise.all(Array.from({ length: COMPARE_AT_ONCE }, (_, i) => read(from + i * COMPARE_PAGE)));
+      pages.forEach(page => rows.push(...page));
+      if (pages.some(page => page.length < COMPARE_PAGE)) break;
     }
     return rows.map(p => {
       const name = String(p.name || ""), n = compareSearchValue(name);
-      return { id: p.player_id, name, pos: p.pos || "", where: p.team || p.league || "", n, words: n.split(/[ .'-]+/).filter(Boolean),
+      return { id: p.player_id, name, pos: p.pos || "", age: p.age, league: p.league || "", where: p.team || p.league || "", n, words: n.split(/[ .'-]+/).filter(Boolean),
         place: compareSearchValue([p.team, p.league].filter(Boolean).join(" ")) };
     });
   }
   function comparisonList(client, reload) {
-    if (reload || !compareListPromise) compareListPromise = loadComparisonList(client).catch(err => { compareListPromise = null; throw err; });
+    if (reload || !compareListPromise) { compareShortPromise = null; compareShortSeen = false; compareListPromise = loadComparisonList(client).catch(err => { compareListPromise = null; throw err; }); }
     return compareListPromise;
   }
+  // Each player's own newest stats, pick and place on Prospects, added to the same list. Read by stretches of names, not by row number:
+  // the database would otherwise open every earlier row again for each page.
+  function comparisonShort(client, reload) {
+    const listed = comparisonList(client, reload);
+    return compareShortPromise ||= (async () => {
+      const list = await listed, by = new Map(list.map(p => [p.id, p])), parts = [];
+      for (let i = 0; i < list.length; i += COMPARE_SHORT) parts.push([list[i].name, list[Math.min(i + COMPARE_SHORT, list.length) - 1].name]);
+      const read = async ([from, to]) => {
+        const { data, error } = await client.from("nhl_player_comparisons").select("player_id,list:data->list").gte("name", from).lte("name", to).order("name").order("player_id").limit(COMPARE_PAGE);
+        if (error) throw error;
+        (data || []).forEach(r => { const p = by.get(r.player_id), x = r.list; if (p && x) Object.assign(p, { own: x.own || null, draft: x.draft ?? null, pr: x.pr || "", old: x.old || "", nhl: x.nhlGp || 0 }); });
+      };
+      for (let i = 0; i < parts.length; i += COMPARE_AT_ONCE) await Promise.all(parts.slice(i, i + COMPARE_AT_ONCE).map(read));
+      return list;
+    })().catch(err => { compareShortPromise = null; throw err; });
+  }
+  // For the Prospects tab, so both tabs always hold the same people: everyone on the player list, or an error when the dashboard sign-in isn't ready.
+  window.nhlPlayerList = async reload => {
+    const client = dashboardSupabaseClient(); if (!client) throw new Error("not ready");
+    return comparisonShort(client, reload === true);
+  };
   // Order: whole name starts with the text, then a first or last name starts with it, then the name contains it,
   // then team or league matches. Each group keeps the list's A to Z order.
   function rankComparisonMatches(list, q) {
@@ -1142,7 +1166,7 @@
       button.type = "button";
       button.className = "compare-pick";
       who.textContent = player.name;
-      meta.textContent = [player.where, player.pos].filter(Boolean).join(" · ");
+      meta.textContent = [player.where, player.pos, player.old ? "stats " + player.old : ""].filter(Boolean).join(" · ");
       button.append(who, meta);
       button.addEventListener("click", () => loadPlayerComparison(compareClient, player.id));
       frag.append(button);
@@ -1173,6 +1197,8 @@
       const list = await comparisonList(client, reload === true);
       if (seq !== compareSeq) return;
       compareClient = client;
+      // The old-stats seasons beside the names come a moment later: draw the matches again once, when they arrive.
+      if (!compareShortSeen) { compareShortSeen = true; comparisonShort(client).then(() => { if (matches.childElementCount && !$("compareResult").childElementCount) searchPlayerComparisons(); }).catch(() => {}); }
       const none = !list.length;
       input.disabled = none;
       compareShown = []; compareRendered = 0;
@@ -1187,7 +1213,7 @@
       compareShown = rankComparisonMatches(list, q);
       status.textContent = compareShown.length
         ? compareShown.length.toLocaleString() + (compareShown.length === 1 ? " matching player." : " matching players.")
-        : "No published comparison matches that name.";
+        : "Nobody on the player list matches that name.";
       renderMoreComparisonMatches();
     } catch (_) {
       if (seq === compareSeq) status.textContent = "Comparisons unavailable. Check your dashboard sign-in or try again.";
@@ -1206,8 +1232,8 @@
         status.textContent = "No comparison is stored for this player.";
         return;
       }
-      target.innerHTML = comparisonView({ ...row.data, name: row.name });
-      status.textContent = "Showing comparison for " + row.name + ".";
+      target.innerHTML = comparisonView({ ...row.data, ...row.data.list, name: row.name });
+      status.textContent = (row.data.why ? "Showing " + row.name + "’s own stats." : "Showing comparison for " + row.name + ".");
     } catch (_) {
       if (seq === compareSeq) status.textContent = "This comparison could not be loaded.";
     }
@@ -1245,29 +1271,45 @@
     return '<div class="compare-list">' + blends.map(b => '<div class="compare-row"><div class="compare-sim">' + esc(simPct(b.similarity)) + '</div><div class="compare-blend"><strong>' + esc(b.label || "Blend") + ':</strong> ' + esc((Array.isArray(b.parts) ? b.parts : []).map(x => Math.round((comparisonNumber(x.share) || 0) * 100) + "% " + (x.name || "?") + (x.years ? " (" + x.years + ")" : "")).join(" + ")) + '</div></div>').join("") + '</div>';
   }
   function comparisonSection(title, note, body) { return body ? '<section class="panel compare-section"><div class="panel-head"><h3>' + esc(title) + '</h3>' + (note ? '<span class="panel-note">' + esc(note) + '</span>' : '') + '</div>' + body + '</section>' : ''; }
-  function prospectBlock(block, heading) {
+  // The one player list's extra fields: old stats label, why there's no comparison, his own line, his college seasons.
+  const oldTag = p => p.old ? ' <span class="old-tag">Old stats: ' + esc(p.old) + "</span>" : "";
+  const lineText = x => (x.gp === 1 ? "1 game" : x.gp + " games") + (x.sa ? ", " + Number(x.sa).toLocaleString() + " shots faced, ." + String(Math.round(1000 * x.sv / x.sa)).padStart(3, "0") : Number.isFinite(x.g) ? ", " + x.g + " G, " + x.a + " A" : "");
+  function noComparison(p) {
+    if (!p.why) return "";
+    return '<section class="panel compare-section"><div class="panel-head"><h3>No comparison</h3></div><p>' + esc(p.why) + "</p>" + (p.own ? '<p class="compare-line"><strong>' + esc(p.own.league + " " + p.own.season) + ":</strong> " + esc(lineText(p.own)) + "</p>" : "") + "</section>";
+  }
+  function collegeYears(p) {
+    if (!Array.isArray(p.college) || !p.college.length) return "";
+    return comparisonSection("His college seasons", p.current && !/College/.test(p.current.label || "") ? "Shown, not used in the comparison" : "", '<div class="compare-list">' + p.college.map(c => '<div class="compare-row"><div class="compare-sim">' + esc(c[0]) + '</div><div><div class="compare-who">' + esc(c[1] || "College") + '</div><div class="compare-stats">' + (c.length > 2 ? esc(lineText({ gp: c[2], g: c[3], a: c[4] })) : "No stats we can use") + "</div></div></div>").join("") + "</div>");
+  }
+  function prospectBlock(block, heading, old) {
     if (!block || typeof block !== "object") return "";
     const jump = block.jumpNow || {}, exp = block.expected || {};
     const chance = comparisonNumber(exp.nhlChance);
     return (heading ? '<section class="panel compare-head"><h3>' + esc(heading) + '</h3>' + (block.summary ? '<p>' + esc(block.summary) + '</p>' : '') + '</section>' : '') +
-      comparisonSection("If he jumped to the NHL now", jump.tablesOnly ? "Translation tables alone: " + statLine(jump.tablesOnly) : "", statStrip(jump.line)) +
+      comparisonSection(old ? "If he had jumped to the NHL after " + old : "If he jumped to the NHL now", jump.tablesOnly ? "Translation tables alone: " + statLine(jump.tablesOnly) : "", statStrip(jump.line)) +
       comparisonSection("Most similar NHL players at that stage", "", compRows(jump.comps)) +
       comparisonSection("Ways to build him from NHL players", "", blendRows(jump.blends)) +
+      (old && !block.expected ? comparisonSection("What he’ll become", "", '<p class="compare-line">Not shown. His stats are too old to look ahead from.</p>') : "") +
       comparisonSection("Expected to become", Number.isFinite(chance) ? "Chance of 100+ NHL games in the next 5 seasons: " + (chance * 100).toFixed(0) + "%" : (exp.nhlChanceNote || ""), exp.line ? (exp.ages ? '<p class="compare-caption">At ages ' + esc(exp.ages) + ', if he plays in the NHL</p>' : '') + statStrip(exp.line) : "") +
       comparisonSection("NHL players with the most similar line at those ages", "", exp.comps ? compRows(exp.comps) : "") +
       comparisonSection("Ways to build that line", "", blendRows(exp.blends)) +
       comparisonSection("Prospects who looked most like him at his age", "And what came next", exp.similarProspects ? compRows(exp.similarProspects) : "");
   }
+  // Compared on an older season than his newest stats (a player now in the BCHL, say): his newest line is shown too.
+  const newerLine = p => p.old && p.own && p.own.season !== p.old ? '<p class="compare-line"><strong>Newest stats, ' + esc(p.own.league + " " + p.own.season) + ":</strong> " + esc(lineText(p.own)) + ". Not used, because we can’t compare them fairly yet.</p>" : "";
+  const draftText = d => Array.isArray(d) ? "drafted " + d[0] + ", #" + d[1] + (d[2] ? " " + d[2] : "") : d ? "first draft in " + d : "";
   function comparisonView(p) {
-    const head = '<section class="panel compare-head"><div class="panel-head"><div><h3>' + esc(p.name) + '</h3><p>' + esc([p.pos, Number.isFinite(comparisonNumber(p.age)) ? "age " + comparisonNumber(p.age) : "", p.current?.label].filter(Boolean).join(" · ")) + '</p></div>' + (p.scoring ? '<span class="panel-note">Lines in ' + esc(p.scoring) + ' scoring</span>' : '') + '</div>' + statStrip(p.current?.line) + '</section>';
-    if (p.kind === "prospect") return '<div class="compare-player">' + head + prospectBlock(p.prospect, "") + '</div>';
+    const head = '<section class="panel compare-head"><div class="panel-head"><div><h3>' + esc(p.name) + oldTag(p) + '</h3><p>' + esc([p.pos, Number.isFinite(comparisonNumber(p.age)) ? "age " + comparisonNumber(p.age) : "", p.current?.label, draftText(p.draft)].filter(Boolean).join(" · ")) + '</p></div>' + (p.scoring ? '<span class="panel-note">Lines in ' + esc(p.scoring) + ' scoring</span>' : '') + '</div>' + (p.why ? "" : statStrip(p.current?.line) + newerLine(p)) + '</section>';
+    if (p.why) return '<div class="compare-player">' + head + noComparison(p) + collegeYears(p) + '</div>';
+    if (p.kind === "prospect") return '<div class="compare-player">' + head + prospectBlock(p.prospect, "", p.old) + collegeYears(p) + '</div>';
     const nhl = p.nhl || {};
     const body = comparisonSection("His own NHL seasons", "Most similar first", compRows(nhl.ownSeasons)) +
       comparisonSection("Most similar other NHL players in history", "Each as a whole player, active careers included", compRows(nhl.comps)) +
       comparisonSection("Ways to build him from other players", "Each way uses players the earlier ways don't", blendRows(nhl.blends)) +
       comparisonSection("Expected next season", "", nhl.expectedNext ? statStrip(nhl.expectedNext) : "");
     const look = p.lookBack ? prospectBlock(p.lookBack, p.lookBack.label || "Before his NHL career") : "";
-    return '<div class="compare-player">' + head + body + look + '</div>';
+    return '<div class="compare-player">' + head + body + look + collegeYears(p) + '</div>';
   }
 
 
