@@ -957,15 +957,21 @@ VERSION 0.9.1 CHANGES
   hide them on Prospects. Nobody has old stats today, so neither shows.
 - No other tab, forecast or database change.
 
-Version 0.9.2: Prospects by team
+Version 0.9.2: Prospects by team and draft year
 
-A team filter on the Prospects tab.
+Two new menus on the Prospects tab.
 
 VERSION 0.9.2 CHANGES
 =====================
 - New team menu on Prospects, 32 teams by full name. It goes by the team that drafted each player and works with the drafted, position,
-  league, name and old stats filters. Each player keeps his overall rank and also shows his place within the team.
+  league, name and old stats filters. Each player keeps his rank and also shows his place within the team.
 - Arizona's picks count under Utah. A traded player stays under the team that drafted him, and the page says so.
 - Undrafted players have no team, so they're left out when a team is picked. The page says that too.
 - With a team picked, its picks since 2021 that can't be ranked are listed with the reason, newest first.
-- No data file, rank, chance, other tab, forecast or database changed.
+- New draft year menu. A year shows everyone eligible by that draft: drafted, passed over, and first eligible that year or before. It opens
+  on the latest draft, 2026. Skaters and goalies follow the same rule.
+- Later years come from the data: a year needs 100 rated players first eligible then, and can be at most two drafts ahead, the furthest
+  past seasons can check. Today that gives 2027 and 2028.
+- A player's rank is now his place among players eligible by the chosen draft. The team, position and league menus don't change it.
+- Searching a name also finds players from a later draft and says which year to pick.
+- No data file, chance, order between players, other tab, forecast or database changed.
