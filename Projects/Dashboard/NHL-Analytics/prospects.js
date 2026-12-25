@@ -5,7 +5,7 @@
 // the same people. They get their own stats and a reason, never a rank, and nobody in the ranking moves because of them.
 (() => {
   "use strict";
-  const URL_ = "./data/prospects/index.json?v=0.9.7", STEP = 50;
+  const URL_ = "./data/prospects/index.json?v=0.9.8", STEP = 50;
   // A draft year after the latest one is offered only with ENOUGH players first eligible that year, and at most AHEAD drafts out:
   // the furthest that past seasons can check. The page opens on the latest draft.
   const ENOUGH = 100, AHEAD = 2;
@@ -19,7 +19,7 @@
   const MOVED = { ARI: "UTA" }, TEAMS = { ANA: "Anaheim Ducks", BOS: "Boston Bruins", BUF: "Buffalo Sabres", CGY: "Calgary Flames", CAR: "Carolina Hurricanes", CHI: "Chicago Blackhawks", COL: "Colorado Avalanche", CBJ: "Columbus Blue Jackets", DAL: "Dallas Stars", DET: "Detroit Red Wings", EDM: "Edmonton Oilers", FLA: "Florida Panthers", LAK: "Los Angeles Kings", MIN: "Minnesota Wild", MTL: "Montréal Canadiens", NSH: "Nashville Predators", NJD: "New Jersey Devils", NYI: "New York Islanders", NYR: "New York Rangers", OTT: "Ottawa Senators", PHI: "Philadelphia Flyers", PIT: "Pittsburgh Penguins", SJS: "San Jose Sharks", SEA: "Seattle Kraken", STL: "St. Louis Blues", TBL: "Tampa Bay Lightning", TOR: "Toronto Maple Leafs", UTA: "Utah Mammoth", VAN: "Vancouver Canucks", VGK: "Vegas Golden Knights", WSH: "Washington Capitals", WPG: "Winnipeg Jets" };
   const team = t => MOVED[t] || t, teamOf = r => Array.isArray(r[7]) ? team(r[7][2]) : "";
   const nth = n => n + (n % 100 > 10 && n % 100 < 14 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
-  // A player: [name, position, league, age, GP, G, A, status, chance, stats-only rank, stats-only chance, NHL games, old seasons, 1 if his chance is held at 80%, player list id]; his place in the list is his rank when every year is in.
+  // A player: [name, position, league, age, GP, G, A, status, chance, stats-only rank, stats-only chance, NHL games, old seasons, 1 if his chance is held at a top figure (80% college, 90% last season's junior stats), 2 if it is an estimate and 3 if a rough one (Europe), 4 if he was passed over and is on last season’s stats, player list id, 1 if his age is estimated from his draft year]; his place in the list is his rank when every year is in.
   // A goalie has shots faced and save percentage (932 is .932) in place of G and A. Old seasons: "" when his newest season is this one, else like "2025-26" or "2022-24".
   // Status: [year, pick, team] if drafted, 0 if passed over, or the year of his first draft.
   const kind = r => Array.isArray(r[7]) ? "d" : r[7] ? "n" : "u";
@@ -28,7 +28,7 @@
   const chance = r => S.v ? r[10] : r[8];
   // Eligible by the chosen draft: drafted, passed over, or first eligible that year or before.
   const by = (r, y) => kind(r) !== "n" || r[7] <= y;
-  const row = (r, place, spot) => '<li><b>' + place + "</b><div><strong>" + esc(r[0]) + "</strong>" + (r[12] ? ' <span class="old-tag">Old stats: ' + esc(r[12]) + "</span>" : "") + "<small>" + r[1] + ", " + esc(r[2]) + ", age " + r[3] + " · " + r[4] + " GP, " + (r[1] === "G" ? r[5].toLocaleString("en-US") + " shots, ." + String(r[6]).padStart(3, "0") : r[5] + " G, " + r[6] + " A") + "</small><small><i class=\"" + kind(r) + '">' + esc(status(r)) + "</i>" + (r[11] ? " " + num(r[11], "NHL game", "NHL games") : "") + (r[4] < (r[1] === "G" ? 10 : 15) ? " <em>Few games</em>" : "") + "</small>" + (r[13] && !S.v ? "<small>Shown as 80% or more. Too few past players like him to say how much more.</small>" : "") + (spot ? '<small class="pr-spot">' + spot + "</small>" : "") + '</div><span class="pr-pct"><strong>' + pct(chance(r)) + (r[13] && !S.v ? "+" : "") + '</strong><span class="pr-bar" aria-hidden="true"><i style="width:' + Math.max(1, chance(r)) + '%"></i></span></span></li>';
+  const row = (r, place, spot) => '<li><b>' + place + "</b><div><strong>" + esc(r[0]) + "</strong>" + (r[12] ? ' <span class="old-tag">Old stats: ' + esc(r[12]) + "</span>" : "") + "<small>" + r[1] + ", " + esc(r[2]) + ", age " + (r[15] ? "about " : "") + r[3] + " · " + r[4] + " GP, " + (r[1] === "G" ? r[5].toLocaleString("en-US") + " shots, ." + String(r[6]).padStart(3, "0") : r[5] + " G, " + r[6] + " A") + "</small><small><i class=\"" + kind(r) + '">' + esc(status(r)) + "</i>" + (r[11] ? " " + num(r[11], "NHL game", "NHL games") : "") + (r[4] < (r[1] === "G" ? 10 : 15) ? " <em>Few games</em>" : "") + "</small>" + (r[13] === 1 && !S.v ? "<small>Shown as " + pct(chance(r)) + " or more. Too few past players like him to say how much more.</small>" : r[13] === 4 ? "<small>Passed over and on last season’s stats. Chances like his read about twice too high in testing.</small>" : r[13] > 1 ? "<small>" + (r[13] === 3 ? "Rough estimate" : "Estimate") + " from his " + esc(r[2]) + " stats. His chance can’t be checked, and could be half or double.</small>" : "") + (spot ? '<small class="pr-spot">' + spot + "</small>" : "") + '</div><span class="pr-pct"><strong>' + (r[13] === 2 || r[13] === 3 ? "Est." : pct(chance(r)) + (r[13] === 1 && !S.v ? "+" : "")) + '</strong><span class="pr-bar" aria-hidden="true"><i style="width:' + Math.max(1, chance(r)) + '%"></i></span></span></li>';
   const why = u => u[5] ? "In the NHL this season, " + num(u[5], "game", "games") : u[6] ? "Has stats, but no birth date" : "No stats this season in the leagues covered";
   const missing = u => "<li><strong>" + esc(u[0]) + "</strong><small>" + u[1] + ", drafted " + u[2] + ", #" + u[3] + " " + esc(u[4]) + "</small><small>" + why(u) + "</small></li>";
 
@@ -37,8 +37,8 @@
     nhl: p => p.nhl ? "In the NHL, " + num(p.nhl, "career game", "career games") : "In the NHL",
     ex: p => "Played " + num(p.nhl, "NHL game", "NHL games") + " before, so he’s no longer a prospect",
     age: () => "24 or older, and the ranking is for younger players",
-    old: p => "Newest stats are from " + p.own.season + (+p.own.season.slice(0, 4) === +S.d.season.slice(0, 4) - 1 ? ". He isn’t in the ranking yet" : ", too old to rate fairly"),
-    eu: () => "Can’t be ranked fairly: our data only has the Europeans NHL teams picked or signed",
+    old: p => "Newest stats are from " + p.own.season + (+p.own.season.slice(0, 4) === +S.d.season.slice(0, 4) - 1 ? (p.own.league === "AHL" ? ". Chances from last season’s AHL stats read too high in testing" : ". He wasn’t in the last ranking update") : ", too old to rate fairly"),
+    eu: () => "Too few games in Europe to rate",
     bd: () => "No birth date, and the ranking needs his age",
     few: () => "Too few games to rate this season",
     late: () => "Wasn’t in the last ranking update",
@@ -68,10 +68,10 @@
     const c = {}; S.rest.forEach(p => { c[p.pr] = (c[p.pr] || 0) + 1; }); const n = k => (c[k] || 0).toLocaleString("en-US"), last = S.years[S.years.length - 1], far = S.d.rows.filter(r => r[7] > last).length;
     $("prGaps").innerHTML = "<li><strong>Everyone is on the page:</strong> " + S.d.rows.length.toLocaleString("en-US") + " ranked and " + S.rest.length.toLocaleString("en-US") + " below the ranking, the same people as Player Comparison.</li>" +
       "<li><strong>In the NHL, or played there before:</strong> " + n("nhl") + " and " + n("ex") + ". The ranking is a chance of making the NHL, so they’re outside it.</li><li><strong>24 or older:</strong> " + n("age") + ".</li>" +
-      "<li><strong>Stats too old to rate:</strong> " + n("old") + ". They’re college players last seen in 2024-25, and players whose last season in a league we cover was a year or more ago.</li><li><strong>Europe:</strong> " + n("eu") + ". Our data only has the Europeans NHL teams picked or signed, so a rank wouldn’t be fair.</li>" +
+      "<li><strong>Stats too old to rate:</strong> " + n("old") + ". They’re college players last seen in 2024-25, and players whose last season in a league we cover was a year or more ago.</li><li><strong>Europe:</strong> " + n("eu") + " without a rank. " + (S.d.estimates || 0) + " are in the ranking as estimates, on 10 or more games in a European league this season or last. Most Europeans have no stats in our data.</li>" +
       "<li><strong>No stats:</strong> " + n("none") + ". <strong>No birth date:</strong> " + n("bd") + ". <strong>Too few games:</strong> " + n("few") + ". <strong>Waiting for the next ranking update:</strong> " + n("late") + ".</li>" +
       "<li><strong>Later drafts:</strong> " + (far ? num(far, "player", "players") + " past " + last + " can’t be picked yet. " : "") + "A draft year is offered once " + ENOUGH + " players first eligible that year are rated, and at most two drafts ahead, the furthest that past seasons can check.</li>" +
-      "<li><strong>Old stats in the ranking:</strong> " + S.d.old + ", all college skaters on last season’s stats. The tag by the name says which season.</li>";
+      "<li><strong>Old stats in the ranking:</strong> " + S.d.old + ", on last season’s stats: college skaters, and players who haven’t played in a league we cover this season. The tag by the name says which season."+(S.d.ages ? " " + S.d.ages + " ages are estimated from the draft year, and say “about”." : "") + "</li>";
   }
   function renderRest(q) {
     const on = !!S.rest; $("prRest").classList.toggle("hidden", !on); if (!on) return false;

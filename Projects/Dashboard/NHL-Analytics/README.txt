@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.9.7
+0.9.8
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -1040,3 +1040,27 @@ VERSION 0.9.7 CHANGES
   those tables cite Elite Prospects.
 - Until the new table is published, both tabs work as in 0.9.4.
 - Versions 0.9.5 and 0.9.6 are other changes that wait for approval. No database change.
+
+Version 0.9.8: 1,023 more players in the Prospects ranking
+
+Players on last season's stats, drafted and undrafted, three Europeans and two more college picks join the ranking.
+
+VERSION 0.9.8 CHANGES
+=====================
+- Prospects tab: 992 players whose newest stats are from last season, like Caleb Malhotra and Carson Carels: 110 drafted, 859 passed over and 23 not eligible
+  yet. Each has an old stats tag. Likely, not proven: with such players in past lists the top 200 held 1,141 who made the NHL, against 1,126 without them. None
+  shows more than "90%+".
+- For players passed over in the draft the order is likely and the chance isn't proven: 27.6 said, 14 made it. Each says that chances like his read about twice too high.
+- Many of the 992 have probably moved to US college, which Canadian juniors couldn't do before 2025-26, so past players are a weaker guide for them.
+- 20 drafted AHL players who were left out because their birth date was missing. 13 ages are estimated from the draft year and say "about".
+- Chase Reid, Ethan Belchetz, Tommy Bleyl, Jack Hextall, Mason West and Brady Peddle are rated on this season's college stats at Michigan State, the one team we have.
+- Alexander Command, Gleb Pugachyov and Stanislav Svozil are ranked on their European stats. A point in each league counts for what it's worth in the NHL,
+  learned from everyone who changed leagues. The order is likely: among Europeans who reached the NHL it scored .717, against .592 for raw points and .739 for
+  the leagues already ranked (.5 is a coin flip, 1 is perfect). The chance could be half or double, so the page shows "Est." and no number.
+- Ilia Morozov and Adam Valentini, 2026 college picks, join the college skaters. Their team pages weren't saved, so they were missed before.
+- Last season's AHL stats aren't used: their chances read high in the test. Players in the NHL with no other stats this season stay outside the order.
+- The 3,105 already ranked keep their chance and their order among themselves, but many places move down, because new players come in ahead: Brady Martin goes
+  from 4th to 11th.
+- Player Comparison: 11,782 people, up from 11,485 in 0.9.7. The other 297 are last season's BCHL players, who join with their ranks. They have no
+  comparison, because we can't yet tell what BCHL stats are worth in the NHL.
+- No other tab, forecast or database change.
