@@ -1020,6 +1020,7 @@ VERSION 0.9.7 CHANGES
 =====================
 - Player Comparison: 11,485 people, up from 4,244. 6,217 of them played college. A player whose newest usable stats are from college or an
   earlier season is compared on those, with an "Old stats" tag that says which season. His college seasons are listed under every comparison.
+- A comparison built on college stats says that it hasn't been tested yet.
 - Someone who can't be compared fairly can still be found. He has his own stats and the reason: goalies, no stats, no birth date, too few
   games, or a league whose stats can't be read as NHL stats yet.
 - Prospects: everyone who isn't ranked is in a "Not ranked" list below the ranking, with his own stats and the reason. Search and every
