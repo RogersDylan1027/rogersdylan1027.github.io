@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.9.9
+0.9.10
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -1082,3 +1082,34 @@ VERSION 0.9.9 CHANGES
   McKenzie, Domenick Fensore and Casey Bailey. Cameron Hughes leaves the 2014 class, because his first draft was 2015.
 - Jost was 27th in the program's 2016 order and made it, so the program's average goes from 11.3 to 11.4. Teams stay at 14.2.
 - No other tab, forecast or database change.
+
+Version 0.9.10: Roster Simulation Without Shiny
+
+Roster Simulation shows the model's published matchups instead of embedding the Shiny app.
+
+VERSION 0.9.10 CHANGES
+======================
+- The shinyapps.io frame is gone. Pick an away and a home team (or swap them) to see that matchup on the same card as
+  Today: win chances and bar, goalies, projected score, expected margin, top point chances and every player's chances.
+- It reads nhl_sim_teams and nhl_matchup_sims for signed-in NHL Analytics users. The database shows only the live run,
+  and the tab loads it the first time it is opened. Refresh reloads it.
+- A line under the pickers says when the matchups were published. From two days old it warns that rosters, goalies and
+  form are as of that run.
+- Opening a matchup's player list keeps its own open state and no longer re-binds Today's buttons.
+- Swap players, below the matchups: pick an NHL team, see its lineup as the model would dress it (by line, with
+  goalies), tap a player and choose who plays instead, drafted prospects included (a call-up starts in the last spot of his
+  position and the others move up; he can be moved), then simulate against any team or
+  your roster. One run returns the same game before and after, with the team's win chance for each. A team with
+  swapped players keeps its home ice (it is the home side); against a roster you built there is no home ice. The starting
+  goalie is the model's usual choice unless you pick one. An empty spot reads Open place; if a swap fills one, the result
+  notes that before is the model's daily game a man short. Until team lineups are published, the section says so.
+- Custom rosters, below that: build a roster of 12 forwards, 6 defencemen and 2 goalies from anyone on an NHL
+  roster today or a drafted prospect (prospects show their league; goalies come from NHL rosters only) (search as
+  you type, no one twice, every spot filled, up to 20 rosters saved on this device), pick Away and Home from NHL teams
+  or your rosters and each goalie, and Simulate. A game with a custom roster has no home ice, so its sides read
+  Team 1 and Team 2. Injured players can be picked and play. A result can carry notes from the model run: a
+  matchup more lopsided than any real game it learned from, and prospects in the lineup. The page sends the lineup to the nhl-custom-sim function, the real
+  model runs it privately on GitHub (about 3 minutes) and the result shows on the Today card. Leaving the page is fine:
+  the run carries on and shows when you come back. Your last 5 runs are listed. Limits: one run at a time, 10 a day,
+  200 a month across everyone to start. Until the database change and function are switched on, the section says so.
+- The page holds no model math. The prediction model, the other tabs and the Pi are unchanged.
