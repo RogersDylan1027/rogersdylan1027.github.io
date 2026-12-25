@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.9.15
+0.9.16
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -1171,3 +1171,21 @@ VERSION 0.9.15 CHANGES
 - Why they aren't proven: the stricter count found 28 past college players to check, and a fair test needs 30. The page said 22 before.
 - Everyone the program ranks keeps his number and order. The data files, every score, the redraft, goalies, Prospects and the other tabs are
   unchanged.
+
+Version 0.9.16: College and Europe in the 2027 projection
+
+Five players from college and Europe's men's leagues now sit in the 2027 projection on the Draft tab, each with a range.
+
+VERSION 0.9.16 CHANGES
+======================
+- Landon DuPont, Milan Sundström and Petr Tomek share 1st, Bosse Meijer is 4th and Jonah Neuenschwander is 5th. Sammy Nelson has only a range,
+  16th to 102nd. They have no program number, and nobody the program ranks moves.
+- When players share a place, the one whose own stats rate higher goes first.
+- Europe's places are tagged "Estimate" and "likely, not proven". The method was tested on 10 past drafts using part of each season. Of the
+  Europeans it put in the first 10, about 6 in 10 were still there on their full season, and about 9 in 10 were in the first 32.
+- College is tagged "Rough guess" and "not proven", because only 18 past college players could be checked.
+- Three buttons show the list with Europe and college, with Europe only, or in the program's order only. It opens with both.
+- Their stats were read by hand from NHL.com articles, and each has the date and a link. They sit in data/draft/2027-extra.json, a file of their
+  own. They'll be replaced with full-season totals after the season. Without that file the page shows the program's order alone.
+- Names come from a scout's list, so others are missing. High school isn't in it.
+- The other drafts, every score, the redraft, goalies, Prospects and the other tabs are unchanged. No forecast or database change.
