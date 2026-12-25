@@ -3,7 +3,7 @@
 // Reads data/prospects/index.json, written by draft/build_prospects_page.py in NHL-Predictions (results only).
 (() => {
   "use strict";
-  const URL_ = "./data/prospects/index.json?v=0.9.2", STEP = 50;
+  const URL_ = "./data/prospects/index.json?v=0.9.3", STEP = 50;
   // A draft year after the latest one is offered only with ENOUGH players first eligible that year, and at most AHEAD drafts out:
   // the furthest that past seasons can check. The page opens on the latest draft.
   const ENOUGH = 100, AHEAD = 2;

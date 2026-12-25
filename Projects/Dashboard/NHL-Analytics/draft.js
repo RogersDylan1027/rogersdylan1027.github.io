@@ -2,7 +2,7 @@
 // Reads data/draft/index.json and data/draft/YEAR.json, written by draft/build_draft_page.py in NHL-Predictions (results only).
 (() => {
   "use strict";
-  const V = "?v=0.9.2", DIR = "./data/draft/", STEP = 32;
+  const V = "?v=0.9.3", DIR = "./data/draft/", STEP = 32;
   const $ = id => document.getElementById(id);
   const esc = v => String(v ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
   const S = { index: null, files: new Map(), year: 0, all: false, shown: STEP, started: false, seq: 0 };
@@ -28,27 +28,30 @@
     const d = real - program; if (!d) return "same spot";
     return Math.abs(d) + (side === "nhl" ? (d > 0 ? " higher" : " lower") : (d > 0 ? " later" : " earlier"));
   }
-  // One player on the NHL side: [pick, team, name, position, league, order among ranked players, program rank, GP, points, made it, why not ranked, earlier rank]
+  const posTag = pos => pos === "G" ? '<span class="dr-tag g">Goalie</span>' : esc(pos);
+  // One player on the NHL side: [pick, team, name, position, league, order among ranked players, program rank, GP, points, made it, why not ranked, earlier rank,
+  // a European or college pick's own draft-year stats: [league, GP, goals, assists] each, never a rank, and which of the two he is]
   function nhlCell(p) {
     if (!p) return "<td></td>";
-    const [pick, team, name, pos, lg, real, rank, gp, , made, why, seen] = p;
+    const [pick, team, name, pos, lg, real, rank, gp, , made, why, seen, own, from] = p;
     if (why === "none") return '<td class="dr-hole"><strong>Forfeited pick</strong><small>#' + pick + " " + esc(team) + "</small></td>";
+    if (own) return '<td class="dr-eu' + (made ? " dr-made" : "") + '"><strong>' + esc(name) + "</strong><small>#" + pick + " " + esc(team) + " · " + esc(pos) + '</small><small class="dr-own"><span class="dr-tag eu">' + esc(from) + "</span> no rank</small>" + own.map(x => "<small>" + (x[0] === from ? "" : "<b>" + esc(x[0]) + "</b> ") + x[1] + "\u00a0GP, " + x[2] + "\u00a0G, " + x[3] + "\u00a0A</small>").join("") + games(gp, made) + "</td>";
     const [long, short] = { league: ["No stats for this league", "No stats"], goalie: ["Goalie without enough stats", "No stats"], own: ["In the goalie list below", "Goalie list"], few: ["Too few games to rank", "Too few games"], older: [seen ? "Older pick, program had " + nth(seen[1]) + " in " + seen[0] : "Older pick, not ranked", "Older pick"] }[why] || [];
-    return '<td class="' + (made ? "dr-made" : "") + (why ? " dr-hole" : "") + '"><strong>' + esc(name) + "</strong><small>#" + pick + " " + esc(team) + " · " + esc(pos) + wide(league(lg) ? ", " + esc(league(lg)) : "") + "</small><small>" +
+    return '<td class="' + (made ? "dr-made" : "") + (why ? " dr-hole" : "") + '"><strong>' + esc(name) + "</strong><small>#" + pick + " " + esc(team) + " · " + posTag(pos) + wide(league(lg) ? ", " + esc(league(lg)) : "") + "</small><small>" +
       (why ? "<em>" + wide(esc(long)) + narrow(short) + "</em>" : wide("Program: ") + narrow("Prog. ") + nth(rank) + wide(", " + gap(real, rank, "nhl"))) + "</small>" + games(gp, made) + "</td>";
   }
   // One player on the program side: [rank, name, position, league, pick, team, order among ranked players, GP, points, made it, taken later]
   function programCell(p) {
     if (!p) return "<td></td>";
     const [rank, name, pos, lg, pick, team, real, gp, , made, later] = p;
-    return '<td class="' + (made ? "dr-made" : "") + '"><strong>' + esc(name) + "</strong><small>" + esc(pos) + wide(", " + esc(lg)) + narrow(pick ? " · #" + pick + " " + esc(team) : "") + "</small><small>" +
+    return '<td class="' + (made ? "dr-made" : "") + '"><strong>' + esc(name) + "</strong><small>" + posTag(pos) + wide(", " + esc(lg)) + narrow(pick ? " · #" + pick + " " + esc(team) : "") + "</small><small>" +
       (pick ? wide("Went #" + pick + " " + esc(team) + ", ") + gap(real, rank, "program") : later ? wide("Undrafted, then " + later[0] + " #" + later[1]) + narrow("Later, " + later[0]) : "Undrafted") + "</small>" + games(gp, made) + "</td>";
   }
   // One player in the redraft: [name, position, pick, team, GP, points, or wins for a goalie]
   function redraftCell(p, spot) {
     if (!p) return '<td class="dr-re"></td>';
     const [name, pos, pick, team, gp, pts] = p, d = pick - spot;
-    return '<td class="dr-re"><strong>' + esc(name) + "</strong><small>" + (pick ? wide(esc(pos) + ", went #") + narrow(esc(pos) + " · #") + pick + " " + esc(team) : esc(pos)) + "</small><small>" +
+    return '<td class="dr-re"><strong>' + esc(name) + "</strong><small>" + (pick ? posTag(pos) + wide(", went #") + narrow(" · #") + pick + " " + esc(team) : posTag(pos)) + "</small><small>" +
       (!pick ? "Undrafted" : !d ? "same spot" : Math.abs(d) + (d > 0 ? " higher" : " lower") + wide(" than he went")) + '</small><span class="dr-gp">' + (pos === "G" ? num(pts, "win", "wins") : num(pts, "point", "points")) + "</span><small>" + num(gp, "game", "games") + "</small></td>";
   }
   // Classes before 2012 only: [rank, name, league, pick, team, GP, made it, taken later]
@@ -67,18 +70,20 @@
       "With every league counted, teams’ first 32 picks held " + num(c.skaters32, "skater", "skaters") + ", and " + c.all + (early ? " have reached 100 games so far." : " made it.") + '</p><p class="panel-note">Rebuilt in December 2026 from ' + (c.year - 1) + "-" + String(c.year).slice(2) + " stats only." +
       (early ? "" : c.blind ? " Blind test: this class wasn’t used to choose the program’s rules." : " Not a blind test: the program’s rules were chosen using the 2010 to 2015 drafts.") + "</p></section>";
   }
+  const own = c => (c.europe || 0) + (c.college || 0);   // picks with their own stats and no rank
   function holes(c) {
     if (c.kind === "next") return "";
-    const h = c.hidden, n = c.picks - c.shown, parts = [[h.league, "from leagues without stats"], [h.own, "goalies in their own list below"], [h.goalie, "goalies without enough stats"], [h.older, "older players passed over in an earlier draft"], [h.few, "with too few games"], [h.none, "forfeited"]].filter(x => x[0]).map(x => x[0] + " " + x[1]);
-    return '<div class="dr-holes"><p><strong>' + (S.all ? "Showing all " + c.picks + " picks." : "Showing " + c.shown + " of " + c.picks + " picks.") + "</strong> The program couldn’t rank the other " + n + ": " + parts.join(", ") + '.</p><button type="button" class="fut-btn dr-toggle" data-all aria-pressed="' + S.all + '">' + (S.all ? "Only players with stats" : "Show all " + c.picks + " picks") + "</button></div>";
+    const h = c.hidden, eu = own(c), n = c.picks - c.shown - eu, parts = [[(h.league || 0) - eu, "from leagues without stats"], [h.own, "goalies in their own list below"], [h.goalie, "goalies without enough stats"], [h.older, "older players passed over in an earlier draft"], [h.few, "with too few games"], [h.none, "forfeited"]].filter(x => x[0]).map(x => x[0] + " " + x[1]);
+    return '<div class="dr-holes"><p><strong>' + (S.all ? "Showing all " + c.picks + " picks." : "Showing " + (c.shown + eu) + " of " + c.picks + " picks.") + "</strong> The program ranked " + c.shown + "." + (eu ? " It has no rank for " + eu + " more, who show their own draft-year stats: " + [c.europe && c.europe + " from Europe", c.college && c.college + " from college"].filter(Boolean).join(" and ") + ". Our data only has Europeans a team picked, and we can’t yet tell how much a college point is worth, so ranking them wouldn’t be fair." : "") + " The other " + n + " can’t be ranked: " + parts.join(", ") + '.</p><button type="button" class="fut-btn dr-toggle" data-all aria-pressed="' + S.all + '">' + (S.all ? "Only players with stats" : "Show all " + c.picks + " picks") + "</button></div>";
   }
   function list(c, f) {
-    if (c.kind === "next") return '<ol class="dr-next">' + f.board.slice(0, S.shown).map(p => "<li><b>" + p[0] + "</b><div><strong>" + esc(p[1]) + "</strong>" + old(p[12]) + "<small>" + esc([p[2], p[3]].join(", ")) + "</small></div><small>" + num(p[11], "game", "games") + (p[11] < (p[2] === "G" ? 10 : 15) ? "<em>Few games</em>" : "") + "</small></li>").join("") + "</ol>";
-    const left = S.all ? f.picks : f.picks.filter(p => !p[10]), n = Math.min(S.shown, left.length); let rows = "";
+    if (c.kind === "next") return '<ol class="dr-next">' + f.board.slice(0, S.shown).map(p => "<li><b>" + p[0] + "</b><div><strong>" + esc(p[1]) + "</strong>" + old(p[12]) + "<small>" + posTag(p[2]) + ", " + esc(p[3]) + "</small></div><small>" + num(p[11], "game", "games") + (p[11] < (p[2] === "G" ? 10 : 15) ? "<em>Few games</em>" : "") + "</small></li>").join("") + "</ol>";
+    const g32 = f.board.slice(0, 32).filter(p => p[2] === "G").length;
+    const left = S.all ? f.picks : f.picks.filter(p => !p[10] || p[12]), n = Math.min(S.shown, left.length); let rows = "";
     for (let i = 0; i < n; i++) rows += "<tr><th scope=\"row\">" + (i + 1) + "</th>" + nhlCell(left[i]) + programCell(f.board[i]) + redraftCell((f.redraft || [])[i], i + 1) + "</tr>";
-    return '<table class="dr-table"><thead><tr><th scope="col"><span class="dr-sr">Spot</span></th><th scope="col">NHL draft</th><th scope="col">Program</th><th scope="col" class="dr-re">Redraft' + (c.kind === "early" ? " so far" : "") + '</th></tr></thead><tbody>' + rows + "</tbody></table>";
+    return (g32 ? '<p class="dr-key3"><strong>Goalies:</strong> ' + g32 + " of the program’s first 32. Look for " + posTag("G") + ".</p>" : "") + '<table class="dr-table"><thead><tr><th scope="col"><span class="dr-sr">Spot</span></th><th scope="col">NHL draft</th><th scope="col">Program</th><th scope="col" class="dr-re">Redraft' + (c.kind === "early" ? " so far" : "") + '</th></tr></thead><tbody>' + rows + "</tbody></table>";
   }
-  const total = (c, f) => c.kind === "next" ? f.board.length : S.all ? c.picks : c.shown;
+  const total = (c, f) => c.kind === "next" ? f.board.length : S.all ? c.picks : c.shown + own(c);
   function classes() {
     const all = S.index.classes.filter(c => c.kind === "scored"), avg = i => (all.reduce((s, c) => s + c.same[i], 0) / all.length).toFixed(1);
     const ahead = all.filter(c => c.same[0] > c.same[1]).length, ties = all.filter(c => c.same[0] === c.same[1]).length, blind = all.filter(c => c.blind), b = i => (blind.reduce((s, c) => s + c.same[i], 0) / blind.length).toFixed(1);
@@ -98,7 +103,7 @@
       $("drChips").innerHTML = [[last, "Projection"], [last - 1, "Latest draft"], [scored, "Latest full score"], [2015, "McDavid’s draft"], [2005, "First draft"]].map(([y, l]) => '<button type="button" class="podds-chip' + (y === S.year ? " active" : "") + '" data-year="' + y + '">' + l + "<small>" + y + "</small></button>").join("");
       $("drScore").innerHTML = score(c); $("drHoles").innerHTML = holes(c); $("drList").innerHTML = (c.kind === "next" ? "" : '<p class="dr-key3"><strong>Redraft</strong> is hindsight, not a prediction: the class in order of NHL points so far, with defensemen’s points counting extra because forwards score more. Goalies go in by wins: one near the top of the goalies from those years sits near the top here. ' + (c.kind === "early" ? "These careers have barely started, so it will change a lot." : "Any league counts, so it includes players the program couldn’t rank.") + "</p>") + list(c, f); $("drGoalies").innerHTML = goalies(c, f);
       const left = total(c, f) - S.shown; $("drMore").classList.toggle("hidden", left <= 0); $("drMore").textContent = "Show " + Math.min(STEP, left) + " more of " + left + " left";
-      $("drNote").textContent = c.kind === "next" ? "" : "✓ and green mean 100 NHL games within five seasons of the draft, or 50 within seven for a goalie. “Higher” and “later” in the first two columns compare a player’s spots among the players the program ranks. In the redraft, they compare with where he really went. Undrafted players join the class of their first eligible year. NHL stats run through " + day(ix.through) + ".";
+      $("drNote").innerHTML = c.kind === "next" ? "" : "✓ and green mean 100 NHL games within five seasons of the draft, or 50 within seven for a goalie. “Higher” and “later” in the first two columns compare a player’s spots among the players the program ranks. In the redraft, they compare with where he really went. Undrafted players join the class of their first eligible year. NHL stats run through " + day(ix.through) + "." + (own(c) ? ' Stats for European and college picks are from the season before the draft: GP is games, G goals, A assists. They come from the NHL’s player pages and from <a href="https://en.wikipedia.org/" target="_blank" rel="noopener">Wikipedia</a> as saved Dec 24, 2026 (by its contributors, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, shortened here). Most of the European tables there don’t name a source, and many of the college ones cite Elite Prospects.' : "");
       classes();
     } catch (e) { if (seq === S.seq) { $("drScore").innerHTML = $("drHoles").innerHTML = $("drGoalies").innerHTML = ""; $("drMore").classList.add("hidden"); $("drList").innerHTML = '<div class="panel empty">The draft page could not load (' + esc(e.message) + ").</div>"; } }
   }
