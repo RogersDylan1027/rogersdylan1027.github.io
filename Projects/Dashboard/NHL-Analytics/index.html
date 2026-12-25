@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>NHL Analytics · Version 0.9.3</title>
-  <meta name="description" content="My Dashboard NHL Analytics · Version 0.9.3 · Playoff odds by date">
+  <title>NHL Analytics · Version 0.9.4</title>
+  <meta name="description" content="My Dashboard NHL Analytics · Version 0.9.4 · Playoff odds by date">
   <meta name="theme-color" content="#f2f5f9" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0b111c" media="(prefers-color-scheme: dark)">
   <script src="../dashboard-config.js?v=0.11.4-nhl6"></script>
@@ -156,7 +156,7 @@
     .dr-holes{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin:0 0 12px;padding:12px 14px;border:1px dashed var(--muted);border-radius:12px}.dr-holes p{margin:0;flex:1 1 240px;font-size:13px;line-height:1.45}
     .dr-table{width:100%;table-layout:fixed;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px}.dr-table th{padding:9px 6px;color:var(--muted);font-size:12px;text-align:left}.dr-table th:first-child{width:34px;text-align:center;vertical-align:top;font-variant-numeric:tabular-nums}.dr-table td{padding:9px 8px;vertical-align:top;border-top:1px solid var(--line2);border-left:1px solid var(--line2);overflow-wrap:anywhere}.dr-table tbody th{border-top:1px solid var(--line2);padding-top:11px}
     .dr-table strong{display:block;font-size:14px;line-height:1.25}.dr-table small{display:block;margin-top:2px;color:var(--muted);font-size:12px;line-height:1.35}.dr-gp{display:block;margin-top:3px;font-size:12px;font-weight:700}.dr-gp b{color:var(--good);margin-right:4px}.dr-made{background:var(--good-soft)}.dr-hole strong{color:var(--muted)}.dr-table em,.dr-next em{font-style:normal;font-weight:700;color:var(--warn)}
-    .dr-tag{display:inline-block;margin:2px 0;padding:0 6px;border:1px solid var(--muted);border-radius:999px;color:var(--text);font-size:11px;font-weight:700;line-height:1.55}.dr-tag.g{border-color:var(--accent);color:var(--accent)}.dr-tag.eu{border-style:dashed}.dr-eu small b,.dr-eu .dr-tag{color:var(--text)}.dr-table .dr-own{font-weight:700}#drNote a{color:var(--accent)}
+    .dr-tag{display:inline-block;margin:2px 0;padding:0 6px;border:1px solid var(--muted);border-radius:999px;color:var(--text);font-size:11px;font-weight:700;line-height:1.55}.dr-tag.g{border-color:var(--accent);color:var(--accent)}.dr-tag.eu{border-style:dashed}.dr-eu small b,.dr-eu .dr-tag{color:var(--text)}.dr-table .dr-own{font-weight:700}#drNote a,#prCredit a{color:var(--accent)}
     .dr-n{display:none}.dr-table th.dr-re,.dr-table td.dr-re{background:var(--accent-soft)}.dr-key3{margin:0 0 10px;font-size:13px;line-height:1.5}.dr-next.dr-goalies{margin-top:12px;padding:0;border:0}
     @media(max-width:699px){.dr-w{display:none}.dr-n{display:inline}.dr-table th:first-child{width:26px;padding-left:2px;padding-right:2px}.dr-table td{padding:8px 6px}.dr-table strong{font-size:13px;overflow-wrap:break-word}.dr-table small,.dr-gp{font-size:11.5px}}
     .dr-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.dr-next{list-style:none;margin:0;padding:0 14px;background:var(--card);border:1px solid var(--line);border-radius:14px}.dr-next li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line2)}.dr-next li:last-child{border-bottom:0}.dr-next small{display:block;color:var(--muted);font-size:12px;text-align:right}.dr-next div small{text-align:left}.dr-next em{display:block}
@@ -172,7 +172,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <button class="back" id="backBtn" type="button" aria-label="Back to Dashboard">Dashboard</button>
-      <div class="brand"><h1>NHL Analytics</h1><p>Version 0.9.3 · Current model Overview</p></div>
+      <div class="brand"><h1>NHL Analytics</h1><p>Version 0.9.4 · Current model Overview</p></div>
       <button class="refresh" id="refreshBtn" type="button" aria-label="Refresh NHL data">Refresh</button>
     </div>
     <div class="nav-wrap"><nav class="tabs" role="tablist" aria-label="NHL Analytics sections">
@@ -302,6 +302,7 @@
     <section id="prospects" role="tabpanel" class="view">
       <div class="view-head"><div><h2>Prospects</h2><p>Drafted and undrafted players in one list, by their chance of making the NHL in the next five seasons: 100 games for a skater, 50 for a goalie.</p></div></div>
       <p class="pr-warn"><strong>Chances near the top run high.</strong> In past seasons, skaters given 50% or more averaged 70%, and 62% made it. The gap was wider for drafted 19-year-olds straight from Canadian juniors to the AHL, like several of the first names here: 57% on average, and 43% made it.</p>
+      <p class="pr-warn"><strong>College players are new, and likely but not proven.</strong> They’re rated on last season’s stats or the season before, so each has an old stats tag. You can hide them with one button.</p>
       <div class="pr-row" role="group" aria-label="Ranking"><button type="button" data-pr="v:0" aria-pressed="true">Stats and draft status</button><button type="button" data-pr="v:1" aria-pressed="false">Stats only</button></div>
       <p class="panel-note" id="prHow" style="margin:0 0 12px"></p>
       <div class="pr-row" role="group" aria-label="Who to show"><button type="button" data-pr="st:" aria-pressed="true">Everyone</button><button type="button" data-pr="st:d" aria-pressed="false">Drafted</button><button type="button" data-pr="st:u" aria-pressed="false">Undrafted</button><button type="button" data-pr="st:n" aria-pressed="false">Not eligible yet</button></div>
@@ -321,6 +322,8 @@
         <p><strong>Players not drafted yet held up too.</strong> In those seasons, skaters one year from their first draft averaged 4.5%, and 3.0% made it. Two years out it was 3.8% and 3.5%. The few given 50% or more averaged 62%, and 34 of 46 made it.</p>
         <p><strong>Goalies: proven.</strong> Their chances beat stats alone in all 5 seasons tested, 2016-17 to 2020-21. Goalies given 25% or more averaged 46%, and 57% made it, so theirs ran low.</p>
         <p><strong>One list for both: likely, not proven.</strong> In those 5 seasons, with goalies in, the top 100 held 63.0 who made it by their own bar, against 62.2 with skaters only. In 2010-11 to 2015-16 the top 50 was a little worse with them, 31.5 against 31.7.</p>
+        <p><strong>College skaters: likely, not proven.</strong> Only one finished season could test them, 2020-21. The list expected 20 of 900 to play 100 NHL games, and 21 did. With them in, the top 100 held 51 who made it, against 49 without. Older stats were less exact, and stats two seasons old rest on very few past players.</p>
+        <p class="panel-note" id="prCredit">College stats come from <a href="https://en.wikipedia.org/" target="_blank" rel="noopener">Wikipedia</a> as saved Dec 24, 2026 (by its contributors, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, shortened here), and one line from the NHL’s player pages. Nearly all of those Wikipedia tables cite Elite Prospects.</p>
         <p>The Draft tab's score against NHL teams never uses where a player was picked.</p></section>
     </section>
     <section id="roster" role="tabpanel" class="view">
@@ -349,10 +352,10 @@
   </main>
   <footer class="footer">NHL Analytics reads model outputs produced by the NHL-Predictions repository. It does not recalculate or replace the prediction model.</footer>
 </div>
-<script src="./nhl-analytics.js?v=0.9.3"></script>
+<script src="./nhl-analytics.js?v=0.9.4"></script>
 <script src="./playoff-odds.js?v=0.7.0"></script>
 <script src="./future-games.js?v=0.7.2"></script>
-<script src="./draft.js?v=0.9.3"></script>
-<script src="./prospects.js?v=0.9.3"></script>
+<script src="./draft.js?v=0.9.4"></script>
+<script src="./prospects.js?v=0.9.4"></script>
 </body>
 </html>
