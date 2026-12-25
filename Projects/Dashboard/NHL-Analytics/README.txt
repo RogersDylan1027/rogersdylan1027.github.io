@@ -1071,11 +1071,12 @@ Junior players' chances come down a little, because past ones added up too high.
 
 VERSION 0.9.9 CHANGES
 =====================
-- Prospects tab: junior skaters come down by up to 4 points, ECHL skaters to almost zero and AHL skaters by half a point or less. Goalies,
-  college skaters, Europeans, players on last season's junior stats and the "Stats only" list stay as they were. Inside each group
-  nobody passes anybody. 18 players on last season's junior stats move ahead of some of this season's in the top 200, by 14 places at
-  most. That part isn't proven.
-- Proven on 2016-17 to 2021-22: more accurate chances in 6 of 6 seasons. The order is no better, and the page says so.
+- Prospects tab: junior skaters come down by up to 5 points, ECHL skaters to almost zero and AHL skaters by half a point or less. Goalies,
+  college skaters, Europeans and the "Stats only" list stay as they were. No junior passes another because of it.
+- This season's stats, proven on 2016-17 to 2021-22: more accurate chances in 6 of 6 seasons. The order is no better, and the page says so.
+- Juniors on last season's stats, likely but not proven: theirs added up to 68.6 and 52 made it, and now that would be 62.0. More accurate in 5 of 5
+  seasons, by very little in one, and in 1 of the 4 seasons before those. A little less accurate for the few not eligible for a draft yet.
+- Players passed over in the draft and on last season's stats: their chances now read about 1.5 times too high in testing, not twice.
 - "How well it has done" has the new numbers for each list.
 - Draft tab: five players with a wrong birth date in the junior data are linked to their own NHL games: Tyson Jost, Jamie Benn, Curtis
   McKenzie, Domenick Fensore and Casey Bailey. Cameron Hughes leaves the 2014 class, because his first draft was 2015.
