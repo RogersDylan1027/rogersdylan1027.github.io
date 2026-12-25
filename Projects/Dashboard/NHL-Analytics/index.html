@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>NHL Analytics · Version 0.7.3</title>
-  <meta name="description" content="My Dashboard NHL Analytics · Version 0.7.3 · Playoff odds by date">
+  <title>NHL Analytics · Version 0.8.0</title>
+  <meta name="description" content="My Dashboard NHL Analytics · Version 0.8.0 · Playoff odds by date">
   <meta name="theme-color" content="#f2f5f9" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0b111c" media="(prefers-color-scheme: dark)">
-  <script src="../dashboard-config.js?v=0.11.4-nhl4"></script>
+  <script src="../dashboard-config.js?v=0.11.4-nhl5"></script>
   <script src="../dashboard-auth.js?v=0.10.4" data-dashboard-project="nhl-analytics"></script>
   <style>
     :root{color-scheme:light dark;--bg:#f2f5f9;--card:#fff;--card2:#f6f8fb;--text:#0f1b2d;--muted:#5f6b7e;--line:#dde3ec;--line2:#edf0f5;--blue:#1f4f9c;--blue2:#2f66c2;--accent:#1f4f9c;--accent-soft:#e8eff9;--on-accent:#fff;--good:#14804a;--good-soft:#e3f4ea;--warn:#9a5b06;--warn-soft:#fdf2e2;--bad:#b42318;--bad-soft:#fdecea;--chart1:#2f66c2;--chart2:#b7791f;--topbar:rgba(242,245,249,.9);--shadow:0 1px 2px rgba(16,24,40,.04),0 6px 18px rgba(16,24,40,.06);--shadow-sm:0 1px 2px rgba(16,24,40,.05);--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px)}
@@ -150,6 +150,14 @@
     .compare-search:disabled{opacity:.55;cursor:not-allowed}.compare-pick{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:12px;padding:6px 13px;text-align:left}.compare-pick strong{font-weight:800;min-width:0}.compare-pick span{flex:none;color:var(--muted);font-size:12px;font-weight:700}.compare-pick:hover{background:var(--card2)}.compare-more{width:100%;min-height:44px;border:1px dashed var(--line);background:transparent;color:var(--blue);border-radius:12px;font-weight:800}
     .compare-matches{display:flex;flex-direction:column;gap:6px;max-height:min(60vh,440px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}.compare-matches:empty{display:none}.compare-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
     .compare-sim{font-weight:700;color:var(--accent)}.compare-stats,.stat-foot{color:var(--muted)}.compare-player .panel{margin-top:12px}.compare-player .stat-strip{display:flex;flex-wrap:wrap;gap:16px}.compare-player .stat label,.compare-player .stat strong{display:block}
+    /* Draft: the real order and the program's order side by side, also on a phone */
+    .dr-panel{margin-bottom:12px}.dr-panel p{margin:8px 0 0;font-size:13px;line-height:1.5}.dr-scores{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;max-width:440px}.dr-score{padding:10px 14px;border-radius:12px;background:var(--card2);border-left:4px solid var(--chart1)}.dr-score.prog{border-left-color:var(--chart2)}.dr-score strong{display:block;font-size:30px;line-height:1.1;font-weight:850;font-variant-numeric:tabular-nums}.dr-score span{color:var(--muted);font-size:12px;font-weight:700}
+    .dr-year select{min-width:130px;height:44px}.dr-year .secondary{height:44px;width:44px}#draft .load-more{min-height:44px}.dr-caution{padding:10px 12px;border-radius:10px;background:var(--warn-soft)}
+    .dr-holes{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin:0 0 12px;padding:12px 14px;border:1px dashed var(--muted);border-radius:12px}.dr-holes p{margin:0;flex:1 1 240px;font-size:13px;line-height:1.45}
+    .dr-table{width:100%;table-layout:fixed;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px}.dr-table th{padding:9px 6px;color:var(--muted);font-size:12px;text-align:left}.dr-table th:first-child{width:34px;text-align:center;vertical-align:top;font-variant-numeric:tabular-nums}.dr-table td{padding:9px 8px;vertical-align:top;border-top:1px solid var(--line2);border-left:1px solid var(--line2);overflow-wrap:anywhere}.dr-table tbody th{border-top:1px solid var(--line2);padding-top:11px}
+    .dr-table strong{display:block;font-size:14px;line-height:1.25}.dr-table small{display:block;margin-top:2px;color:var(--muted);font-size:12px;line-height:1.35}.dr-gp{display:block;margin-top:3px;font-size:12px;font-weight:700}.dr-gp b{color:var(--good);margin-right:4px}.dr-made{background:var(--good-soft)}.dr-hole strong{color:var(--muted)}.dr-table em,.dr-next em{font-style:normal;font-weight:700;color:var(--warn)}
+    .dr-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.dr-next{list-style:none;margin:0;padding:0 14px;background:var(--card);border:1px solid var(--line);border-radius:14px}.dr-next li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line2)}.dr-next li:last-child{border-bottom:0}.dr-next small{display:block;color:var(--muted);font-size:12px;text-align:right}.dr-next div small{text-align:left}.dr-next em{display:block}
+    .dr-bars{display:grid;gap:2px;margin-top:10px}.dr-bars button{display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px;align-items:center;width:100%;min-height:44px;padding:4px 6px;border:0;border-radius:8px;background:none;color:var(--text);text-align:left}.dr-bars button:hover{background:var(--card2)}.dr-bars b{font-size:13px}.dr-bars i{display:block;margin:2px 0;padding:0 7px;border-radius:4px;color:#fff;font-size:12px;font-style:normal;font-weight:800;line-height:17px;min-width:24px}i.nhl,.dr-key.nhl{background:var(--chart1)}i.prog,.dr-key.prog{background:var(--chart2)}.dr-key{display:inline-block;width:11px;height:11px;border-radius:3px;margin:0 5px 0 8px;vertical-align:-1px}.dr-key.nhl{margin-left:0}@media(prefers-color-scheme:dark){.dr-bars i{color:#0b111c}}
   </style>
 </head>
 <body>
@@ -157,7 +165,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <button class="back" id="backBtn" type="button" aria-label="Back to Dashboard">Dashboard</button>
-      <div class="brand"><h1>NHL Analytics</h1><p>Version 0.7.3 · Current model Overview</p></div>
+      <div class="brand"><h1>NHL Analytics</h1><p>Version 0.8.0 · Current model Overview</p></div>
       <button class="refresh" id="refreshBtn" type="button" aria-label="Refresh NHL data">Refresh</button>
     </div>
     <div class="nav-wrap"><nav class="tabs" role="tablist" aria-label="NHL Analytics sections">
@@ -168,6 +176,7 @@
       <button role="tab" aria-selected="false" aria-controls="games" tabindex="-1" class="tab" data-view="games">Games</button>
       <button role="tab" aria-selected="false" aria-controls="betting" tabindex="-1" class="tab" data-view="betting">Betting</button>
       <button id="compareTab" role="tab" aria-selected="false" aria-controls="compare" tabindex="-1" class="tab" data-view="compare">Player Comparison</button>
+      <button role="tab" aria-selected="false" aria-controls="draft" tabindex="-1" class="tab" data-view="draft">Draft</button>
       <button role="tab" aria-selected="false" aria-controls="roster" tabindex="-1" class="tab" data-view="roster">Roster Simulation</button>
       <button role="tab" aria-selected="false" aria-controls="model" tabindex="-1" class="tab admin-only hidden" data-view="model" data-admin-only="true">Model Diagnostics</button>
     </nav></div>
@@ -266,6 +275,21 @@
       </div>
       <div id="compareResult"></div>
     </section>
+    <section id="draft" role="tabpanel" class="view">
+      <div class="view-head"><div><h2>Draft</h2><p>The real NHL draft beside the program's own order, and what the players became.</p></div>
+        <div class="ov-controls"><div class="field"><label for="drYear">Draft year</label><div class="podds-date dr-year"><button type="button" id="drPrev" class="secondary" aria-label="Previous draft">‹</button><select id="drYear"></select><button type="button" id="drNext" class="secondary" aria-label="Next draft">›</button></div></div></div></div>
+      <div class="podds-chips" id="drChips" aria-label="Jump to a draft"></div>
+      <div id="drScore" aria-live="polite"></div>
+      <div id="drHoles"></div>
+      <div id="drList"></div>
+      <button id="drMore" class="load-more hidden" type="button">Show more</button>
+      <p class="panel-note podds-note" id="drNote" style="margin-top:12px"></p>
+      <section class="panel dr-panel"><h3>Every scored draft</h3><div id="drClasses"></div></section>
+      <section class="panel ov-method"><div class="panel-head"><h3>How the program's order is made</h3></div>
+        <p>It ranks skaters in their first year of draft eligibility, using that season's scoring, age, position and league. It never sees where a player was picked.</p>
+        <ul class="podds-method"><li><strong>Who it can rank:</strong> players with 10 or more games in the OHL, WHL, QMJHL, USHL or BCHL. That includes the US program's USHL games.</li><li><strong>Who it can't:</strong> college, Europe, high school, goalies, and players passed over in an earlier draft.</li><li><strong>Not proven yet:</strong> this is the newest version of the order. It did better than the last one on the drafts used to build it, but on the other drafts the gain is small enough to be luck.</li><li><strong>Rebuilt afterwards:</strong> the orders for 2005 to 2026 were made in December 2026, from only that season's stats. No prediction was saved before those drafts.</li></ul>
+      </section>
+    </section>
     <section id="roster" role="tabpanel" class="view">
       <div class="view-head"><div><h2>Roster Simulation</h2><p>Build custom NHL rosters and simulate matchups without leaving NHL Analytics.</p></div><div class="source-note">Embedded NHL Game Simulator</div></div>
       <section class="panel roster-panel">
@@ -292,8 +316,9 @@
   </main>
   <footer class="footer">NHL Analytics reads model outputs produced by the NHL-Predictions repository. It does not recalculate or replace the prediction model.</footer>
 </div>
-<script src="./nhl-analytics.js?v=0.7.3"></script>
+<script src="./nhl-analytics.js?v=0.8.0"></script>
 <script src="./playoff-odds.js?v=0.7.0"></script>
 <script src="./future-games.js?v=0.7.2"></script>
+<script src="./draft.js?v=0.8.0"></script>
 </body>
 </html>
