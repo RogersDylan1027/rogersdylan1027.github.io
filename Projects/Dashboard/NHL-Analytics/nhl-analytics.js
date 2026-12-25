@@ -1274,6 +1274,9 @@
   // The one player list's extra fields: old stats label, why there's no comparison, his own line, his college seasons.
   const oldTag = p => p.old ? ' <span class="old-tag">Old stats: ' + esc(p.old) + "</span>" : "";
   const lineText = x => (x.gp === 1 ? "1 game" : x.gp + " games") + (x.sa ? ", " + Number(x.sa).toLocaleString() + " shots faced, ." + String(Math.round(1000 * x.sv / x.sa)).padStart(3, "0") : Number.isFinite(x.g) ? ", " + x.g + " G, " + x.a + " A" : "");
+  // The one line about how far to trust a comparison built on a college line. Change it here once the test is back, or empty it to take it off.
+  const COLLEGE_NOTE = "This comparison is built on college stats. We haven’t yet tested how close these come to what players did next.";
+  const collegeNote = p => COLLEGE_NOTE && /College/.test(p.current?.label || "") ? '<p class="panel-note compare-untested">' + esc(COLLEGE_NOTE) + "</p>" : "";
   function noComparison(p) {
     if (!p.why) return "";
     return '<section class="panel compare-section"><div class="panel-head"><h3>No comparison</h3></div><p>' + esc(p.why) + "</p>" + (p.own ? '<p class="compare-line"><strong>' + esc(p.own.league + " " + p.own.season) + ":</strong> " + esc(lineText(p.own)) + "</p>" : "") + "</section>";
@@ -1300,7 +1303,7 @@
   const newerLine = p => p.old && p.own && p.own.season !== p.old ? '<p class="compare-line"><strong>Newest stats, ' + esc(p.own.league + " " + p.own.season) + ":</strong> " + esc(lineText(p.own)) + ". Not used, because we can’t compare them fairly yet.</p>" : "";
   const draftText = d => Array.isArray(d) ? "drafted " + d[0] + ", #" + d[1] + (d[2] ? " " + d[2] : "") : d ? "first draft in " + d : "";
   function comparisonView(p) {
-    const head = '<section class="panel compare-head"><div class="panel-head"><div><h3>' + esc(p.name) + oldTag(p) + '</h3><p>' + esc([p.pos, Number.isFinite(comparisonNumber(p.age)) ? "age " + comparisonNumber(p.age) : "", p.current?.label, draftText(p.draft)].filter(Boolean).join(" · ")) + '</p></div>' + (p.scoring ? '<span class="panel-note">Lines in ' + esc(p.scoring) + ' scoring</span>' : '') + '</div>' + (p.why ? "" : statStrip(p.current?.line) + newerLine(p)) + '</section>';
+    const head = '<section class="panel compare-head"><div class="panel-head"><div><h3>' + esc(p.name) + oldTag(p) + '</h3><p>' + esc([p.pos, Number.isFinite(comparisonNumber(p.age)) ? "age " + comparisonNumber(p.age) : "", p.current?.label, draftText(p.draft)].filter(Boolean).join(" · ")) + '</p></div>' + (p.scoring ? '<span class="panel-note">Lines in ' + esc(p.scoring) + ' scoring</span>' : '') + '</div>' + (p.why ? "" : statStrip(p.current?.line) + newerLine(p) + collegeNote(p)) + '</section>';
     if (p.why) return '<div class="compare-player">' + head + noComparison(p) + collegeYears(p) + '</div>';
     if (p.kind === "prospect") return '<div class="compare-player">' + head + prospectBlock(p.prospect, "", p.old) + collegeYears(p) + '</div>';
     const nhl = p.nhl || {};
