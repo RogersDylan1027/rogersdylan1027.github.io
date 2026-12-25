@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.9.14
+0.9.15
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -1155,3 +1155,19 @@ VERSION 0.9.14 CHANGES
 - Prospects: Gleb Pugachyov goes from 167th to 161st, and the six players he passes go down one. Stanislav Svozil goes from 209th to 210th, behind
   Emil Hemming. Alexander Command keeps his place. All three still show "Est." and no number, and nobody else's chance changes.
 - The program's order, the redraft, goalies, juniors and every score against NHL teams are unchanged. No forecast or database change.
+
+Version 0.9.15: College rough guesses in the program's column
+
+Gavin McKenna and 20 other college picks now show in the program's column on the Draft tab, tagged "Rough guess".
+
+VERSION 0.9.15 CHANGES
+======================
+- The 21 college picks whose rough guess is one place sit in the program's column, the way Europe's estimates do: just before the skater who
+  has that place. McKenna is first in 2026. Each has a "Rough guess" tag, his range and "not proven". On the same place, Europe's estimate
+  goes first, and two college picks go in the order they were drafted.
+- College picks where only a range is fair stay out of the column and are listed above the table. Three of them have no stats on the page
+  (William Horcoff, Landon Nycz and Lincoln Kuehne), so their ranges weren't shown before.
+- The switch above the table has three choices: with Europe and college, with Europe only, or the program's order only. It opens with both.
+- Why they aren't proven: the stricter count found 28 past college players to check, and a fair test needs 30. The page said 22 before.
+- Everyone the program ranks keeps his number and order. The data files, every score, the redraft, goalies, Prospects and the other tabs are
+  unchanged.
