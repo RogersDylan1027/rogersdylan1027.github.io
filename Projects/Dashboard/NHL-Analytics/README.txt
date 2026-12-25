@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.9.0
+0.9.1
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -936,4 +936,23 @@ VERSION 0.9.0 CHANGES
   percents, built by draft/build_prospects_page.py in NHL-Predictions.
 - Draft tab: five forfeited picks (2009, 2011, 2020, 2021, 2026) showed as a player called "nan Forfeited". They now say
   "Forfeited pick". No order or score changed; 2021's first 32 picks now count one skater fewer.
+- No other tab, forecast or database change.
+
+Version 0.9.1: Goalies and old stats
+
+Goalies join the Draft and Prospects tabs, and players rated on earlier seasons get a tag.
+
+VERSION 0.9.1 CHANGES
+=====================
+- Draft tab, Program column: goalies from the junior leagues are ranked with the skaters from 2012 on. A goalie goes beside skaters
+  with about the same chance of making it. A goalie's bar is 50 NHL games in seven seasons. Likely better, not proven. Classes 2005 to
+  2011 show goalies in their own list. No skater moved past another, and each class's skater score is unchanged.
+- 2012 to 2019 also show the score with goalies in both lists.
+- Draft tab, Redraft column: goalies are in it, placed by wins among goalies of nearby classes. The separate wins list is gone.
+- Prospects tab: 232 goalies join, with shots and save percentage, their own bar (50 NHL games in five seasons) and a position filter.
+  The page says which parts are proven and which are likely.
+- Prospects tab: past skaters who were entered twice in the data are joined, and Sam Lipkin now reads as drafted. 25 skaters' chances
+  changed, all by one point.
+- A tag, "Old stats: 2025-26" or "Old stats: 2022-24", marks a player whose newest season isn't the current one, with a button to
+  hide them on Prospects. Nobody has old stats today, so neither shows.
 - No other tab, forecast or database change.
