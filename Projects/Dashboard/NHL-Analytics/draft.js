@@ -2,10 +2,10 @@
 // Reads data/draft/index.json and data/draft/YEAR.json, written by draft/build_draft_page.py in NHL-Predictions (results only).
 (() => {
   "use strict";
-  const V = "?v=0.9.11", DIR = "./data/draft/", STEP = 32;
+  const V = "?v=0.9.12", DIR = "./data/draft/", STEP = 32;
   const $ = id => document.getElementById(id);
   const esc = v => String(v ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
-  const S = { index: null, files: new Map(), year: 0, all: false, shown: STEP, started: false, seq: 0 };
+  const S = { index: null, files: new Map(), year: 0, all: false, est: true, shown: STEP, started: false, seq: 0 };
   const get = f => fetch(DIR + f + V, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status + " " + r.statusText); return r.json(); });
   const loadIndex = async () => S.index || (S.index = await get("index.json"));
   const loadYear = async y => { if (!S.files.has(y)) S.files.set(y, await get(y + ".json")); return S.files.get(y); };
@@ -29,22 +29,27 @@
     return Math.abs(d) + (side === "nhl" ? (d > 0 ? " higher" : " lower") : (d > 0 ? " later" : " earlier"));
   }
   const posTag = pos => pos === "G" ? '<span class="dr-tag g">Goalie</span>' : esc(pos);
+  // Estimated places: [place, or 0 when only a range is fair, low, high]. They're never part of the program's order or of any score.
+  const between = e => nth(e[1]) + " to " + nth(e[2]), about = e => e[0] ? nth(e[0]) + " (" + e[1] + " to " + e[2] + ")" : between(e);
+  const estTag = '<span class="dr-tag eu">Estimate</span>';
   // One player on the NHL side: [pick, team, name, position, league, order among ranked players, program rank, GP, points, made it, why not ranked, earlier rank,
   // a European or college pick's own draft-year stats: [league, GP, goals, assists] each, never a rank, and which of the two he is]
-  function nhlCell(p) {
+  function nhlCell(p, f) {
     if (!p) return "<td></td>";
+    const est = S.est && (f.est || []).find(e => e[6] === p[0]), guess = (f.guess || {})[p[0]];
     const [pick, team, name, pos, lg, real, rank, gp, , made, why, seen, own, from] = p;
     if (why === "none") return '<td class="dr-hole"><strong>Forfeited pick</strong><small>#' + pick + " " + esc(team) + "</small></td>";
-    if (own) return '<td class="dr-eu' + (made ? " dr-made" : "") + '"><strong>' + esc(name) + "</strong><small>#" + pick + " " + esc(team) + " · " + esc(pos) + '</small><small class="dr-own"><span class="dr-tag eu">' + esc(from) + "</span> no rank</small>" + own.map(x => "<small>" + (x[0] === from ? "" : "<b>" + esc(x[0]) + "</b> ") + x[1] + "\u00a0GP, " + x[2] + "\u00a0G, " + x[3] + "\u00a0A</small>").join("") + games(gp, made) + "</td>";
+    if (own) return '<td class="dr-eu' + (made ? " dr-made" : "") + '"><strong>' + esc(name) + "</strong><small>#" + pick + " " + esc(team) + " · " + esc(pos) + '</small><small class="dr-own"><span class="dr-tag eu">' + esc(from) + "</span> " + (est ? "estimate" : "no rank") + "</small>" + (est ? "<small>" + (est[0] ? "About " : "Between ") + (est[0] ? about(est) : between(est).replace(" to ", " and ")) + "</small>" : guess ? "<small>Rough guess: " + about(guess) + ", not proven</small>" : "") + own.map(x => "<small>" + (x[0] === from ? "" : "<b>" + esc(x[0]) + "</b> ") + x[1] + "\u00a0GP, " + x[2] + "\u00a0G, " + x[3] + "\u00a0A</small>").join("") + games(gp, made) + "</td>";
     const [long, short] = { league: ["No stats for this league", "No stats"], goalie: ["Goalie without enough stats", "No stats"], own: ["In the goalie list below", "Goalie list"], few: ["Too few games to rank", "Too few games"], older: [seen ? "Older pick, program had " + nth(seen[1]) + " in " + seen[0] : "Older pick, not ranked", "Older pick"] }[why] || [];
     return '<td class="' + (made ? "dr-made" : "") + (why ? " dr-hole" : "") + '"><strong>' + esc(name) + "</strong><small>#" + pick + " " + esc(team) + " · " + posTag(pos) + wide(league(lg) ? ", " + esc(league(lg)) : "") + "</small><small>" +
       (why ? "<em>" + wide(esc(long)) + narrow(short) + "</em>" : wide("Program: ") + narrow("Prog. ") + nth(rank) + wide(", " + gap(real, rank, "nhl"))) + "</small>" + games(gp, made) + "</td>";
   }
   // One player on the program side: [rank, name, position, league, pick, team, order among ranked players, GP, points, made it, taken later]
-  function programCell(p) {
+  function programCell(p, mixed) {
     if (!p) return "<td></td>";
+    if (p.est) { const [, , , name, pos, lg, pick, team, gp, made] = p.est; return '<td class="dr-eu dr-est' + (made ? " dr-made" : "") + '"><strong>' + esc(name) + "</strong><small>" + estTag + " " + about(p.est) + "</small><small>" + esc(pos) + wide(lg ? ", " + esc(lg) : "") + " · #" + pick + " " + esc(team) + "</small>" + games(gp, made) + "</td>"; }
     const [rank, name, pos, lg, pick, team, real, gp, , made, later] = p;
-    return '<td class="' + (made ? "dr-made" : "") + '"><strong>' + esc(name) + "</strong><small>" + posTag(pos) + wide(", " + esc(lg)) + narrow(pick ? " · #" + pick + " " + esc(team) : "") + "</small><small>" +
+    return '<td class="' + (made ? "dr-made" : "") + '"><strong>' + esc(name) + "</strong><small>" + (mixed ? "<b>" + nth(rank) + "</b> · " : "") + posTag(pos) + wide(", " + esc(lg)) + narrow(pick ? " · #" + pick + " " + esc(team) : "") + "</small><small>" +
       (pick ? wide("Went #" + pick + " " + esc(team) + ", ") + gap(real, rank, "program") : later ? wide("Undrafted, then " + later[0] + " #" + later[1]) + narrow("Later, " + later[0]) : "Undrafted") + "</small>" + games(gp, made) + "</td>";
   }
   // One player in the redraft: [name, position, pick, team, GP, points, or wins for a goalie]
@@ -71,17 +76,31 @@
       (early ? "" : c.blind ? " Blind test: this class wasn’t used to choose the program’s rules." : " Not a blind test: the program’s rules were chosen using the 2010 to 2015 drafts.") + "</p></section>";
   }
   const own = c => (c.europe || 0) + (c.college || 0);   // picks with their own stats and no rank
-  function holes(c) {
+  function holes(c, f) {
     if (c.kind === "next") return "";
-    const h = c.hidden, eu = own(c), n = c.picks - c.shown - eu, parts = [[(h.league || 0) - eu, "from leagues without stats"], [h.own, "goalies in their own list below"], [h.goalie, "goalies without enough stats"], [h.older, "older players passed over in an earlier draft"], [h.few, "with too few games"], [h.none, "forfeited"]].filter(x => x[0]).map(x => x[0] + " " + x[1]);
-    return '<div class="dr-holes"><p><strong>' + (S.all ? "Showing all " + c.picks + " picks." : "Showing " + (c.shown + eu) + " of " + c.picks + " picks.") + "</strong> The program ranked " + c.shown + "." + (eu ? " It has no rank for " + eu + " more, who show their own draft-year stats: " + [c.europe && c.europe + " from Europe", c.college && c.college + " from college"].filter(Boolean).join(" and ") + ". Our data only has Europeans a team picked, and we can’t yet tell how much a college point is worth, so ranking them wouldn’t be fair." : "") + " The other " + n + " can’t be ranked: " + parts.join(", ") + '.</p><button type="button" class="fut-btn dr-toggle" data-all aria-pressed="' + S.all + '">' + (S.all ? "Only players with stats" : "Show all " + c.picks + " picks") + "</button></div>";
+    const h = c.hidden, eu = own(c), placed = S.est ? (f.est || []).length : 0, n = c.picks - c.shown - eu, parts = [[(h.league || 0) - eu, "from leagues without stats"], [h.own, "goalies in their own list below"], [h.goalie, "goalies without enough stats"], [h.older, "older players passed over in an earlier draft"], [h.few, "with too few games"], [h.none, "forfeited"]].filter(x => x[0]).map(x => x[0] + " " + x[1]);
+    return '<div class="dr-holes"><p><strong>' + (S.all ? "Showing all " + c.picks + " picks." : "Showing " + (c.shown + eu) + " of " + c.picks + " picks.") + "</strong> The program ranked " + c.shown + "." + (eu ? " It has no rank for " + eu + " more: " + [c.europe && c.europe + " from Europe", c.college && c.college + " from college"].filter(Boolean).join(" and ") + ". They show their own stats" + (placed ? ", and " + placed + " from Europe’s men’s leagues " + (placed === 1 ? "has" : "have") + " an estimated place or range" : "") + ". College players and Europeans in junior leagues don’t get one: too few past college players to test, and the juniors came out too high." : "") + " The other " + n + " can’t be ranked: " + parts.join(", ") + '.</p><button type="button" class="fut-btn dr-toggle" data-all aria-pressed="' + S.all + '">' + (S.all ? "Only players with stats" : "Show all " + c.picks + " picks") + "</button></div>";
+  }
+  // The program's column with the estimated players put in. A place counts skaters only, so a player goes in just before the skater who has that
+  // place. Everyone the program ranks keeps his own number and order.
+  function mixed(f) {
+    const e = (f.est || []).filter(x => x[0]), out = []; let k = 0, i = 0;
+    for (const p of f.board) { if (p[2] !== "G") { k++; while (i < e.length && e[i][0] <= k) out.push({ est: e[i++] }); } out.push(p); }
+    return out;
+  }
+  function estimates(f) {
+    const e = f.est || [], rough = f.guess ? '<p class="dr-key3"><strong>College, rough guess:</strong> shown beside the actual pick only, never in the program’s order or the score. Only 22 past college players could be checked, too few to know if these guesses are fair.</p>' : "";
+    if (!e.length) return rough;
+    const far = e.filter(x => !x[0]), n = e.length - far.length;
+    return '<div class="pr-row dr-switch" role="group" aria-label="Program column"><button type="button" data-est="1" aria-pressed="' + S.est + '">With Europe, estimated</button><button type="button" data-est="0" aria-pressed="' + !S.est + '">Program order only</button></div>' +
+      (S.est ? '<p class="dr-key3">' + estTag + " " + (n ? num(n, "European", "Europeans") + " from men’s leagues " + (n === 1 ? "sits" : "sit") + " in the program’s column at an estimated place, with the range it could be. " : "") + "They aren’t part of the program’s order or the score, and nobody the program ranks moves because of them." + (far.length ? " For " + far.length + " more, only a range is fair: " + far.slice(0, 12).map(x => esc(x[3]) + " (" + between(x) + ")").join(", ") + (far.length > 12 ? " and " + (far.length - 12) + " others" : "") + "." : "") + "</p>" : "") + rough;
   }
   function list(c, f) {
     if (c.kind === "next") return '<ol class="dr-next">' + f.board.slice(0, S.shown).map(p => "<li><b>" + p[0] + "</b><div><strong>" + esc(p[1]) + "</strong>" + old(p[12]) + "<small>" + posTag(p[2]) + ", " + esc(p[3]) + "</small></div><small>" + num(p[11], "game", "games") + (p[11] < (p[2] === "G" ? 10 : 15) ? "<em>Few games</em>" : "") + "</small></li>").join("") + "</ol>";
     const g32 = f.board.slice(0, 32).filter(p => p[2] === "G").length;
-    const left = S.all ? f.picks : f.picks.filter(p => !p[10] || p[12]), n = Math.min(S.shown, left.length); let rows = "";
-    for (let i = 0; i < n; i++) rows += "<tr><th scope=\"row\">" + (i + 1) + "</th>" + nhlCell(left[i]) + programCell(f.board[i]) + redraftCell((f.redraft || [])[i], i + 1) + "</tr>";
-    return (g32 ? '<p class="dr-key3"><strong>Goalies:</strong> ' + g32 + " of the program’s first 32. Look for " + posTag("G") + ".</p>" : "") + '<table class="dr-table"><thead><tr><th scope="col"><span class="dr-sr">Spot</span></th><th scope="col">NHL draft</th><th scope="col">Program</th><th scope="col" class="dr-re">Redraft' + (c.kind === "early" ? " so far" : "") + '</th></tr></thead><tbody>' + rows + "</tbody></table>";
+    const on = S.est && !!(f.est || []).length, prog = on ? mixed(f) : f.board, left = S.all ? f.picks : f.picks.filter(p => !p[10] || p[12]), n = Math.min(S.shown, left.length); let rows = "";
+    for (let i = 0; i < n; i++) rows += "<tr><th scope=\"row\">" + (i + 1) + "</th>" + nhlCell(left[i], f) + programCell(prog[i], on) + redraftCell((f.redraft || [])[i], i + 1) + "</tr>";
+    return estimates(f) + (g32 ? '<p class="dr-key3"><strong>Goalies:</strong> ' + g32 + " of the program’s first 32. Look for " + posTag("G") + ".</p>" : "") + '<table class="dr-table"><thead><tr><th scope="col"><span class="dr-sr">Spot</span></th><th scope="col">NHL draft</th><th scope="col">Program</th><th scope="col" class="dr-re">Redraft' + (c.kind === "early" ? " so far" : "") + '</th></tr></thead><tbody>' + rows + "</tbody></table>";
   }
   const total = (c, f) => c.kind === "next" ? f.board.length : S.all ? c.picks : c.shown + own(c);
   function classes() {
@@ -101,7 +120,7 @@
       sel.value = S.year; $("drPrev").disabled = S.year === years[0]; $("drNext").disabled = S.year === last;
       const scored = ix.classes.filter(x => x.kind === "scored").pop().year;
       $("drChips").innerHTML = [[last, "Projection"], [last - 1, "Latest draft"], [scored, "Latest full score"], [2015, "McDavid’s draft"], [2005, "First draft"]].map(([y, l]) => '<button type="button" class="podds-chip' + (y === S.year ? " active" : "") + '" data-year="' + y + '">' + l + "<small>" + y + "</small></button>").join("");
-      $("drScore").innerHTML = score(c); $("drHoles").innerHTML = holes(c); $("drList").innerHTML = (c.kind === "next" ? "" : '<p class="dr-key3"><strong>Redraft</strong> is hindsight, not a prediction: the class in order of NHL points so far, with defensemen’s points counting extra because forwards score more. Goalies go in by wins: one near the top of the goalies from those years sits near the top here. ' + (c.kind === "early" ? "These careers have barely started, so it will change a lot." : "Any league counts, so it includes players the program couldn’t rank.") + "</p>") + list(c, f); $("drGoalies").innerHTML = goalies(c, f);
+      $("drScore").innerHTML = score(c); $("drHoles").innerHTML = holes(c, f); $("drList").innerHTML = (c.kind === "next" ? "" : '<p class="dr-key3"><strong>Redraft</strong> is hindsight, not a prediction: the class in order of NHL points so far, with defensemen’s points counting extra because forwards score more. Goalies go in by wins: one near the top of the goalies from those years sits near the top here. ' + (c.kind === "early" ? "These careers have barely started, so it will change a lot." : "Any league counts, so it includes players the program couldn’t rank.") + "</p>") + list(c, f); $("drGoalies").innerHTML = goalies(c, f);
       const left = total(c, f) - S.shown; $("drMore").classList.toggle("hidden", left <= 0); $("drMore").textContent = "Show " + Math.min(STEP, left) + " more of " + left + " left";
       $("drNote").innerHTML = c.kind === "next" ? "" : "✓ and green mean 100 NHL games within five seasons of the draft, or 50 within seven for a goalie. “Higher” and “later” in the first two columns compare a player’s spots among the players the program ranks. In the redraft, they compare with where he really went. Undrafted players join the class of their first eligible year. NHL stats run through " + day(ix.through) + "." + (own(c) ? ' Stats for European and college picks are from the season before the draft: GP is games, G goals, A assists. They come from the NHL’s player pages and from <a href="https://en.wikipedia.org/" target="_blank" rel="noopener">Wikipedia</a> as saved Dec 24, 2026 (by its contributors, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, shortened here). Most of the European tables there don’t name a source, and many of the college ones cite Elite Prospects.' : "");
       classes();
@@ -114,7 +133,8 @@
     $("drPrev").addEventListener("click", () => pick(S.year - 1)); $("drNext").addEventListener("click", () => pick(S.year + 1));
     $("drMore").addEventListener("click", () => { S.shown += STEP; render(); });
     $("draft").addEventListener("click", e => {
-      const b = e.target.closest("[data-year],[data-all]"); if (!b) return;
+      const b = e.target.closest("[data-year],[data-all],[data-est]"); if (!b) return;
+      if ("est" in b.dataset) { S.est = b.dataset.est === "1"; return void render().then(() => document.querySelector('#drList [data-est="' + b.dataset.est + '"]')?.focus({ preventScroll: true })); }
       if ("all" in b.dataset) { S.all = !S.all; S.shown = STEP; return void render().then(() => document.querySelector("#drHoles [data-all]")?.focus({ preventScroll: true })); }
       pick(b.dataset.year); if (b.closest("#drClasses")) $("draft").scrollIntoView();
     });
