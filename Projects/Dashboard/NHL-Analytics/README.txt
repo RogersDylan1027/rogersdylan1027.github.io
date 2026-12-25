@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.9.4
+0.9.7
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -1011,3 +1011,32 @@ VERSION 0.9.4 CHANGES
 - College stats are from Wikipedia as saved on December 24, 2026 (CC BY-SA 4.0), credited on the page, which says that nearly all of
   those tables cite Elite Prospects.
 - No other tab, forecast or database change.
+
+Version 0.9.7: One player list on Player Comparison and Prospects
+
+Player Comparison and Prospects hold the same people, everyone who played college included.
+
+VERSION 0.9.7 CHANGES
+=====================
+- Player Comparison: 11,485 people, up from 4,244. 6,217 of them played college. 6,451 have a comparison, 1,136 of those on college stats.
+- A player who wasn't on the list before is compared on stats from last season or this one. Last season's get an "Old stats" tag that says so. Everyone's college
+  seasons are listed on his page.
+- College stats from 2024-25, one season older, show his own stats and "Expected to become", and nothing else. Older college stats show his own stats alone.
+  Nothing has tested older junior, AHL, ECHL or European stats, so those have no comparison either.
+- Each part of a college comparison says how far to trust it. "If he jumped to the NHL now": the order is proven (.653 against .468 for an average player of the
+  same age, position and league), the numbers aren't (17% high for players who started in the AHL or ECHL, 22% low for those who went straight to the NHL).
+  Similar players: not proven. "Expected to become": likely, better than the average player in 10 of 10 seasons, on 98 players who reached 50 or more later NHL
+  games, so it describes players who made it.
+- No chance of making the NHL is shown for them here, and no look-alike prospects: read as a chance, those said twice too many. Prospects has its own chance.
+- Someone who can't be compared fairly can still be found. He has his own stats and the reason: goalies, no stats, old stats, no birth date, too few
+  games, or a league whose stats can't be read as NHL stats yet.
+- Prospects: everyone who isn't ranked is in a "Not ranked" list below the ranking, with his own stats and the reason. Search and every
+  menu work on both. NHL players are marked and stay outside the order, because the ranking is a chance of making the NHL.
+- No rank, chance or existing comparison changed.
+- Both tabs read the same table, so they can't drift apart. New players join both in the weekly update.
+- The Draft tab stays a history of draft classes, Future stays each team's lineup, and Roster Simulation keeps NHL rosters and drafted
+  prospects.
+- College stats are from Wikipedia as saved on December 24, 2026 (CC BY-SA 4.0), credited on both pages, which say that nearly all of
+  those tables cite Elite Prospects.
+- Until the new table is published, both tabs work as in 0.9.4.
+- Versions 0.9.5 and 0.9.6 are other changes that wait for approval. No database change.
