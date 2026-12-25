@@ -1018,13 +1018,16 @@ Player Comparison and Prospects hold the same people, everyone who played colleg
 
 VERSION 0.9.7 CHANGES
 =====================
-- Player Comparison: 11,485 people, up from 4,244. 6,217 of them played college. 5,764 have a comparison, 449 of those on college stats.
-- A player who wasn't on the list before is compared only on stats from last season or this one. Last season's get an "Old stats" tag that says so. Everyone's
-  college seasons are listed on his page.
-- Older stats get no comparison. In testing, college stats a season older were further off than an average player's of the same age. Nothing has tested older
-  junior, AHL, ECHL or European stats, so they have the same limit.
-- A comparison built on college stats says what testing found: better than the average player for the few who went straight to the NHL, no better for those who
-  went to the AHL or ECHL first, where it read about 17% high.
+- Player Comparison: 11,485 people, up from 4,244. 6,217 of them played college. 6,451 have a comparison, 1,136 of those on college stats.
+- A player who wasn't on the list before is compared on stats from last season or this one. Last season's get an "Old stats" tag that says so. Everyone's college
+  seasons are listed on his page.
+- College stats from 2024-25, one season older, show his own stats and "Expected to become", and nothing else. Older college stats show his own stats alone.
+  Nothing has tested older junior, AHL, ECHL or European stats, so those have no comparison either.
+- Each part of a college comparison says how far to trust it. "If he jumped to the NHL now": the order is proven (.653 against .468 for an average player of the
+  same age, position and league), the numbers aren't (17% high for players who started in the AHL or ECHL, 22% low for those who went straight to the NHL).
+  Similar players: not proven. "Expected to become": likely, better than the average player in 10 of 10 seasons, on 98 players who reached 50 or more later NHL
+  games, so it describes players who made it.
+- No chance of making the NHL is shown for them here, and no look-alike prospects: read as a chance, those said twice too many. Prospects has its own chance.
 - Someone who can't be compared fairly can still be found. He has his own stats and the reason: goalies, no stats, old stats, no birth date, too few
   games, or a league whose stats can't be read as NHL stats yet.
 - Prospects: everyone who isn't ranked is in a "Not ranked" list below the ranking, with his own stats and the reason. Search and every
