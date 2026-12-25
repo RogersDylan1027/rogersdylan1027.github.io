@@ -2,7 +2,7 @@
 // Reads data/draft/index.json and data/draft/YEAR.json, written by draft/build_draft_page.py in NHL-Predictions (results only).
 (() => {
   "use strict";
-  const V = "?v=0.8.0", DIR = "./data/draft/", STEP = 32;
+  const V = "?v=0.8.1", DIR = "./data/draft/", STEP = 32;
   const $ = id => document.getElementById(id);
   const esc = v => String(v ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
   const S = { index: null, files: new Map(), year: 0, all: false, shown: STEP, started: false, seq: 0 };

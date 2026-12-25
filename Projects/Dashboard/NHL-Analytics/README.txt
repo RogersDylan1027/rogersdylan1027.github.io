@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.8.0
+0.8.1
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -895,3 +895,13 @@ VERSION 0.8.0 CHANGES
   results only and are built by draft/build_draft_page.py in NHL-Predictions. The service worker reads them from the
   network first, like the replay and playoff odds.
 - 0.7.4 is held for Roster Simulation (PR 3). No other tab, forecast or database change.
+
+Version 0.8.1: Draft games fixed
+
+NHL games on the Draft tab were missing for players who made their debut this season.
+
+VERSION 0.8.1 CHANGES
+=====================
+- 36 drafted players who debuted in 2026-27 showed "No NHL games", Gavin McKenna (28 games) among them. They now show their games.
+- 18 players picked a year or more after their first draft said "Undrafted" in the program's column. They now say when they went.
+- No order, score or class count changed. Data and version only.
