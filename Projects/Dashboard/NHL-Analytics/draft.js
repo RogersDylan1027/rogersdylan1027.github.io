@@ -2,7 +2,7 @@
 // Reads data/draft/index.json and data/draft/YEAR.json, written by draft/build_draft_page.py in NHL-Predictions (results only).
 (() => {
   "use strict";
-  const V = "?v=0.8.2", DIR = "./data/draft/", STEP = 32;
+  const V = "?v=0.9.0", DIR = "./data/draft/", STEP = 32;
   const $ = id => document.getElementById(id);
   const esc = v => String(v ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
   const S = { index: null, files: new Map(), year: 0, all: false, shown: STEP, started: false, seq: 0 };
@@ -32,6 +32,7 @@
   function nhlCell(p) {
     if (!p) return "<td></td>";
     const [pick, team, name, pos, lg, real, rank, gp, , made, why, seen] = p;
+    if (why === "none") return '<td class="dr-hole"><strong>Forfeited pick</strong><small>#' + pick + " " + esc(team) + "</small></td>";
     const [long, short] = { league: ["No stats for this league", "No stats"], goalie: ["Goalie, not ranked", "Not ranked"], few: ["Too few games to rank", "Too few games"], older: [seen ? "Older pick, program had " + nth(seen[1]) + " in " + seen[0] : "Older pick, not ranked", "Older pick"] }[why] || [];
     return '<td class="' + (made ? "dr-made" : "") + (why ? " dr-hole" : "") + '"><strong>' + esc(name) + "</strong><small>#" + pick + " " + esc(team) + " · " + esc(pos) + wide(league(lg) ? ", " + esc(league(lg)) : "") + "</small><small>" +
       (why ? "<em>" + wide(esc(long)) + narrow(short) + "</em>" : wide("Program: ") + narrow("Prog. ") + nth(rank) + wide(", " + gap(real, rank, "nhl"))) + "</small>" + games(gp, made) + "</td>";
@@ -65,7 +66,7 @@
   }
   function holes(c) {
     if (c.kind === "next") return "";
-    const h = c.hidden, n = c.picks - c.shown, parts = [[h.league, "from leagues without stats"], [h.goalie, "goalies"], [h.older, "older players passed over in an earlier draft"], [h.few, "with too few games"]].filter(x => x[0]).map(x => x[0] + " " + x[1]);
+    const h = c.hidden, n = c.picks - c.shown, parts = [[h.league, "from leagues without stats"], [h.goalie, "goalies"], [h.older, "older players passed over in an earlier draft"], [h.few, "with too few games"], [h.none, "forfeited"]].filter(x => x[0]).map(x => x[0] + " " + x[1]);
     return '<div class="dr-holes"><p><strong>' + (S.all ? "Showing all " + c.picks + " picks." : "Showing " + c.shown + " of " + c.picks + " picks.") + "</strong> The program couldn’t rank the other " + n + ": " + parts.join(", ") + '.</p><button type="button" class="fut-btn dr-toggle" data-all aria-pressed="' + S.all + '">' + (S.all ? "Only players with stats" : "Show all " + c.picks + " picks") + "</button></div>";
   }
   function list(c, f) {
