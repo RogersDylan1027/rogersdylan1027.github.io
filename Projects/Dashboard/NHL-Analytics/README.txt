@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.8.1
+0.8.3
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -877,11 +877,54 @@ VERSION 0.7.3 CHANGES
 - Display only: the prediction model, Roster Simulation, the Pi scheduler and the database are unchanged.
 - Brought onto 0.7.2 from the December 10 draft (PR 26). 0.6.9 and then 0.7.1 were held for it, but both ended up below the live version, so it ships as 0.7.3.
 
-Version 0.8.1: Roster Simulation Without Shiny
+Version 0.8.0: Draft
+
+Each real NHL draft beside the program's own order for the same class, and what the players became.
+
+VERSION 0.8.0 CHANGES
+=====================
+- New Draft tab (#draft) after Player Comparison. Pick any draft from 2005 to 2026, or the 2027 projection.
+- Two columns, on a phone too: the real picks and the program's order. Each player shows the real pick and team, the
+  program's spot, the gap between them, and NHL games so far. Green with a check means 100 NHL games within five seasons.
+- It opens on the players the program has stats on. A box above the list says how many picks are missing and why (leagues
+  without stats, goalies, older players, too few games), and one tap shows every pick with its reason.
+- Each class from 2005 to 2021 is scored on the first 32 from each side. Later classes say it is too early.
+- It says which classes are a blind test (2005-09, 2016-21) and that every past order was rebuilt in December 2026.
+- 2027 warns about small samples and is not locked.
+- New draft.js and data/draft (index.json plus one file per year, about 25 KB each, loaded only when picked). The files hold
+  results only and are built by draft/build_draft_page.py in NHL-Predictions. The service worker reads them from the
+  network first, like the replay and playoff odds.
+- 0.7.4 is held for Roster Simulation (PR 3). No other tab, forecast or database change.
+
+Version 0.8.1: Draft games fixed
+
+NHL games on the Draft tab were missing for players who made their debut this season.
+
+VERSION 0.8.1 CHANGES
+=====================
+- 36 drafted players who debuted in 2026-27 showed "No NHL games", Gavin McKenna (28 games) among them. They now show their games.
+- 18 players picked a year or more after their first draft said "Undrafted" in the program's column. They now say when they went.
+- No order, score or class count changed. Data and version only.
+
+Version 0.8.2: Redraft column
+
+A third column on the Draft tab: each class in order of what its players did in the NHL.
+
+VERSION 0.8.2 CHANGES
+=====================
+- New Redraft column beside NHL draft and Program. It is hindsight, and says so: career NHL points through the data date, with
+  defensemen's points raised because forwards score more. Each player shows where he really went, points and games.
+- Any league counts, so players the program couldn't rank, like Jack Eichel, are in it. Undrafted players join the class of their
+  first eligible year. Classes from 2022 on say "so far".
+- Goalies have their own list under the table, by NHL wins.
+- Phone wording is shorter so three columns fit at 320 px and up.
+- NHL games added for 7 drafted players whose names or numbers didn't link, TJ Galiardi and Frederik Andersen among them.
+
+Version 0.8.3: Roster Simulation Without Shiny
 
 Roster Simulation shows the model's published matchups instead of embedding the Shiny app.
 
-VERSION 0.8.1 CHANGES
+VERSION 0.8.3 CHANGES
 =====================
 - The shinyapps.io frame is gone. Pick an away and a home team (or swap them) to see that matchup on the same card as
   Today: win chances and bar, goalies, projected score, expected margin, top point chances and every player's chances.
@@ -905,22 +948,3 @@ VERSION 0.8.1 CHANGES
   the run carries on and shows when you come back. Your last 5 runs are listed. Limits: one run at a time, 10 a day,
   200 a month across everyone to start. Until the database change and function are switched on, the section says so.
 - The page holds no model math. The prediction model, the other tabs and the Pi are unchanged.
-
-Version 0.8.0: Draft
-
-Each real NHL draft beside the program's own order for the same class, and what the players became.
-
-VERSION 0.8.0 CHANGES
-=====================
-- New Draft tab (#draft) after Player Comparison. Pick any draft from 2005 to 2026, or the 2027 projection.
-- Two columns, on a phone too: the real picks and the program's order. Each player shows the real pick and team, the
-  program's spot, the gap between them, and NHL games so far. Green with a check means 100 NHL games within five seasons.
-- It opens on the players the program has stats on. A box above the list says how many picks are missing and why (leagues
-  without stats, goalies, older players, too few games), and one tap shows every pick with its reason.
-- Each class from 2005 to 2021 is scored on the first 32 from each side. Later classes say it is too early.
-- It says which classes are a blind test (2005-09, 2016-21) and that every past order was rebuilt in December 2026.
-- 2027 warns about small samples and is not locked.
-- New draft.js and data/draft (index.json plus one file per year, about 25 KB each, loaded only when picked). The files hold
-  results only and are built by draft/build_draft_page.py in NHL-Predictions. The service worker reads them from the
-  network first, like the replay and playoff odds.
-- 0.7.4 is held for Roster Simulation (PR 3). No other tab, forecast or database change.
