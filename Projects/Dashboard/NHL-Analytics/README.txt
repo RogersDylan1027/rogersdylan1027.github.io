@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.9.4
+0.9.5
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -1010,4 +1010,19 @@ VERSION 0.9.4 CHANGES
 - New College choice in the league menu. 36 college picks leave the not-ranked lists.
 - College stats are from Wikipedia as saved on December 24, 2026 (CC BY-SA 4.0), credited on the page, which says that nearly all of
   those tables cite Elite Prospects.
+- No other tab, forecast or database change.
+
+Version 0.9.5: Fairer junior chances on Prospects
+
+Junior players' chances come down a little, because past ones added up too high.
+
+VERSION 0.9.5 CHANGES
+=====================
+- Prospects tab: junior skaters come down by up to 4 points, ECHL skaters to almost zero and AHL skaters by half a point or less. Goalies,
+  college skaters and the "Stats only" list stay as they were. Inside each group nobody passes anybody.
+- Proven on 2016-17 to 2021-22: more accurate chances in 6 of 6 seasons. The order is no better, and the page says so.
+- "How well it has done" has the new numbers for each list.
+- Draft tab: five players with a wrong birth date in the junior data are linked to their own NHL games: Tyson Jost, Jamie Benn, Curtis
+  McKenzie, Domenick Fensore and Casey Bailey. Cameron Hughes leaves the 2014 class, because his first draft was 2015.
+- Jost was 27th in the program's 2016 order and made it, so the program's average goes from 11.3 to 11.4. Teams stay at 14.2.
 - No other tab, forecast or database change.
