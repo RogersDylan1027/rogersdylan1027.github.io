@@ -5,7 +5,7 @@
 // the same people. They get their own stats and a reason, never a rank, and nobody in the ranking moves because of them.
 (() => {
   "use strict";
-  const URL_ = "./data/prospects/index.json?v=0.9.11", STEP = 50;
+  const URL_ = "./data/prospects/index.json?v=0.9.12", STEP = 50;
   // A draft year after the latest one is offered only with ENOUGH players first eligible that year, and at most AHEAD drafts out:
   // the furthest that past seasons can check. The page opens on the latest draft.
   const ENOUGH = 100, AHEAD = 2;
@@ -28,7 +28,7 @@
   const chance = r => S.v ? r[10] : r[8];
   // A chance as it reads on screen, and what to say beside it. Both tabs use these two, so one player can't read two ways.
   const shown = (r, v) => r[13] === 2 || r[13] === 3 ? "Est." : pct(v ? r[10] : r[8]) + (r[13] === 1 && !v ? "+" : "");
-  const caution = (r, v) => r[13] === 1 && !v ? "Shown as " + pct(r[8]) + " or more. Too few past players like him to say how much more." : r[13] === 4 ? "Passed over and on last season’s stats. Chances like his read about 1.5 times too high in testing." : r[13] > 1 ? (r[13] === 3 ? "Rough estimate" : "Estimate") + " from his " + r[2] + " stats. His chance can’t be checked, and could be half or double." : "";
+  const caution = (r, v) => r[13] === 1 && !v ? "Shown as " + pct(r[8]) + " or more. Too few past players like him to say how much more." : r[13] === 4 ? "Passed over and on last season’s stats. Chances like his read about 1.7 times too high in testing." : r[13] > 1 ? (r[13] === 3 ? "Rough estimate" : "Estimate") + " from his " + r[2] + " stats. His chance can’t be checked, and could be half or double." : "";
   // Eligible by the chosen draft: drafted, passed over, or first eligible that year or before.
   const by = (r, y) => kind(r) !== "n" || r[7] <= y;
   const row = (r, place, spot) => '<li><b>' + place + "</b><div><strong>" + esc(r[0]) + "</strong>" + (r[12] ? ' <span class="old-tag">Old stats: ' + esc(r[12]) + "</span>" : "") + "<small>" + r[1] + ", " + esc(r[2]) + ", age " + (r[15] ? "about " : "") + r[3] + " · " + r[4] + " GP, " + (r[1] === "G" ? r[5].toLocaleString("en-US") + " shots, ." + String(r[6]).padStart(3, "0") : r[5] + " G, " + r[6] + " A") + "</small><small><i class=\"" + kind(r) + '">' + esc(status(r)) + "</i>" + (r[11] ? " " + num(r[11], "NHL game", "NHL games") : "") + (r[4] < (r[1] === "G" ? 10 : 15) ? " <em>Few games</em>" : "") + "</small>" + (caution(r, S.v) ? "<small>" + esc(caution(r, S.v)) + "</small>" : "") + (spot ? '<small class="pr-spot">' + spot + "</small>" : "") + '</div><span class="pr-pct"><strong>' + shown(r, S.v) + '</strong><span class="pr-bar" aria-hidden="true"><i style="width:' + Math.max(1, chance(r)) + '%"></i></span></span></li>';

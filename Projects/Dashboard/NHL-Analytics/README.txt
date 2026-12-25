@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.9.11
+0.9.12
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -1102,3 +1102,17 @@ VERSION 0.9.11 CHANGES
 - The chance comes from one place, the ranking file, so any later correction shows on both tabs by itself.
 - No rank, chance on Prospects or comparison changed. No other tab, forecast or database change.
 - 0.9.10 is the Roster Simulation update, which waits for approval.
+
+Version 0.9.12: Last season's juniors go back up
+
+Juniors rated on last season's stats get back the chances they had before 0.9.9.
+
+VERSION 0.9.12 CHANGES
+======================
+- 136 of them go up by up to 5 points: Landon DuPont is 76% again, up from 72%. Nobody goes down.
+- Why: the test behind that step had left out players who were in the NHL by then. With them in, these juniors read about right before it:
+  90 said, 80 made it. Moving them was no more accurate, better in 3 of 5 seasons by next to nothing.
+- Juniors on this season's stats and ECHL skaters keep the 0.9.9 change, which that fault didn't touch.
+- Players passed over in the draft and on last season's stats: their chances read about 1.7 times too high in testing.
+- With the same stats and age, one of last season's juniors can again sit a little above one of this season's.
+- Player Comparison follows by itself. No other tab, forecast or database change.
