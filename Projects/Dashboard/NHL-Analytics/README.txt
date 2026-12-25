@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.9.11
+0.9.12
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -1100,3 +1100,19 @@ VERSION 0.9.11 CHANGES
 - The chance comes from one place, the ranking file, so any later correction shows on both tabs by itself.
 - No rank, chance on Prospects or comparison changed. No other tab, forecast or database change.
 - 0.9.10 is the Roster Simulation update, which waits for approval.
+
+Version 0.9.12: Estimated places for Europe on the Draft tab
+
+Picks from Europe's men's leagues get an estimated place in the program's column, with the range it could be.
+
+VERSION 0.9.12 CHANGES
+======================
+- 187 picks from 2006 to 2026 get an estimate: 80 a place in the program's column, like Ivar Stenberg 2nd (1st to 7th) in 2026, and 107
+  a range only, because past the 32nd place a single number would look surer than it is.
+- They're marked as estimates and have a switch. "Program order only" shows the column as it was.
+- The program's order, everyone's number in it and every score against NHL teams are unchanged. No estimate counts in a score.
+- Each place comes from the player's own stats, adjusted for how hard each league is to score in, using only seasons that had ended by that draft.
+- Likely, not proven. In the 2005 to 2021 drafts, 62 of these players landed in the first 32 and 43 made it (69%), against 16 of the 62 juniors
+  they came in ahead of (26%). Our data is missing many Europeans who never made it; allowing for that, it's about 60%.
+- College players get no place: only 22 past ones could be tested. Europeans in junior leagues get none either: the test put them too high.
+- No other tab, forecast or database change. 0.9.10 is the Roster Simulation update, which waits for approval.

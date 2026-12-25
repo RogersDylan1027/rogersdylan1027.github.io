@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>NHL Analytics · Version 0.9.11</title>
-  <meta name="description" content="My Dashboard NHL Analytics · Version 0.9.11 · Playoff odds by date">
+  <title>NHL Analytics · Version 0.9.12</title>
+  <meta name="description" content="My Dashboard NHL Analytics · Version 0.9.12 · Playoff odds by date">
   <meta name="theme-color" content="#f2f5f9" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0b111c" media="(prefers-color-scheme: dark)">
   <script src="../dashboard-config.js?v=0.11.4-nhl6"></script>
@@ -156,7 +156,7 @@
     .dr-holes{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin:0 0 12px;padding:12px 14px;border:1px dashed var(--muted);border-radius:12px}.dr-holes p{margin:0;flex:1 1 240px;font-size:13px;line-height:1.45}
     .dr-table{width:100%;table-layout:fixed;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px}.dr-table th{padding:9px 6px;color:var(--muted);font-size:12px;text-align:left}.dr-table th:first-child{width:34px;text-align:center;vertical-align:top;font-variant-numeric:tabular-nums}.dr-table td{padding:9px 8px;vertical-align:top;border-top:1px solid var(--line2);border-left:1px solid var(--line2);overflow-wrap:anywhere}.dr-table tbody th{border-top:1px solid var(--line2);padding-top:11px}
     .dr-table strong{display:block;font-size:14px;line-height:1.25}.dr-table small{display:block;margin-top:2px;color:var(--muted);font-size:12px;line-height:1.35}.dr-gp{display:block;margin-top:3px;font-size:12px;font-weight:700}.dr-gp b{color:var(--good);margin-right:4px}.dr-made{background:var(--good-soft)}.dr-hole strong{color:var(--muted)}.dr-table em,.dr-next em{font-style:normal;font-weight:700;color:var(--warn)}
-    .dr-tag{display:inline-block;margin:2px 0;padding:0 6px;border:1px solid var(--muted);border-radius:999px;color:var(--text);font-size:11px;font-weight:700;line-height:1.55}.dr-tag.g{border-color:var(--accent);color:var(--accent)}.dr-tag.eu{border-style:dashed}.dr-eu small b,.dr-eu .dr-tag{color:var(--text)}.dr-table .dr-own{font-weight:700}#drNote a,#prCredit a{color:var(--accent)}
+    .dr-tag{display:inline-block;margin:2px 0;padding:0 6px;border:1px solid var(--muted);border-radius:999px;color:var(--text);font-size:11px;font-weight:700;line-height:1.55}.dr-tag.g{border-color:var(--accent);color:var(--accent)}.dr-tag.eu{border-style:dashed}.dr-eu small b,.dr-eu .dr-tag,.dr-table td small b{color:var(--text)}.dr-est{border-left:3px dashed var(--accent)!important}.dr-table .dr-own{font-weight:700}#drNote a,#prCredit a{color:var(--accent)}
     .dr-n{display:none}.dr-table th.dr-re,.dr-table td.dr-re{background:var(--accent-soft)}.dr-key3{margin:0 0 10px;font-size:13px;line-height:1.5}.dr-next.dr-goalies{margin-top:12px;padding:0;border:0}
     @media(max-width:699px){.dr-w{display:none}.dr-n{display:inline}.dr-table th:first-child{width:26px;padding-left:2px;padding-right:2px}.dr-table td{padding:8px 6px}.dr-table strong{font-size:13px;overflow-wrap:break-word}.dr-table small,.dr-gp{font-size:11.5px}}
     .dr-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.dr-next{list-style:none;margin:0;padding:0 14px;background:var(--card);border:1px solid var(--line);border-radius:14px}.dr-next li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line2)}.dr-next li:last-child{border-bottom:0}.dr-next small{display:block;color:var(--muted);font-size:12px;text-align:right}.dr-next div small{text-align:left}.dr-next em{display:block}
@@ -172,7 +172,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <button class="back" id="backBtn" type="button" aria-label="Back to Dashboard">Dashboard</button>
-      <div class="brand"><h1>NHL Analytics</h1><p>Version 0.9.11 · Current model Overview</p></div>
+      <div class="brand"><h1>NHL Analytics</h1><p>Version 0.9.12 · Current model Overview</p></div>
       <button class="refresh" id="refreshBtn" type="button" aria-label="Refresh NHL data">Refresh</button>
     </div>
     <div class="nav-wrap"><nav class="tabs" role="tablist" aria-label="NHL Analytics sections">
@@ -297,7 +297,7 @@
       <section class="panel dr-panel"><h3>Every scored draft</h3><div id="drClasses"></div></section>
       <section class="panel ov-method"><div class="panel-head"><h3>How the program's order is made</h3></div>
         <p>It ranks skaters in their first year of draft eligibility, using that season's scoring, age, position and league. It never sees where a player was picked.</p>
-        <ul class="podds-method"><li><strong>Who it can rank:</strong> players with 10 or more games in the OHL, WHL, QMJHL, USHL or BCHL. That includes the US program's USHL games.</li><li><strong>Who it can't:</strong> college, Europe, high school, and players passed over in an earlier draft.</li><li><strong>Goalies:</strong> they have their own bar, 50 NHL games in seven seasons, because teams carry fewer goalies and they arrive later. The program puts each one beside skaters with about the same chance of making it.</li><li><strong>Likely, not proven:</strong> goalies in the same list added half a player who made it to the first 32, on average, for 2012 to 2019. That rests on only 4 goalies. No skater moved past another.</li><li><strong>Not proven yet:</strong> this is the newest version of the skater order. It did better than the last one on the drafts used to build it, but on the other drafts the gain is small enough to be luck.</li><li><strong>Rebuilt afterwards:</strong> the orders for 2005 to 2026 were made in December 2026, from only that season's stats. No prediction was saved before those drafts.</li></ul>
+        <ul class="podds-method"><li><strong>Who it can rank:</strong> players with 10 or more games in the OHL, WHL, QMJHL, USHL or BCHL. That includes the US program's USHL games.</li><li><strong>Who it can't:</strong> college, Europe, high school, and players passed over in an earlier draft. Some Europeans get an estimate instead.</li><li><strong>Likely, not proven: estimated places for Europe.</strong> Picks from Europe's men's leagues get a place from their own stats, adjusted for how hard each league is to score in, using only seasons that had ended by that draft. In the 2005 to 2021 drafts, 62 of them landed in the first 32 and 69% played 100 NHL games within five seasons, against 26% of the 62 juniors they came in ahead of. Our data is missing many Europeans who never made it, so about 60% is fairer.</li><li><strong>No place yet:</strong> college players, because only 22 past ones could be tested, and Europeans in junior leagues, because the test put them too high.</li><li><strong>Goalies:</strong> they have their own bar, 50 NHL games in seven seasons, because teams carry fewer goalies and they arrive later. The program puts each one beside skaters with about the same chance of making it.</li><li><strong>Likely, not proven:</strong> goalies in the same list added half a player who made it to the first 32, on average, for 2012 to 2019. That rests on only 4 goalies. No skater moved past another.</li><li><strong>Not proven yet:</strong> this is the newest version of the skater order. It did better than the last one on the drafts used to build it, but on the other drafts the gain is small enough to be luck.</li><li><strong>Rebuilt afterwards:</strong> the orders for 2005 to 2026 were made in December 2026, from only that season's stats. No prediction was saved before those drafts.</li></ul>
       </section>
     </section>
     <section id="prospects" role="tabpanel" class="view">
@@ -361,10 +361,10 @@
   </main>
   <footer class="footer">NHL Analytics reads model outputs produced by the NHL-Predictions repository. It does not recalculate or replace the prediction model.</footer>
 </div>
-<script src="./nhl-analytics.js?v=0.9.11"></script>
+<script src="./nhl-analytics.js?v=0.9.12"></script>
 <script src="./playoff-odds.js?v=0.7.0"></script>
 <script src="./future-games.js?v=0.7.2"></script>
-<script src="./draft.js?v=0.9.11"></script>
+<script src="./draft.js?v=0.9.12"></script>
 <script src="./prospects.js?v=0.9.11"></script>
 </body>
 </html>
