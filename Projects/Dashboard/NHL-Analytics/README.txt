@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.7.0
+0.8.0
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -848,3 +848,50 @@ VERSION 0.7.0 CHANGES
 - How far ahead to trust the numbers is not measured yet, and the tab says so.
 - Player shots are left out.
 - Today, Games, Overview, Playoff Odds and the other tabs are unchanged.
+
+Version 0.7.2: How Far Ahead To Trust Future Games
+
+The Future tab shows how well picks made that far ahead did in past seasons.
+
+VERSION 0.7.2 CHANGES
+=====================
+- Under the picked date: how often picks made about that far ahead were right, next to the same games on game morning. It changes with the date.
+- How Far Ahead Can You Trust This? lists the tested distances (about 15, 31, 61 and 91 days), how many listed skaters played,
+  and how the 1+ point chances held up.
+- The figures come from a test on 2013-14 to 2025-26 with only what was known at the time. They are written in the page and don't change daily.
+- No forecast, data file or other tab changes. 0.7.1 is kept for the Player Comparison tab.
+
+Version 0.7.3: Player Comparison
+
+Search published NHL player and prospect comparisons from a new Player Comparison tab.
+
+VERSION 0.7.3 CHANGES
+======================
+- New Player Comparison tab between Betting and Roster Simulation. It searches nhl_player_comparisons by name for
+  signed-in NHL Analytics users (the same Supabase rules as before) and shows a player's own seasons, the most similar
+  players, blends, and the expected next season. Prospect rows work even with no NHL games.
+- Search: the light name list (no comparison data) is read once per visit, 1,000 rows at a time, and filtered on each
+  keystroke. From the first letter every match can be picked from a scrollable list with the count. First or last
+  names that start with the typed text come first, then names containing it, then team or league matches.
+- While no comparisons are published, the tab says so and the search box stays off.
+- Display only: the prediction model, Roster Simulation, the Pi scheduler and the database are unchanged.
+- Brought onto 0.7.2 from the December 10 draft (PR 26). 0.6.9 and then 0.7.1 were held for it, but both ended up below the live version, so it ships as 0.7.3.
+
+Version 0.8.0: Draft
+
+Each real NHL draft beside the program's own order for the same class, and what the players became.
+
+VERSION 0.8.0 CHANGES
+=====================
+- New Draft tab (#draft) after Player Comparison. Pick any draft from 2005 to 2026, or the 2027 projection.
+- Two columns, on a phone too: the real picks and the program's order. Each player shows the real pick and team, the
+  program's spot, the gap between them, and NHL games so far. Green with a check means 100 NHL games within five seasons.
+- It opens on the players the program has stats on. A box above the list says how many picks are missing and why (leagues
+  without stats, goalies, older players, too few games), and one tap shows every pick with its reason.
+- Each class from 2005 to 2021 is scored on the first 32 from each side. Later classes say it is too early.
+- It says which classes are a blind test (2005-09, 2016-21) and that every past order was rebuilt in December 2026.
+- 2027 warns about small samples and is not locked.
+- New draft.js and data/draft (index.json plus one file per year, about 25 KB each, loaded only when picked). The files hold
+  results only and are built by draft/build_draft_page.py in NHL-Predictions. The service worker reads them from the
+  network first, like the replay and playoff odds.
+- 0.7.4 is held for Roster Simulation (PR 3). No other tab, forecast or database change.
