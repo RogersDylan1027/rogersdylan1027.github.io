@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>NHL Analytics · Version 0.8.1</title>
-  <meta name="description" content="My Dashboard NHL Analytics · Version 0.8.1 · Playoff odds by date">
+  <title>NHL Analytics · Version 0.8.2</title>
+  <meta name="description" content="My Dashboard NHL Analytics · Version 0.8.2 · Playoff odds by date">
   <meta name="theme-color" content="#f2f5f9" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0b111c" media="(prefers-color-scheme: dark)">
   <script src="../dashboard-config.js?v=0.11.4-nhl5"></script>
@@ -156,6 +156,8 @@
     .dr-holes{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin:0 0 12px;padding:12px 14px;border:1px dashed var(--muted);border-radius:12px}.dr-holes p{margin:0;flex:1 1 240px;font-size:13px;line-height:1.45}
     .dr-table{width:100%;table-layout:fixed;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px}.dr-table th{padding:9px 6px;color:var(--muted);font-size:12px;text-align:left}.dr-table th:first-child{width:34px;text-align:center;vertical-align:top;font-variant-numeric:tabular-nums}.dr-table td{padding:9px 8px;vertical-align:top;border-top:1px solid var(--line2);border-left:1px solid var(--line2);overflow-wrap:anywhere}.dr-table tbody th{border-top:1px solid var(--line2);padding-top:11px}
     .dr-table strong{display:block;font-size:14px;line-height:1.25}.dr-table small{display:block;margin-top:2px;color:var(--muted);font-size:12px;line-height:1.35}.dr-gp{display:block;margin-top:3px;font-size:12px;font-weight:700}.dr-gp b{color:var(--good);margin-right:4px}.dr-made{background:var(--good-soft)}.dr-hole strong{color:var(--muted)}.dr-table em,.dr-next em{font-style:normal;font-weight:700;color:var(--warn)}
+    .dr-n{display:none}.dr-table th.dr-re,.dr-table td.dr-re{background:var(--accent-soft)}.dr-key3{margin:0 0 10px;font-size:13px;line-height:1.5}.dr-next.dr-goalies{margin-top:12px;padding:0;border:0}
+    @media(max-width:699px){.dr-w{display:none}.dr-n{display:inline}.dr-table th:first-child{width:26px;padding-left:2px;padding-right:2px}.dr-table td{padding:8px 6px}.dr-table strong{font-size:13px;overflow-wrap:break-word}.dr-table small,.dr-gp{font-size:11.5px}}
     .dr-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.dr-next{list-style:none;margin:0;padding:0 14px;background:var(--card);border:1px solid var(--line);border-radius:14px}.dr-next li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line2)}.dr-next li:last-child{border-bottom:0}.dr-next small{display:block;color:var(--muted);font-size:12px;text-align:right}.dr-next div small{text-align:left}.dr-next em{display:block}
     .dr-bars{display:grid;gap:2px;margin-top:10px}.dr-bars button{display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px;align-items:center;width:100%;min-height:44px;padding:4px 6px;border:0;border-radius:8px;background:none;color:var(--text);text-align:left}.dr-bars button:hover{background:var(--card2)}.dr-bars b{font-size:13px}.dr-bars i{display:block;margin:2px 0;padding:0 7px;border-radius:4px;color:#fff;font-size:12px;font-style:normal;font-weight:800;line-height:17px;min-width:24px}i.nhl,.dr-key.nhl{background:var(--chart1)}i.prog,.dr-key.prog{background:var(--chart2)}.dr-key{display:inline-block;width:11px;height:11px;border-radius:3px;margin:0 5px 0 8px;vertical-align:-1px}.dr-key.nhl{margin-left:0}@media(prefers-color-scheme:dark){.dr-bars i{color:#0b111c}}
   </style>
@@ -165,7 +167,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <button class="back" id="backBtn" type="button" aria-label="Back to Dashboard">Dashboard</button>
-      <div class="brand"><h1>NHL Analytics</h1><p>Version 0.8.1 · Current model Overview</p></div>
+      <div class="brand"><h1>NHL Analytics</h1><p>Version 0.8.2 · Current model Overview</p></div>
       <button class="refresh" id="refreshBtn" type="button" aria-label="Refresh NHL data">Refresh</button>
     </div>
     <div class="nav-wrap"><nav class="tabs" role="tablist" aria-label="NHL Analytics sections">
@@ -276,7 +278,7 @@
       <div id="compareResult"></div>
     </section>
     <section id="draft" role="tabpanel" class="view">
-      <div class="view-head"><div><h2>Draft</h2><p>The real NHL draft beside the program's own order, and what the players became.</p></div>
+      <div class="view-head"><div><h2>Draft</h2><p>The real NHL draft, the program's own order, and a redraft by NHL stats.</p></div>
         <div class="ov-controls"><div class="field"><label for="drYear">Draft year</label><div class="podds-date dr-year"><button type="button" id="drPrev" class="secondary" aria-label="Previous draft">‹</button><select id="drYear"></select><button type="button" id="drNext" class="secondary" aria-label="Next draft">›</button></div></div></div></div>
       <div class="podds-chips" id="drChips" aria-label="Jump to a draft"></div>
       <div id="drScore" aria-live="polite"></div>
@@ -284,6 +286,7 @@
       <div id="drList"></div>
       <button id="drMore" class="load-more hidden" type="button">Show more</button>
       <p class="panel-note podds-note" id="drNote" style="margin-top:12px"></p>
+      <div id="drGoalies"></div>
       <section class="panel dr-panel"><h3>Every scored draft</h3><div id="drClasses"></div></section>
       <section class="panel ov-method"><div class="panel-head"><h3>How the program's order is made</h3></div>
         <p>It ranks skaters in their first year of draft eligibility, using that season's scoring, age, position and league. It never sees where a player was picked.</p>
@@ -316,9 +319,9 @@
   </main>
   <footer class="footer">NHL Analytics reads model outputs produced by the NHL-Predictions repository. It does not recalculate or replace the prediction model.</footer>
 </div>
-<script src="./nhl-analytics.js?v=0.8.1"></script>
+<script src="./nhl-analytics.js?v=0.8.2"></script>
 <script src="./playoff-odds.js?v=0.7.0"></script>
 <script src="./future-games.js?v=0.7.2"></script>
-<script src="./draft.js?v=0.8.1"></script>
+<script src="./draft.js?v=0.8.2"></script>
 </body>
 </html>
