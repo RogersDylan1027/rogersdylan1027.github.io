@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.9.5
+0.9.9
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -1012,14 +1012,69 @@ VERSION 0.9.4 CHANGES
   those tables cite Elite Prospects.
 - No other tab, forecast or database change.
 
-Version 0.9.5: Fairer junior chances on Prospects
+Version 0.9.7: One player list on Player Comparison and Prospects
+
+Player Comparison and Prospects hold the same people, everyone who played college included.
+
+VERSION 0.9.7 CHANGES
+=====================
+- Player Comparison: 11,485 people, up from 4,244. 6,217 of them played college. 6,451 have a comparison, 1,136 of those on college stats.
+- A player who wasn't on the list before is compared on stats from last season or this one. Last season's get an "Old stats" tag that says so. Everyone's college
+  seasons are listed on his page.
+- College stats from 2024-25, one season older, show his own stats and "Expected to become", and nothing else. Older college stats show his own stats alone.
+  Nothing has tested older junior, AHL, ECHL or European stats, so those have no comparison either.
+- Each part of a college comparison says how far to trust it. "If he jumped to the NHL now": the order is proven (.653 against .468 for an average player of the
+  same age, position and league), the numbers aren't (17% high for players who started in the AHL or ECHL, 22% low for those who went straight to the NHL).
+  Similar players: not proven. "Expected to become": likely, better than the average player in 10 of 10 seasons, on 98 players who reached 50 or more later NHL
+  games, so it describes players who made it.
+- No chance of making the NHL is shown for them here, and no look-alike prospects: read as a chance, those said twice too many. Prospects has its own chance.
+- Someone who can't be compared fairly can still be found. He has his own stats and the reason: goalies, no stats, old stats, no birth date, too few
+  games, or a league whose stats can't be read as NHL stats yet.
+- Prospects: everyone who isn't ranked is in a "Not ranked" list below the ranking, with his own stats and the reason. Search and every
+  menu work on both. NHL players are marked and stay outside the order, because the ranking is a chance of making the NHL.
+- No rank, chance or existing comparison changed.
+- Both tabs read the same table, so they can't drift apart. New players join both in the weekly update.
+- The Draft tab stays a history of draft classes, Future stays each team's lineup, and Roster Simulation keeps NHL rosters and drafted
+  prospects.
+- College stats are from Wikipedia as saved on December 24, 2026 (CC BY-SA 4.0), credited on both pages, which say that nearly all of
+  those tables cite Elite Prospects.
+- Until the new table is published, both tabs work as in 0.9.4.
+- Versions 0.9.5 and 0.9.6 are other changes that wait for approval. No database change.
+
+Version 0.9.8: 1,023 more players in the Prospects ranking
+
+Players on last season's stats, drafted and undrafted, three Europeans and two more college picks join the ranking.
+
+VERSION 0.9.8 CHANGES
+=====================
+- Prospects tab: 992 players whose newest stats are from last season, like Caleb Malhotra and Carson Carels: 110 drafted, 859 passed over and 23 not eligible
+  yet. Each has an old stats tag. Likely, not proven: with such players in past lists the top 200 held 1,141 who made the NHL, against 1,126 without them. None
+  shows more than "90%+".
+- For players passed over in the draft the order is likely and the chance isn't proven: 27.6 said, 14 made it. Each says that chances like his read about twice too high.
+- Many of the 992 have probably moved to US college, which Canadian juniors couldn't do before 2025-26, so past players are a weaker guide for them.
+- 20 drafted AHL players who were left out because their birth date was missing. 13 ages are estimated from the draft year and say "about".
+- Chase Reid, Ethan Belchetz, Tommy Bleyl, Jack Hextall, Mason West and Brady Peddle are rated on this season's college stats at Michigan State, the one team we have.
+- Alexander Command, Gleb Pugachyov and Stanislav Svozil are ranked on their European stats. A point in each league counts for what it's worth in the NHL,
+  learned from everyone who changed leagues. The order is likely: among Europeans who reached the NHL it scored .717, against .592 for raw points and .739 for
+  the leagues already ranked (.5 is a coin flip, 1 is perfect). The chance could be half or double, so the page shows "Est." and no number.
+- Ilia Morozov and Adam Valentini, 2026 college picks, join the college skaters. Their team pages weren't saved, so they were missed before.
+- Last season's AHL stats aren't used: their chances read high in the test. Players in the NHL with no other stats this season stay outside the order.
+- The 3,105 already ranked keep their chance and their order among themselves, but many places move down, because new players come in ahead: Brady Martin goes
+  from 4th to 11th.
+- Player Comparison: 11,782 people, up from 11,485 in 0.9.7. The other 297 are last season's BCHL players, who join with their ranks. They have no
+  comparison, because we can't yet tell what BCHL stats are worth in the NHL.
+- No other tab, forecast or database change.
+
+Version 0.9.9: Fairer junior chances on Prospects
 
 Junior players' chances come down a little, because past ones added up too high.
 
-VERSION 0.9.5 CHANGES
+VERSION 0.9.9 CHANGES
 =====================
 - Prospects tab: junior skaters come down by up to 4 points, ECHL skaters to almost zero and AHL skaters by half a point or less. Goalies,
-  college skaters and the "Stats only" list stay as they were. Inside each group nobody passes anybody.
+  college skaters, Europeans, players on last season's junior stats and the "Stats only" list stay as they were. Inside each group
+  nobody passes anybody. 18 players on last season's junior stats move ahead of some of this season's in the top 200, by 14 places at
+  most. That part isn't proven.
 - Proven on 2016-17 to 2021-22: more accurate chances in 6 of 6 seasons. The order is no better, and the page says so.
 - "How well it has done" has the new numbers for each list.
 - Draft tab: five players with a wrong birth date in the junior data are linked to their own NHL games: Tyson Jost, Jamie Benn, Curtis
