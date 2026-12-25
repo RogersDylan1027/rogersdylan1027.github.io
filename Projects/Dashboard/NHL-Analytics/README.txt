@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.8.2
+0.9.0
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -919,3 +919,21 @@ VERSION 0.8.2 CHANGES
 - Goalies have their own list under the table, by NHL wins.
 - Phone wording is shorter so three columns fit at 320 px and up.
 - NHL games added for 7 drafted players whose names or numbers didn't link, TJ Galiardi and Frederik Andersen among them.
+
+Version 0.9.0: Prospects
+
+One ranking of drafted and undrafted skaters.
+
+VERSION 0.9.0 CHANGES
+=====================
+- New Prospects tab (#prospects) after Draft: 2,540 skaters by their chance of playing 100 NHL games in the next five seasons.
+- Two orders to switch between: stats with draft status (the tested one) and stats only.
+- Filters for drafted, undrafted and not eligible yet, position and league, and a name search that also finds drafted skaters who
+  aren't ranked, with the reason.
+- A warning says chances near the top run high, with the past figures. A panel shows how the list did against draft order.
+- It lists who can't be ranked: most college and European players, goalies, players under 5 games or with no birth date.
+- New prospects.js and data/prospects/index.json (about 165 KB, loaded when the tab opens). Results only, chances in whole
+  percents, built by draft/build_prospects_page.py in NHL-Predictions.
+- Draft tab: five forfeited picks (2009, 2011, 2020, 2021, 2026) showed as a player called "nan Forfeited". They now say
+  "Forfeited pick". No order or score changed; 2021's first 32 picks now count one skater fewer.
+- No other tab, forecast or database change.
