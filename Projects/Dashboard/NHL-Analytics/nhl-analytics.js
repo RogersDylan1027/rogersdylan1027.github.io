@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const VERSION = "0.8.3";
+  const VERSION = "0.9.6";
   const HISTORY_URL = "/All%20Results.json";
   const TODAY_URL = "/Game%20Results.json";
   const PICKS_STORAGE_KEY = "nhlAnalyticsModelPicks:v1";
@@ -434,9 +434,9 @@
   const CR_SLOTS = [...Array.from({ length: 12 }, (_, i) => ["F", i + 1]), ...Array.from({ length: 6 }, (_, i) => ["D", i + 1]), ["G", 1], ["G", 2]];
   const CR_GROUP = { F: ["C", "L", "R", "F"], D: ["D"], G: ["G"] }, CR_WORD = { F: "forward", D: "defenceman", G: "goalie" };
   const cr = { opened: false, players: null, byId: new Map(), teams: [], off: "", draft: { name: "", slots: {} }, editing: "", slot: "", pickMode: "build", lineups: new Map(), swap: { team: "", list: [] }, pollTimer: 0, tickTimer: 0, current: null };
-  // No home ice with swapped players today (Dylan's rule for any custom side). The database switch
-  // nhl_custom_sim_limits.swap_home_ice decides it for the run; change this line with it so the labels match.
-  const CR_SWAP_NEUTRAL = true;
+  // A swapped NHL team keeps its home ice (Dylan, Dec 25: "Keep home ice"); against a built roster there is none.
+  // The database switch nhl_custom_sim_limits.swap_home_ice decides it for the run; change this line with it.
+  const CR_SWAP_NEUTRAL = false;
   function crSaved() { try { const v = JSON.parse(localStorage.getItem(CR_STORE) || "[]"); return Array.isArray(v) ? v.filter(r => r && typeof r.name === "string" && r.slots && typeof r.slots === "object") : []; } catch (_) { return []; } }
   function crSaveAll(list) { try { localStorage.setItem(CR_STORE, JSON.stringify(list.slice(0, 20))); } catch (_) {} }
   function crSay(id, text, warn) { const el = $(id); el.textContent = text || ""; el.classList.toggle("hidden", !text); el.classList.toggle("stale", !!warn); }
@@ -544,8 +544,13 @@
     const g = $("crSwapGoalie"), keepG = g.value;
     g.innerHTML = ["G1", "G2"].map(k => { const p = cr.byId.get(now[k]); return p ? '<option value="' + esc(p.id) + '">' + esc(p.name) + '</option>' : ""; }).join("");
     if ([...g.options].some(o => o.value === keepG)) g.value = keepG;
-    $("crSwapNeutral").classList.toggle("hidden", !CR_SWAP_NEUTRAL);
+    crRenderSwapIce();
     const n = cr.swap.list.length; $("crSwapRun").disabled = !!cr.current || !n; $("crSwapReset").disabled = !n;
+  }
+  function crRenderSwapIce() {
+    const vsBuilt = String($("crSwapOpp").value).startsWith("custom:"), team = cr.swap.team;
+    $("crSwapNeutral").textContent = CR_SWAP_NEUTRAL || vsBuilt ? (vsBuilt ? "No home ice against a roster you built, so it doesn't matter which side is which." : "No home ice in a game with swapped players, so it doesn't matter which side is which.") : team + " plays at home, as in a real home game.";
+    $("crSwapNeutral").classList.remove("hidden");
   }
   function crOff(text) { cr.off = text; crSay("crOff", text, true); $("crRunBox").classList.add("hidden"); }
   function crSideOptions() {
@@ -783,6 +788,7 @@
     $("crPickerClose").addEventListener("click", crClosePicker);
     $("crSwapTeam").addEventListener("change", () => { cr.swap = { team: $("crSwapTeam").value, list: [] }; $("crSwapResult").replaceChildren(); crSay("crSwapStatus", ""); if (cr.pickMode === "swap") crClosePicker(); else crRenderSwap(); });
     $("crSwapRun").addEventListener("click", crSwapRun);
+    $("crSwapOpp").addEventListener("change", crRenderSwapIce);
     $("crSwapReset").addEventListener("click", () => { cr.swap.list = []; if (cr.pickMode === "swap") crClosePicker(); else crRenderSwap(); });
   }
 
@@ -1938,7 +1944,7 @@
   window.NHLA={teamLogo,teamInfo,loadBlackouts,blackoutFor};
   $("compareSearch").addEventListener("input",queueComparisonSearch);
   $("compareMatches").addEventListener("scroll",compareMatchesScrolled,{passive:true});
-  const initial=location.hash.slice(1);if(["overview","podds","today","future","games","model","betting","roster","compare","draft"].includes(initial))switchView(initial);
+  const initial=location.hash.slice(1);if(["overview","podds","today","future","games","model","betting","roster","compare","draft","prospects"].includes(initial))switchView(initial);
   loadSelectedPicks();
   setupRosterSimulation();
   resolveAdminAccess().then(async isAdmin=>{state.isAdmin=isAdmin;applyAdminAccess();await loadAccountPickHistory();if(state.games.length)renderAll();}).catch(()=>{state.isAdmin=false;applyAdminAccess();});

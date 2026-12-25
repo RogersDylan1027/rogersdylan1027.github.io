@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.8.3
+0.9.6
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -920,11 +920,103 @@ VERSION 0.8.2 CHANGES
 - Phone wording is shorter so three columns fit at 320 px and up.
 - NHL games added for 7 drafted players whose names or numbers didn't link, TJ Galiardi and Frederik Andersen among them.
 
-Version 0.8.3: Roster Simulation Without Shiny
+Version 0.9.0: Prospects
+
+One ranking of drafted and undrafted skaters.
+
+VERSION 0.9.0 CHANGES
+=====================
+- New Prospects tab (#prospects) after Draft: 2,540 skaters by their chance of playing 100 NHL games in the next five seasons.
+- Two orders to switch between: stats with draft status (the tested one) and stats only.
+- Filters for drafted, undrafted and not eligible yet, position and league, and a name search that also finds drafted skaters who
+  aren't ranked, with the reason.
+- A warning says chances near the top run high, with the past figures. A panel shows how the list did against draft order.
+- It lists who can't be ranked: most college and European players, goalies, players under 5 games or with no birth date.
+- New prospects.js and data/prospects/index.json (about 165 KB, loaded when the tab opens). Results only, chances in whole
+  percents, built by draft/build_prospects_page.py in NHL-Predictions.
+- Draft tab: five forfeited picks (2009, 2011, 2020, 2021, 2026) showed as a player called "nan Forfeited". They now say
+  "Forfeited pick". No order or score changed; 2021's first 32 picks now count one skater fewer.
+- No other tab, forecast or database change.
+
+Version 0.9.1: Goalies and old stats
+
+Goalies join the Draft and Prospects tabs, and players rated on earlier seasons get a tag.
+
+VERSION 0.9.1 CHANGES
+=====================
+- Draft tab, Program column: goalies from the junior leagues are ranked with the skaters from 2012 on. A goalie goes beside skaters
+  with about the same chance of making it. A goalie's bar is 50 NHL games in seven seasons. Likely better, not proven. Classes 2005 to
+  2011 show goalies in their own list. No skater moved past another, and each class's skater score is unchanged.
+- 2012 to 2019 also show the score with goalies in both lists.
+- Draft tab, Redraft column: goalies are in it, placed by wins among goalies of nearby classes. The separate wins list is gone.
+- Prospects tab: 232 goalies join, with shots and save percentage, their own bar (50 NHL games in five seasons) and a position filter.
+  The page says which parts are proven and which are likely.
+- Prospects tab: past skaters who were entered twice in the data are joined, and Sam Lipkin now reads as drafted. 25 skaters' chances
+  changed, all by one point.
+- A tag, "Old stats: 2025-26" or "Old stats: 2022-24", marks a player whose newest season isn't the current one, with a button to
+  hide them on Prospects. Nobody has old stats today, so neither shows.
+- No other tab, forecast or database change.
+
+Version 0.9.2: Prospects by team and draft year
+
+Two new menus on the Prospects tab.
+
+VERSION 0.9.2 CHANGES
+=====================
+- New team menu on Prospects, 32 teams by full name. It goes by the team that drafted each player and works with the drafted, position,
+  league, name and old stats filters. Each player keeps his rank and also shows his place within the team.
+- Arizona's picks count under Utah. A traded player stays under the team that drafted him, and the page says so.
+- Undrafted players have no team, so they're left out when a team is picked. The page says that too.
+- With a team picked, its picks since 2021 that can't be ranked are listed with the reason, newest first.
+- New draft year menu. A year shows everyone eligible by that draft: drafted, passed over, and first eligible that year or before. It opens
+  on the latest draft, 2026. Skaters and goalies follow the same rule.
+- Later years come from the data: a year needs 100 rated players first eligible then, and can be at most two drafts ahead, the furthest
+  past seasons can check. Today that gives 2027 and 2028.
+- A player's rank is now his place among players eligible by the chosen draft. The team, position and league menus don't change it.
+- Searching a name also finds players from a later draft and says which year to pick.
+- No data file, chance, order between players, other tab, forecast or database changed.
+
+Version 0.9.3: European and college picks on the Draft tab
+
+European and college picks show their own stats, and goalies are easier to spot.
+
+VERSION 0.9.3 CHANGES
+=====================
+- Draft tab, NHL draft column: 711 skaters picked in 2005 to 2026 show their own stats from the season before the draft, 584 from
+  European leagues and 127 from college. They're in the list without pressing the button that shows every pick, with a "Europe" or
+  "College" tag and "no rank".
+- They have no program rank. The data only has Europeans a team picked, and how much a college point is worth isn't settled, so
+  ranking them wouldn't be fair. The program's order, the redraft and every score are unchanged: teams 14.2, program 11.3.
+- A pick needs 10 games in one league. Picks without that keep "No stats for this league". Goalies have no line.
+- Sources: the NHL's player pages, already used by Player Comparison (235 picks), and Wikipedia as saved on December 24, 2026 (476
+  picks, CC BY-SA 4.0). The page credits both and says that many college tables cite Elite Prospects.
+- Goalies carry a "Goalie" tag in every column, and a line says how many are in the program's first 32.
+- No other tab, forecast or database change.
+
+Version 0.9.4: College skaters on Prospects
+
+333 college skaters join the Prospects list.
+
+VERSION 0.9.4 CHANGES
+=====================
+- Prospects tab: 333 skaters whose newest stats are from college last season, 36 drafted and 297 not. Each has an old stats tag, and the
+  "Hide old stats" button takes them off the list. Another 367 whose newest stats are two seasons old stay out: too few past players can
+  test them.
+- Likely, not proven, and the page says so. The test most like this list used stats one season old: 11.3 were expected to play 100 NHL
+  games and 18 did, so most college chances likely read low.
+- No college chance goes above 80%, because the test has too little data at the top. Three players show "80%+", which means 80% or more,
+  and keep their order.
+- Nobody else's chance changed, and no two of the others swapped order. Places move down where a college skater comes in ahead.
+- New College choice in the league menu. 36 college picks leave the not-ranked lists.
+- College stats are from Wikipedia as saved on December 24, 2026 (CC BY-SA 4.0), credited on the page, which says that nearly all of
+  those tables cite Elite Prospects.
+- No other tab, forecast or database change.
+
+Version 0.9.6: Roster Simulation Without Shiny
 
 Roster Simulation shows the model's published matchups instead of embedding the Shiny app.
 
-VERSION 0.8.3 CHANGES
+VERSION 0.9.6 CHANGES
 =====================
 - The shinyapps.io frame is gone. Pick an away and a home team (or swap them) to see that matchup on the same card as
   Today: win chances and bar, goalies, projected score, expected margin, top point chances and every player's chances.
@@ -936,8 +1028,8 @@ VERSION 0.8.3 CHANGES
 - Swap players, below the matchups: pick an NHL team, see its lineup as the model would dress it (by line, with
   goalies), tap a player and choose who plays instead, drafted prospects included (a call-up starts in the last spot of his
   position and the others move up; he can be moved), then simulate against any team or
-  your roster. One run returns the same game before and after, with the team's win chance for each. A game with
-  swapped players has no home ice. Until team lineups are published, the section says so.
+  your roster. One run returns the same game before and after, with the team's win chance for each. A team with
+  swapped players keeps its home ice (it is the home side); against a roster you built there is no home ice. Until team lineups are published, the section says so.
 - Custom rosters, below that: build a roster of 12 forwards, 6 defencemen and 2 goalies from anyone on an NHL
   roster today or a drafted prospect (prospects show their league; goalies come from NHL rosters only) (search as
   you type, no one twice, every spot filled, up to 20 rosters saved on this device), pick Away and Home from NHL teams
