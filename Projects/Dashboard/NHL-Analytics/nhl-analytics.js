@@ -520,7 +520,7 @@
     return g;
   }
   function crSwapLineup() { const g = crSwapGroups(), out = {}; for (const k of ["F", "D", "G"]) g[k].forEach((id, i) => { out[k + (i + 1)] = id; }); return out; }
-  function crSlotLabel(id, fallback) { const p = id ? cr.byId.get(id) : null; return p ? esc(p.name) + '<span>' + esc(p.meta) + '</span>' : id ? 'No longer listed<span>' + esc(fallback) + '</span>' : 'Filled by the model<span>' + esc(fallback) + '</span>'; }
+  function crSlotLabel(id, fallback) { const p = id ? cr.byId.get(id) : null; return p ? esc(p.name) + '<span>' + esc(p.meta) + '</span>' : id ? 'No longer listed<span>' + esc(fallback) + '</span>' : 'Open place<span>' + esc(fallback) + '</span>'; }
   function crSwapName(id, none) { const p = id ? cr.byId.get(id) : null; return p ? p.name : id || none; }
   function crRenderSwap() {
     const team = cr.swap.team, now = crSwapLineup(), r = cr.lineups.get(team), byIn = new Map(cr.swap.list.map(s => [s.in, s]));
@@ -528,21 +528,22 @@
     const groups = [["Line 1", ["F1","F2","F3"]], ["Line 2", ["F4","F5","F6"]], ["Line 3", ["F7","F8","F9"]], ["Line 4", ["F10","F11","F12"]], ["Pair 1", ["D1","D2"]], ["Pair 2", ["D3","D4"]], ["Pair 3", ["D5","D6"]], ["Goalies", ["G1","G2"]]];
     $("crLineup").innerHTML = groups.map(([label, keys]) => '<div class="cr-line' + (keys.length === 2 ? " two" : "") + '"><b>' + label + '</b>' + keys.map(k => {
       const sw = now[k] ? byIn.get(now[k]) : null;
-      return '<button type="button" class="cr-slot' + (sw ? " swapped" : "") + (cr.pickMode === "swap" && cr.slot === k ? " active" : "") + '" data-cr-swap="' + k + '">' + crSlotLabel(now[k], k) + (sw ? '<em>In for ' + esc(crSwapName(sw.out, "the model\'s pick")) + '</em>' : "") + '</button>';
+      return '<button type="button" class="cr-slot' + (sw ? " swapped" : "") + (cr.pickMode === "swap" && cr.slot === k ? " active" : "") + '" data-cr-swap="' + k + '">' + crSlotLabel(now[k], k) + (sw ? (sw.out ? '<em>In for ' + esc(crSwapName(sw.out, "")) + '</em>' : '<em>In an open place</em>') : "") + '</button>';
     }).join("") + '</div>').join("");
     $("crLineup").querySelectorAll("[data-cr-swap]").forEach(b => b.addEventListener("click", () => crOpenPicker(b.dataset.crSwap, "swap")));
     // Your swaps, each with the spot it plays in, so a swapped-in player can be moved
     const list = $("crSwapList");
     list.innerHTML = cr.swap.list.length ? '<h4>Your swaps</h4>' + cr.swap.list.map((s, n) => {
       const here = Object.keys(now).find(k => now[k] === s.in) || "", size = s.grp === "F" ? 12 : s.grp === "D" ? 6 : 0;
-      return '<div class="cr-row"><div>' + esc(crSwapName(s.in, "?") + " in for " + crSwapName(s.out, "the model's pick")) + '</div>' + (size ? '<label class="cr-move">Spot <select data-cr-move="' + n + '">' + Array.from({ length: size }, (_, i) => s.grp + (i + 1)).map(k => '<option value="' + k + '"' + (k === here ? " selected" : "") + '>' + k + '</option>').join("") + '</select></label>' : '<span>' + esc(here) + '</span>') + '</div>';
+      return '<div class="cr-row"><div>' + esc(crSwapName(s.in, "?") + (s.out ? " in for " + crSwapName(s.out, "") : " in an open place")) + '</div>' + (size ? '<label class="cr-move">Spot <select data-cr-move="' + n + '">' + Array.from({ length: size }, (_, i) => s.grp + (i + 1)).map(k => '<option value="' + k + '"' + (k === here ? " selected" : "") + '>' + k + '</option>').join("") + '</select></label>' : '<span>' + esc(here) + '</span>') + '</div>';
     }).join("") : "";
     list.querySelectorAll("[data-cr-move]").forEach(sel => sel.addEventListener("change", () => { const s = cr.swap.list[Number(sel.dataset.crMove)]; if (s) { s.at = Number(sel.value.slice(1)) - 1; crRenderSwap(); } }));
     const opp = $("crSwapOpp"), keepO = opp.value, saved = crSaved();
     opp.innerHTML = '<optgroup label="NHL teams">' + cr.teams.filter(t => t !== team).map(t => '<option value="team:' + esc(t) + '">' + esc(t + (teamInfo(t).name ? " · " + teamInfo(t).name : "")) + '</option>').join("") + '</optgroup>' + (saved.length ? '<optgroup label="Your rosters">' + saved.map((x, i) => '<option value="custom:' + i + '">' + esc(x.name) + '</option>').join("") + '</optgroup>' : "");
     const vals = [...opp.options].map(o => o.value); opp.value = vals.includes(keepO) ? keepO : (vals[0] || "");
     const g = $("crSwapGoalie"), keepG = g.value;
-    g.innerHTML = ["G1", "G2"].map(k => { const p = cr.byId.get(now[k]); return p ? '<option value="' + esc(p.id) + '">' + esc(p.name) + '</option>' : ""; }).join("");
+    // Default: the model's usual choice (today's confirmed starter, or its mix until one is confirmed), as the daily game.
+    g.innerHTML = '<option value="">Model\'s usual choice</option>' + ["G1", "G2"].map(k => { const p = cr.byId.get(now[k]); return p ? '<option value="' + esc(p.id) + '">' + esc(p.name) + '</option>' : ""; }).join("");
     if ([...g.options].some(o => o.value === keepG)) g.value = keepG;
     crRenderSwapIce();
     const n = cr.swap.list.length; $("crSwapRun").disabled = !!cr.current || !n; $("crSwapReset").disabled = !n;
@@ -736,7 +737,7 @@
     return '<p class="cr-delta">' + esc(team) + ' win chance: ' + pct(pb) + ' before, ' + pct(pa) + ' after (' + (d > 0 ? "up " + d : d < 0 ? "down " + (-d) : "no change in") + ' point' + (Math.abs(d) === 1 ? "" : "s") + ').</p>';
   }
   function crSwapList(side) {
-    return (side?.swaps || []).map(x => { const i = cr.byId.get(String(x.in)), o = x.out ? cr.byId.get(String(x.out)) : null; return esc((x.slot ? x.slot + ": " : "") + (i ? i.name : x.in) + " in for " + (o ? o.name : x.out ? x.out : "the model's pick")); }).join("; ");
+    return (side?.swaps || []).map(x => { const i = cr.byId.get(String(x.in)), o = x.out ? cr.byId.get(String(x.out)) : null; return esc((x.slot ? x.slot + ": " : "") + (i ? i.name : x.in) + (x.out ? " in for " + (o ? o.name : x.out) : " in an open place")); }).join("; ");
   }
   function crFinish(row) {
     const o = crOut(row.request);
@@ -748,6 +749,7 @@
       if (swapSide && row.result.before && typeof row.result.before === "object") {
         $(o.result).innerHTML = crDelta(row.result.before, row.result, swapSide.team) + '<p class="panel-note">Swaps: ' + crSwapList(swapSide) + '.</p><div class="cr-pair">' +
           crCard(row.result.before, row.request, "Before: as dressed") + crCard(row.result, row.request, "After: with your swaps") + '</div>';
+        if ((swapSide.swaps || []).some(x => x.out == null)) $(o.result).insertAdjacentHTML("beforeend", '<p class="sim-age stale cr-short-note" role="note">Before is your model\'s daily game, which plays a man short here.</p>');
       } else $(o.result).innerHTML = crCard(row.result, row.request, swapSide ? "With your swaps" : "Your lineup");
       $(o.result).insertAdjacentHTML("beforeend", crNotes(row.result, row.request));
       setupPlayerPredictionToggles();

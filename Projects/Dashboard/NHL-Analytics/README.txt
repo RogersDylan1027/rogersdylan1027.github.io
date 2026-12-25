@@ -1029,7 +1029,9 @@ VERSION 0.9.6 CHANGES
   goalies), tap a player and choose who plays instead, drafted prospects included (a call-up starts in the last spot of his
   position and the others move up; he can be moved), then simulate against any team or
   your roster. One run returns the same game before and after, with the team's win chance for each. A team with
-  swapped players keeps its home ice (it is the home side); against a roster you built there is no home ice. Until team lineups are published, the section says so.
+  swapped players keeps its home ice (it is the home side); against a roster you built there is no home ice. The starting
+  goalie is the model's usual choice unless you pick one. An empty spot reads Open place; if a swap fills one, the result
+  notes that before is the model's daily game a man short. Until team lineups are published, the section says so.
 - Custom rosters, below that: build a roster of 12 forwards, 6 defencemen and 2 goalies from anyone on an NHL
   roster today or a drafted prospect (prospects show their league; goalies come from NHL rosters only) (search as
   you type, no one twice, every spot filled, up to 20 rosters saved on this device), pick Away and Home from NHL teams
