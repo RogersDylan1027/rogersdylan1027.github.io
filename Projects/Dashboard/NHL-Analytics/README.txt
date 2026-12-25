@@ -1033,16 +1033,19 @@ VERSION 0.9.7 CHANGES
 - Until the new table is published, both tabs work as in 0.9.4.
 - Versions 0.9.5 and 0.9.6 are other changes that wait for approval. No database change.
 
-Version 0.9.8: Europeans in the Prospects ranking
+Version 0.9.8: 141 more players in the Prospects ranking
 
-Four Europeans and two more college picks join the ranking.
+Drafted players on last season's stats, three Europeans and two more college picks join the ranking.
 
 VERSION 0.9.8 CHANGES
 =====================
-- Prospects tab: Alberts Smits, Alexander Command, Gleb Pugachyov and Stanislav Svozil are ranked on their European stats. A point in each league
-  counts for what it's worth in the NHL, learned from everyone who changed leagues.
-- Their chances are estimates, marked with "~". The order is likely: among Europeans who reached the NHL it scored .717, against .592 for raw points and
-  .739 for the leagues already ranked (.5 is a coin flip, 1 is perfect). The chance isn't proven, and could be half or double.
+- Prospects tab: 116 drafted players whose newest stats are from last season, like Caleb Malhotra and Carson Carels. Each has an old stats tag. Likely, not
+  proven: with such players in past lists the top 200 held 1,141 who made the NHL, against 1,126 without them. None shows more than "90%+".
+- 20 drafted AHL players who were left out because their birth date was missing. 13 ages are estimated from the draft year and say "about".
+- Alexander Command, Gleb Pugachyov and Stanislav Svozil are ranked on their European stats. A point in each league counts for what it's worth in the NHL,
+  learned from everyone who changed leagues. The order is likely: among Europeans who reached the NHL it scored .717, against .592 for raw points and .739 for
+  the leagues already ranked (.5 is a coin flip, 1 is perfect). The chance could be half or double, so the page shows "Est." and no number.
 - Ilia Morozov and Adam Valentini, 2026 college picks, join the college skaters. Their team pages weren't saved, so they were missed before.
-- Nobody else's chance or order changed. Places move down where one of the six comes in ahead.
+- Last season's AHL stats aren't used: their chances read high in the test. Players in the NHL with no other stats this season stay outside the order.
+- Nobody else's chance or order changed. Places move down where one of the 141 comes in ahead.
 - No other tab, forecast or database change.
