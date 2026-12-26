@@ -1198,6 +1198,9 @@ VERSION 0.9.17 CHANGES
 ======================
 - Two buttons under the draft year switch between Players and Teams. It opens on Players, which is unchanged.
 - Teams are ranked by everyone they drafted, even players traded later. Extra picks count in full, and stars count for more.
+- A defenseman's scoring counts for less than a forward's, because it did less to decide past games. Good defense adds credit, from 2008-09 on.
+  That part uses data from MoneyPuck.com, credited on the page. Its data is free for non-commercial use only.
+- The Redraft on Players is unchanged. It gives defensemen's points extra, so a team's best player can differ between the two views.
 - Each rank has a range, and the page says what it means. Each draft has a label: settled (2005 to 2019), likely to hold (2020 and 2021),
   early (2022 and 2023), or too early to judge (2024 and 2025, where only draft day has a rank). 2026 has draft day only.
 - Draft day has predicted about as well as pick position alone, so it isn't proven better. Drafts before 2012 are built with hindsight.
