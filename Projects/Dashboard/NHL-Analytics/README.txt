@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.9.19
+0.9.20
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -1245,3 +1245,22 @@ VERSION 0.9.19 CHANGES
 - Defense uses data from MoneyPuck.com, credited on the page. Its data is free for non-commercial use only.
 - Needs the Trade Builder's database change first. Until then the tab says the trade values aren't switched on yet, and nothing else is affected.
 - The picks, win chances, comparisons, overalls and draft orders are unchanged.
+
+Version 0.9.20: Redraft counts defensemen the new way
+
+The Redraft column on the Draft tab now uses the same count as the team draft rankings.
+
+VERSION 0.9.20 CHANGES
+======================
+- A defenseman's points used to count extra. Now his scoring counts for less than a forward's, good defense adds credit from 2008-09 on, and
+  star seasons count for more. Goalies still go in by wins.
+- In a test on past NHL games it did better than the old order in 11 of 13 seasons. Nearly all of that comes from how defensemen are counted.
+- Fewer defensemen are near the top: 25 of the 220 top 10 spots from 2005 to 2026, down from 60.
+- The points and games shown are still NHL totals. They aren't the order, and the page says so.
+- Corrected names and games: pick 68 of 2005 is Evan Brophey, not Jeremy Williams. Niclas Bergfors, Vladimir Mihalik, Ray Macias and
+  Oskar Osala were each listed twice and are now one player each. Andre Petersson's one NHL game counts for Ottawa's 2008 draft. Pascal
+  Pelletier and Darren Haydar are out, because they were too old for the classes they were in.
+- Oskar Osala was already 72nd in the program's column for 2006, but as undrafted. He now shows as Washington's pick 97, which moves some
+  "higher" and "later" notes in that draft by one spot. No program order or class score changes.
+- Defense uses data from MoneyPuck.com, credited on the page. Its data is free for non-commercial use only.
+- Team ranks, Prospects, picks, win chances, overalls and trade values are unchanged.
