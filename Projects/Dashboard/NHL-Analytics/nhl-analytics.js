@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const VERSION = "0.9.17";
+  const VERSION = "0.9.18";
   const HISTORY_URL = "/All%20Results.json";
   const TODAY_URL = "/Game%20Results.json";
   const PICKS_STORAGE_KEY = "nhlAnalyticsModelPicks:v1";
@@ -1040,6 +1040,7 @@
     if(!t.known)return '<span class="logo logo-fallback" style="'+style+'" aria-hidden="true"><span class="logo-mono">'+esc(String(abv).slice(0,3))+'</span></span>';
     return '<span class="logo" style="'+style+'" aria-hidden="true"><picture><source media="(prefers-color-scheme: dark)" srcset="'+LOGO_BASE+abv+'_dark.svg"><img src="'+LOGO_BASE+abv+'_light.svg" alt="" width="'+size+'" height="'+size+'" loading="lazy" decoding="async" onerror="this.closest(\'.logo\').classList.add(\'logo-fallback\')"></picture><span class="logo-mono">'+esc(abv)+'</span></span>';
   }
+  window.nhlTeam={info:teamInfo,logo:teamLogo};   // for the tabs in files of their own
   function teamVars(prefix,abv){const t=teamInfo(abv);return '--'+prefix+':'+t.color+';--'+prefix+'-dark:'+t.dark+';';}
   // Honest labels for the stated win chance; the calibration panel shows these numbers run hot, so nothing under 55% is called a pick "lean".
   // A game the model tags "(OTW)" is a toss-up whatever its number (new files tag exactly the favourites under TOSS_UP_WIN_PCT).
@@ -1236,12 +1237,20 @@
       // His NHL chance comes from the Prospects ranking, never from this table's older one, so both tabs say the same.
       const chance = await (window.nhlChance ? window.nhlChance({ id, pr: own.pr, draft: own.draft, own: own.own, nhl: own.nhlGp || 0 }) : Promise.reject()).catch(() => ({ failed: true }));
       if (seq !== compareSeq) return;
-      target.innerHTML = comparisonView({ ...row.data, ...own, name: row.name, chance });
+      const overall = await (window.nhlOverall ? window.nhlOverall(id) : Promise.resolve(null)).catch(() => null);
+      if (seq !== compareSeq) return;
+      target.innerHTML = comparisonView({ ...row.data, ...own, name: row.name, chance, overall });
       status.textContent = (row.data.why ? "Showing " + row.name + "’s own stats." : "Showing comparison for " + row.name + ".");
     } catch (_) {
       if (seq === compareSeq) status.textContent = "This comparison could not be loaded.";
     }
   }
+  // Opens one player from another tab, by his id on the player list.
+  window.nhlOpenPlayer = (id, name) => {
+    switchView("compare"); clearTimeout(compareTimer);
+    $("compareSearch").value = name; compareShown = []; compareRendered = 0; $("compareMatches").replaceChildren();
+    loadPlayerComparison(dashboardSupabaseClient(), id);
+  };
   function queueComparisonSearch() {
     clearTimeout(compareTimer);
     $("compareResult").replaceChildren();
@@ -1302,6 +1311,11 @@
     if (c.failed && p.pr === "r") return comparisonSection(title, "", '<p class="compare-line">His chance could not load. It’s on the Prospects tab.</p>');
     return p.kind === "prospect" && !p.why && c.why ? comparisonSection(title, "", '<p class="compare-line">Not shown, because he isn’t ranked on Prospects. ' + esc(c.why) + '.</p>') : "";
   }
+  // His rating from the Overalls tab, joined by id. Someone without one gets no block at all.
+  function overallPanel(p) {
+    const o = p.overall;
+    return o ? comparisonSection("Overall", "Same as on Overalls", '<div class="stat-strip"><div class="stat"><label>' + esc(o.place) + '</label><strong>' + esc(o.overall) + '</strong></div></div><span class="stat-foot">80 is the middle NHL regular at his position. Games through ' + esc(o.day) + ", a snapshot." + (o.few ? " Few games behind it yet." : "") + ' Overalls use data from <a href="https://moneypuck.com/" target="_blank" rel="noopener">MoneyPuck.com</a>, free for non-commercial use.</span>') : "";
+  }
   // The chance inside a block is shown only when looking back at an NHL player: it's what an older method said then, and he has no chance of his own now.
   function prospectBlock(block, heading, old, college, then) {
     if (!block || typeof block !== "object") return "";
@@ -1322,15 +1336,15 @@
   const draftText = d => Array.isArray(d) ? "drafted " + d[0] + ", #" + d[1] + (d[2] ? " " + d[2] : "") : d ? "first draft in " + d : "";
   function comparisonView(p) {
     const head = '<section class="panel compare-head"><div class="panel-head"><div><h3>' + esc(p.name) + oldTag(p) + '</h3><p>' + esc([p.pos, Number.isFinite(comparisonNumber(p.age)) ? "age " + comparisonNumber(p.age) : "", p.current?.label, draftText(p.draft)].filter(Boolean).join(" · ")) + '</p></div>' + (p.scoring ? '<span class="panel-note">Lines in ' + esc(p.scoring) + ' scoring</span>' : '') + '</div>' + (p.why ? "" : statStrip(p.current?.line) + newerLine(p)) + (isCollege(p) && p.old && !p.prospect?.jumpNow?.line ? collegeNote(true, "old").replace("OLD", esc(p.old)) : "") + '</section>';
-    if (p.why) return '<div class="compare-player">' + head + chancePanel(p) + noComparison(p) + collegeYears(p) + '</div>';
-    if (p.kind === "prospect") return '<div class="compare-player">' + head + chancePanel(p) + prospectBlock(p.prospect, "", p.old, isCollege(p)) + collegeYears(p) + '</div>';
+    if (p.why) return '<div class="compare-player">' + head + overallPanel(p) + chancePanel(p) + noComparison(p) + collegeYears(p) + '</div>';
+    if (p.kind === "prospect") return '<div class="compare-player">' + head + overallPanel(p) + chancePanel(p) + prospectBlock(p.prospect, "", p.old, isCollege(p)) + collegeYears(p) + '</div>';
     const nhl = p.nhl || {};
     const body = comparisonSection("His own NHL seasons", "Most similar first", compRows(nhl.ownSeasons)) +
       comparisonSection("Most similar other NHL players in history", "Each as a whole player, active careers included", compRows(nhl.comps)) +
       comparisonSection("Ways to build him from other players", "Each way uses players the earlier ways don't", blendRows(nhl.blends)) +
       comparisonSection("Expected next season", "", nhl.expectedNext ? statStrip(nhl.expectedNext) : "");
     const look = p.lookBack ? prospectBlock(p.lookBack, p.lookBack.label || "Before his NHL career", "", false, !p.chance?.text) : "";
-    return '<div class="compare-player">' + head + chancePanel(p) + body + look + collegeYears(p) + '</div>';
+    return '<div class="compare-player">' + head + overallPanel(p) + chancePanel(p) + body + look + collegeYears(p) + '</div>';
   }
 
 
@@ -1554,7 +1568,7 @@
   window.NHLA={teamLogo,teamInfo,loadBlackouts,blackoutFor};
   $("compareSearch").addEventListener("input",queueComparisonSearch);
   $("compareMatches").addEventListener("scroll",compareMatchesScrolled,{passive:true});
-  const initial=location.hash.slice(1);if(["overview","podds","today","future","games","model","betting","roster","compare","draft","prospects"].includes(initial))switchView(initial);
+  const initial=location.hash.slice(1);if(["overview","podds","today","future","games","model","betting","roster","compare","draft","prospects","overalls"].includes(initial))switchView(initial);
   loadSelectedPicks();
   setupRosterSimulation();
   resolveAdminAccess().then(async isAdmin=>{state.isAdmin=isAdmin;applyAdminAccess();await loadAccountPickHistory();if(state.games.length)renderAll();}).catch(()=>{state.isAdmin=false;applyAdminAccess();});
