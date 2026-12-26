@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>NHL Analytics · Version 0.9.18</title>
-  <meta name="description" content="My Dashboard NHL Analytics · Version 0.9.18 · Playoff odds by date">
+  <title>NHL Analytics · Version 0.9.19</title>
+  <meta name="description" content="My Dashboard NHL Analytics · Version 0.9.19 · Playoff odds by date">
   <meta name="theme-color" content="#f2f5f9" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0b111c" media="(prefers-color-scheme: dark)">
   <script src="../dashboard-config.js?v=0.11.4-nhl6"></script>
@@ -169,6 +169,18 @@
     .ol-list{list-style:none;margin:0;padding:0 12px;background:var(--card);border:1px solid var(--line);border-radius:14px}.ol-list li{border-bottom:1px solid var(--line2)}.ol-list li:last-child{border-bottom:0}.ol-list button{display:grid;grid-template-columns:34px minmax(0,1fr) 78px;gap:10px;align-items:center;width:100%;padding:10px 0;border:0;background:none;color:var(--text);text-align:left}.ol-who strong{font-size:15px;overflow-wrap:anywhere}.ol-list small{display:block;margin-top:2px;color:var(--muted);font-size:12px;line-height:1.4}.ol-list li.ol-empty{padding:24px 4px;color:var(--muted);font-size:13px;text-align:center}
     .ol-num{text-align:right}.ol-num strong{font-size:22px;font-weight:850;line-height:1.1;font-variant-numeric:tabular-nums}.ol-line{position:relative;display:block;height:4px;margin:6px 5px 4px;border-radius:2px;background:var(--line)}.ol-line::before{content:"";position:absolute;left:50%;top:-3px;width:1px;height:10px;background:var(--muted)}.ol-line i{position:absolute;top:-3px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--chart1)}
     .ol-snap{margin:0 0 12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:13px;line-height:1.5}.ol-snap a,.stat-foot a{color:var(--accent);font-weight:700}#overalls .load-more{min-height:44px}#overalls .panel{margin-top:14px}#overalls .panel p,#overalls .panel li{font-size:13px;line-height:1.5}
+    /* Trade Builder */
+    .tb-sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}.tb-top{display:flex;align-items:center;gap:10px}.tb-top select,.tb-add input,.tb-deal input,.tb-deal select,.tb-caps input{width:100%;min-width:0;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);font-size:16px;font-weight:600}.tb-top select{font-weight:800}
+    .tb-sends{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:14px 0 4px;font-size:14px;font-weight:700}.tb-sends strong{font-size:22px;font-weight:850;font-variant-numeric:tabular-nums}.tb-hint{margin:8px 0;color:var(--muted);font-size:13px;line-height:1.5}
+    .tb-list,.tb-found{list-style:none;margin:0;padding:0}.tb-list>li{border-top:1px solid var(--line2)}.tb-asset{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:8px;align-items:center;padding:6px 0}.tb-who strong{font-size:15px;overflow-wrap:anywhere}.tb-who small,.tb-deal small{display:block;margin-top:2px;color:var(--muted);font-size:12px;line-height:1.4}.tb-val{font-size:16px;font-variant-numeric:tabular-nums;text-align:right}.tb-x{width:44px;height:44px;border:0;border-radius:12px;background:none;color:var(--muted);font-size:22px;line-height:1}
+    .tb-add{margin-top:10px;padding-top:12px;border-top:1px solid var(--line)}.tb-add .pr-row{gap:6px}.tb-add .pr-row button{flex:1 1 auto;padding:8px 10px}.tb-found{margin-top:6px}.tb-found button{display:grid;grid-template-columns:minmax(0,1fr) auto 20px;gap:10px;align-items:center;width:100%;min-height:44px;padding:8px 0;border:0;border-bottom:1px solid var(--line2);background:none;color:var(--text);text-align:left}.tb-found button.tb-more{display:block;color:var(--accent);font-size:13px;font-weight:800;text-align:center;border-bottom:0}.tb-plus{color:var(--accent);font-size:20px;font-weight:800;text-align:center}.tb-none{padding:14px 0;color:var(--muted);font-size:13px;line-height:1.5}.tb-done{width:100%;height:auto;min-height:44px;margin-top:10px;color:var(--accent)}
+    .tb-deal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:end;padding:0 0 12px}.tb-deal label,.tb-caps label{display:grid;gap:5px;color:var(--muted);font-size:12px;font-weight:700}.tb-deal small{grid-column:1/-1;margin:0}.tb-deal .tb-after{grid-column:1/-1}.tb-each{grid-column:1/-1;min-height:44px;padding:0;border:0;background:none;color:var(--accent);font-size:13px;font-weight:800;text-align:left}.tb-by{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tb-by:empty{display:none}.tb-saves{margin:0 0 4px}.tb-saves button{min-width:72px}.tb-hint.tb-entry{margin:0 0 10px;font-size:12px}.tb-caps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 10px;align-items:end}.tb-caps small{display:block;font-weight:500;line-height:1.35}#tbCapReset{height:auto;min-height:44px}
+    .tb-result{margin-top:4px}.tb-result h3{font-size:22px;font-weight:850;letter-spacing:-.02em}.tb-result p{margin:6px 0 0;font-size:14px;line-height:1.5}.tb-split{position:relative;height:16px;margin:16px 0 6px;border-radius:8px;background:var(--chart2);overflow:hidden}.tb-split i{display:block;height:100%;background:var(--chart1);border-right:2px solid var(--card)}.tb-split b{position:absolute;left:40%;width:20%;top:0;bottom:0;border:solid var(--card);border-width:0 2px;opacity:.75}.tb-ends{display:flex;justify-content:space-between;gap:12px;font-size:14px}.tb-ends strong{font-size:16px}.tb-ends small{align-self:center;color:var(--muted);font-size:12px;text-align:center}
+    .tb-table{width:100%;margin-top:12px;border-collapse:collapse;font-size:13px}.tb-table th,.tb-table td{padding:8px 4px;border-top:1px solid var(--line2);text-align:right;font-variant-numeric:tabular-nums}.tb-table th{color:var(--muted);font-weight:700}.tb-table th:first-child{text-align:left}.tb-table thead th{border-top:0}
+    #trade .panel p,#trade .panel li{line-height:1.5}#trade>.panel{margin-top:14px}#trade>.panel>p{font-size:13px;margin:8px 0}#trade>.pr-warn{margin:14px 0}.tb-tools{margin:0}
+    @media(max-width:760px){.tb-sides{grid-template-columns:minmax(0,1fr)}.tb-side{padding:14px}}
+    @media(max-width:360px){.tb-caps{grid-template-columns:minmax(0,1fr)}}
+    .tb-wait>*{opacity:.5}#trade .tb-again{margin:12px 0 0}.tb-side:empty,.tb-sides:has(>.tb-side:empty)+.tb-tools{display:none}
   </style>
 </head>
 <body>
@@ -176,7 +188,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <button class="back" id="backBtn" type="button" aria-label="Back to Dashboard">Dashboard</button>
-      <div class="brand"><h1>NHL Analytics</h1><p>Version 0.9.18 · Current model Overview</p></div>
+      <div class="brand"><h1>NHL Analytics</h1><p>Version 0.9.19 · Current model Overview</p></div>
       <button class="refresh" id="refreshBtn" type="button" aria-label="Refresh NHL data">Refresh</button>
     </div>
     <div class="nav-wrap"><nav class="tabs" role="tablist" aria-label="NHL Analytics sections">
@@ -190,6 +202,7 @@
       <button role="tab" aria-selected="false" aria-controls="draft" tabindex="-1" class="tab" data-view="draft">Draft</button>
       <button role="tab" aria-selected="false" aria-controls="prospects" tabindex="-1" class="tab" data-view="prospects">Prospects</button>
       <button role="tab" aria-selected="false" aria-controls="overalls" tabindex="-1" class="tab" data-view="overalls">Overalls</button>
+      <button role="tab" aria-selected="false" aria-controls="trade" tabindex="-1" class="tab" data-view="trade">Trade Builder</button>
       <button role="tab" aria-selected="false" aria-controls="roster" tabindex="-1" class="tab" data-view="roster">Roster Simulation</button>
       <button role="tab" aria-selected="false" aria-controls="model" tabindex="-1" class="tab admin-only hidden" data-view="model" data-admin-only="true">Model Diagnostics</button>
     </nav></div>
@@ -356,6 +369,18 @@
       <section class="panel"><h3>What goes into it</h3><ul class="podds-method"><li><strong>Skaters:</strong> scoring, shooting, ice time, how the team does with him on the ice against how it does for his teammates, and the chances given up while he’s out there.</li><li><strong>Goalies:</strong> how many shots they stop against the rest of the league.</li><li><strong>All of them:</strong> recent seasons and this one, with age taken into account. No rating is set or changed by hand.</li></ul></section>
       <section class="panel"><h3>Where it can be wrong</h3><ul class="podds-method"><li><strong>Playing beside a star:</strong> it can make a player read high. Evan Bouchard and Mattias Ekholm get some of theirs from playing with Connor McDavid.</li><li><strong>Goalies are the shakiest.</strong> Save percentage changes a lot from year to year, so a goalie’s rating is a weaker guide than a skater’s.</li><li><strong>Few games:</strong> the tag means there isn’t much NHL play behind the number yet, so it sits close to what’s usual for his age and position.</li><li><strong>Who’s missing:</strong> anyone who hasn’t played an NHL game this season, hurt players and prospects included.</li><li><strong>Not used in the picks:</strong> the game picks and win chances here don’t read these ratings.</li></ul></section>
     </section>
+    <section id="trade" role="tabpanel" class="view">
+      <div class="view-head"><div><h2>Trade Builder</h2><p>Pick two teams, add what each one sends, and see which side is worth more.</p></div></div>
+      <div class="pr-row" id="tbTry" role="group" aria-label="Try an example"></div>
+      <section class="panel tb-result" id="tbResult"><h3>Loading the trade values</h3></section>
+      <div class="tb-sides"><section class="panel tb-side" id="tbSide0"></section><section class="panel tb-side" id="tbSide1"></section></div>
+      <div class="pr-row tb-tools"><button type="button" id="tbContracts" aria-pressed="false">Contracts: off</button><button type="button" id="tbClear">Start over</button></div>
+      <section class="panel hidden" id="tbCaps"><h3>Contracts</h3><p>Type each NHL player’s cap hit and how many seasons he has left after this one. One number fills every season. For an extension or a deal that changes, open “Cap hit changes by season”. Each signed season counts what he should add, with his aging, less what his cap hit above the league minimum takes from that season’s cap. Picks and prospects count their entry-level seasons, with nothing to type.</p><p><strong>After the deal:</strong> once a player can leave as an unrestricted free agent, nothing more counts. Until then he’s restricted and stays, and this setting says how much of his value the team saves by paying him under market.</p><div class="pr-row tb-saves" id="tbSaves" role="group" aria-label="How much a team saves in restricted years"></div><p><strong>Not measured, because we have no contract data:</strong> the price of cap space, the two choices above, and the free agency cutoffs of age 27 or seven seasons. Those cutoffs and the minimum salaries come from CapWages, not the league’s agreement itself. When a player can leave is our count from age and games, or age alone for goalies, so change it where it’s wrong.</p><p><strong>Not covered:</strong> signing bonuses, buyouts, retained salary, no-trade clauses and pick protections.</p><p><strong>Salary cap, $M.</strong> 2027-28 and 2028-29 are projected and could change. Later seasons use the last number.</p><div class="tb-caps" id="tbCapRow"></div><button type="button" class="secondary" id="tbCapReset">Put the caps back</button></section>
+      <p class="pr-warn"><strong>This page can’t see who owns a pick.</strong> It doesn’t know whether a pick was already traded or is protected, so check that yourself. To add a pick a team got from someone else, search that other team under Picks.</p>
+      <section class="panel"><h3>What the numbers mean</h3><ul class="podds-method"><li><strong>Worth:</strong> what a player, prospect or pick should add over seven seasons, on one scale. A pick’s seven start after its draft. It counts the rest of this season, and later years count a little less.</li><li><strong>Credit for the star:</strong> only what someone adds above an easy-to-find replacement counts, because each player takes a roster spot. Past games support this level of credit.</li><li><strong>Who comes out ahead:</strong> past players and picks like these turned out better or worse than expected. The trade is played out thousands of ways from that history, and this counts who got more.</li></ul></section>
+      <section class="panel"><h3>Where it can be wrong</h3><ul class="podds-method"><li><strong>New draftees are likely, not proven.</strong> Players drafted since 2021 with little NHL time lean on where they were picked. Each has a tag.</li><li><strong>One group is untested.</strong> For rookies who are also rated as prospects, part of the star credit hasn’t been tested. They have a tag.</li><li><strong>Top prospects can read low.</strong> Past top-three picks turned out better than the prospect values said, but there were too few of them to fix it.</li><li><strong>Goalie values are uncertain.</strong> A starter’s results carry over only weakly from year to year, so their ranges are wide and their order isn’t firm.</li><li><strong>Teams:</strong> a prospect is listed under the team that drafted him, even if his rights were traded.</li><li><strong>Who’s missing:</strong> anyone who hasn’t played an NHL game this season, and drafted players who aren’t ranked on Prospects, mostly in Europe and college.</li><li><strong>Not used in the picks:</strong> the game picks and win chances don’t read these values.</li></ul></section>
+      <p class="panel-note">Games through <span id="tbDate"></span>. This is a snapshot and doesn’t update by itself. Defense uses data from <a href="https://moneypuck.com/" target="_blank" rel="noopener">MoneyPuck.com</a>, free for non-commercial use.</p>
+    </section>
     <section id="roster" role="tabpanel" class="view">
       <div class="view-head"><div><h2>Roster Simulation</h2><p>Build custom NHL rosters and simulate matchups without leaving NHL Analytics.</p></div><div class="source-note">Embedded NHL Game Simulator</div></div>
       <section class="panel roster-panel">
@@ -382,11 +407,12 @@
   </main>
   <footer class="footer">NHL Analytics reads model outputs produced by the NHL-Predictions repository. It does not recalculate or replace the prediction model.</footer>
 </div>
-<script src="./nhl-analytics.js?v=0.9.18"></script>
+<script src="./nhl-analytics.js?v=0.9.19"></script>
 <script src="./playoff-odds.js?v=0.7.0"></script>
 <script src="./future-games.js?v=0.7.2"></script>
 <script src="./draft.js?v=0.9.17"></script>
 <script src="./prospects.js?v=0.9.17"></script>
 <script src="./overalls.js?v=0.9.18"></script>
+<script src="./trade.js?v=0.9.19"></script>
 </body>
 </html>
