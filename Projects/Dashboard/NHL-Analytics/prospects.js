@@ -5,7 +5,7 @@
 // the same people. They get their own stats and a reason, never a rank, and nobody in the ranking moves because of them.
 (() => {
   "use strict";
-  const URL_ = "./data/prospects/index.json?v=0.9.16", STEP = 50;
+  const URL_ = "./data/prospects/index.json?v=0.9.17", STEP = 50;
   // A draft year after the latest one is offered only with ENOUGH players first eligible that year, and at most AHEAD drafts out:
   // the furthest that past seasons can check. The page opens on the latest draft.
   const ENOUGH = 100, AHEAD = 2;
