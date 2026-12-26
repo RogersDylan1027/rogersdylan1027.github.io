@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.9.18
+0.9.19
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -1225,3 +1225,23 @@ VERSION 0.9.18 CHANGES
 - The list sits in data/overalls/index.json, a file of its own, with NHL ids, names, teams, positions, ratings and
   the tag only.
 - The picks, win chances, Prospects chances, draft orders and the comparisons themselves are unchanged. No forecast or database change.
+
+Version 0.9.19: Trade Builder
+
+A new Trade Builder tab compares what two teams would send each other.
+
+VERSION 0.9.19 CHANGES
+======================
+- Pick two teams, then add players, prospects and 2027 to 2029 picks to each side. It shows what each side is worth, a likely range, and how
+  often each team would come out ahead. Between 40 and 60 times in 100 counts as about even.
+- Only accounts with access to NHL Analytics can use it, the same rule as Player Comparison. The values and the sums stay on the server, and
+  this repository holds none of them. The page asks for the list and for each trade, and gets back whole numbers.
+- A contracts switch, off until it's pressed. Cap hits and seasons are typed in, because there's no contract data here. The salary caps for
+  2027-28 and 2028-29 are projected and can be changed.
+- Up to 12 on each side. The trade being built is remembered on the device, without its values.
+- What the page can't see: who owns a pick, protections, signing bonuses, retained salary and no-trade clauses. It says so.
+- New draftees are marked likely, not proven, and goalies uncertain.
+- It's a snapshot of games through the date on the page, and doesn't update by itself.
+- Defense uses data from MoneyPuck.com, credited on the page. Its data is free for non-commercial use only.
+- Needs the Trade Builder's database change first. Until then the tab says the trade values aren't switched on yet, and nothing else is affected.
+- The picks, win chances, comparisons, overalls and draft orders are unchanged.

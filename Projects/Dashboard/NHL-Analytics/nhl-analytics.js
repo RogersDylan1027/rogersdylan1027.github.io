@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const VERSION = "0.9.18";
+  const VERSION = "0.9.19";
   const HISTORY_URL = "/All%20Results.json";
   const TODAY_URL = "/Game%20Results.json";
   const PICKS_STORAGE_KEY = "nhlAnalyticsModelPicks:v1";
@@ -1568,7 +1568,7 @@
   window.NHLA={teamLogo,teamInfo,loadBlackouts,blackoutFor};
   $("compareSearch").addEventListener("input",queueComparisonSearch);
   $("compareMatches").addEventListener("scroll",compareMatchesScrolled,{passive:true});
-  const initial=location.hash.slice(1);if(["overview","podds","today","future","games","model","betting","roster","compare","draft","prospects","overalls"].includes(initial))switchView(initial);
+  const initial=location.hash.slice(1);if(["overview","podds","today","future","games","model","betting","roster","compare","draft","prospects","overalls","trade"].includes(initial))switchView(initial);
   loadSelectedPicks();
   setupRosterSimulation();
   resolveAdminAccess().then(async isAdmin=>{state.isAdmin=isAdmin;applyAdminAccess();await loadAccountPickHistory();if(state.games.length)renderAll();}).catch(()=>{state.isAdmin=false;applyAdminAccess();});
