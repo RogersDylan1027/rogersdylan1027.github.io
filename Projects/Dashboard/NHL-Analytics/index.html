@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>NHL Analytics · Version 0.9.16</title>
-  <meta name="description" content="My Dashboard NHL Analytics · Version 0.9.16 · Playoff odds by date">
+  <title>NHL Analytics · Version 0.9.18</title>
+  <meta name="description" content="My Dashboard NHL Analytics · Version 0.9.18 · Playoff odds by date">
   <meta name="theme-color" content="#f2f5f9" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0b111c" media="(prefers-color-scheme: dark)">
   <script src="../dashboard-config.js?v=0.11.4-nhl6"></script>
@@ -165,6 +165,10 @@
     .pr-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.pr-row button{min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);font-size:13px;font-weight:700}.pr-row button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.pr-filter{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}.pr-filter input{grid-column:1/-1}.pr-filter select{text-overflow:ellipsis}.pr-filter input,.pr-filter select{min-width:0;width:100%;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);font-size:16px}
     .pr-warn{margin:0 0 12px;padding:12px 14px;border-radius:12px;background:var(--warn-soft);font-size:13px;line-height:1.5}.pr-list,.pr-un{list-style:none;margin:0;padding:0 12px;background:var(--card);border:1px solid var(--line);border-radius:14px}.pr-list:empty,.pr-un:empty{display:none}.pr-list li{display:grid;grid-template-columns:38px minmax(0,1fr) 78px;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line2)}.pr-list li:last-child,.pr-un li:last-child{border-bottom:0}.pr-list b{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}.pr-list strong,.pr-un strong{font-size:15px;overflow-wrap:anywhere}.pr-list small,.pr-un small{display:block;margin-top:2px;color:var(--muted);font-size:12px;line-height:1.4}.pr-un li{padding:9px 0;border-bottom:1px solid var(--line2)}.pr-list small.pr-spot{font-weight:700}.old-tag{display:inline-block;margin:2px 0;vertical-align:1px;padding:1px 7px;border:1px solid var(--warn);border-radius:999px;background:var(--warn-soft);color:var(--text);font-size:11px;font-weight:700;line-height:1.5;white-space:nowrap}
     .pr-list em{font-style:normal;font-weight:700;color:var(--warn)}.pr-list i.d,.pr-list i.u,.pr-list i.n{font-style:normal;font-weight:700}.pr-list i.d{color:var(--accent)}.pr-list i.u{color:var(--warn)}.pr-list i.n{color:var(--good)}.pr-pct{text-align:right}.pr-pct strong{font-size:16px;white-space:nowrap}.pr-bar{display:block;height:5px;margin-top:5px;border-radius:3px;background:var(--line2);overflow:hidden}.pr-bar i{display:block;height:100%;background:var(--chart1)}#prospects .load-more{min-height:44px}#prospects .panel{margin-top:14px}#prospects .panel p,#prospects .panel li{font-size:13px;line-height:1.5}#prospects details summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;font-size:14px}.pr-table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}.pr-table th,.pr-table td{padding:7px 4px;text-align:left;border-bottom:1px solid var(--line2);vertical-align:top}.pr-table td:not(:first-child),.pr-table th:not(:first-child){text-align:right}
+    /* Overalls */
+    .ol-list{list-style:none;margin:0;padding:0 12px;background:var(--card);border:1px solid var(--line);border-radius:14px}.ol-list li{border-bottom:1px solid var(--line2)}.ol-list li:last-child{border-bottom:0}.ol-list button{display:grid;grid-template-columns:34px minmax(0,1fr) 78px;gap:10px;align-items:center;width:100%;padding:10px 0;border:0;background:none;color:var(--text);text-align:left}.ol-who strong{font-size:15px;overflow-wrap:anywhere}.ol-list small{display:block;margin-top:2px;color:var(--muted);font-size:12px;line-height:1.4}.ol-list li.ol-empty{padding:24px 4px;color:var(--muted);font-size:13px;text-align:center}
+    .ol-num{text-align:right}.ol-num strong{font-size:22px;font-weight:850;line-height:1.1;font-variant-numeric:tabular-nums}.ol-line{position:relative;display:block;height:4px;margin:6px 5px 4px;border-radius:2px;background:var(--line)}.ol-line::before{content:"";position:absolute;left:50%;top:-3px;width:1px;height:10px;background:var(--muted)}.ol-line i{position:absolute;top:-3px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--chart1)}
+    .ol-snap{margin:0 0 12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:13px;line-height:1.5}.ol-snap a,.stat-foot a{color:var(--accent);font-weight:700}#overalls .load-more{min-height:44px}#overalls .panel{margin-top:14px}#overalls .panel p,#overalls .panel li{font-size:13px;line-height:1.5}
   </style>
 </head>
 <body>
@@ -172,7 +176,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <button class="back" id="backBtn" type="button" aria-label="Back to Dashboard">Dashboard</button>
-      <div class="brand"><h1>NHL Analytics</h1><p>Version 0.9.16 · Current model Overview</p></div>
+      <div class="brand"><h1>NHL Analytics</h1><p>Version 0.9.18 · Current model Overview</p></div>
       <button class="refresh" id="refreshBtn" type="button" aria-label="Refresh NHL data">Refresh</button>
     </div>
     <div class="nav-wrap"><nav class="tabs" role="tablist" aria-label="NHL Analytics sections">
@@ -185,6 +189,7 @@
       <button id="compareTab" role="tab" aria-selected="false" aria-controls="compare" tabindex="-1" class="tab" data-view="compare">Player Comparison</button>
       <button role="tab" aria-selected="false" aria-controls="draft" tabindex="-1" class="tab" data-view="draft">Draft</button>
       <button role="tab" aria-selected="false" aria-controls="prospects" tabindex="-1" class="tab" data-view="prospects">Prospects</button>
+      <button role="tab" aria-selected="false" aria-controls="overalls" tabindex="-1" class="tab" data-view="overalls">Overalls</button>
       <button role="tab" aria-selected="false" aria-controls="roster" tabindex="-1" class="tab" data-view="roster">Roster Simulation</button>
       <button role="tab" aria-selected="false" aria-controls="model" tabindex="-1" class="tab admin-only hidden" data-view="model" data-admin-only="true">Model Diagnostics</button>
     </nav></div>
@@ -335,6 +340,18 @@
         <p class="panel-note" id="prCredit">College stats come from <a href="https://en.wikipedia.org/" target="_blank" rel="noopener">Wikipedia</a> as saved Dec 24, 2026 (by its contributors, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, shortened here), and one line from the NHL’s player pages. Nearly all of those Wikipedia tables cite Elite Prospects.</p>
         <p>The Draft tab's score against NHL teams never uses where a player was picked.</p></section>
     </section>
+    <section id="overalls" role="tabpanel" class="view">
+      <div class="view-head"><div><h2>Overalls</h2><p>The program’s own rating, 0 to 99, for every NHL player who has played this season.</p></div></div>
+      <p class="ol-snap"><strong>Games through <span id="olDate">Dec 22, 2026</span>.</strong> This is a snapshot and doesn’t update by itself. Defense uses data from <a href="https://moneypuck.com/" target="_blank" rel="noopener">MoneyPuck.com</a>, which is free for non-commercial use, and changes only when new files are added.</p>
+      <section class="panel" style="margin:0 0 14px"><h3>What the number means</h3><p style="margin:8px 0 0"><strong>80 is the middle NHL regular at his position.</strong> 90 beats about 95% of them, and 70 beats about 5%. Players are rated against their own position, so a 90 goalie stands out among goalies the way a 90 forward does among forwards.</p></section>
+      <div class="pr-row" role="group" aria-label="Position"><button type="button" data-ol="pos:" aria-pressed="true">Everyone</button><button type="button" data-ol="pos:F" aria-pressed="false">Forwards</button><button type="button" data-ol="pos:D" aria-pressed="false">Defensemen</button><button type="button" data-ol="pos:G" aria-pressed="false">Goalies</button></div>
+      <div class="pr-filter"><input id="olSearch" type="search" placeholder="Search a name" aria-label="Search a name" autocomplete="off"><select id="olTeam" aria-label="Team"><option value="">All teams</option></select><div class="pr-row" style="margin:0"><button type="button" data-ol="few" aria-pressed="false" style="flex:1">Hide few games</button></div></div>
+      <p class="panel-note" id="olCount" aria-live="polite" style="margin:0 0 8px"></p>
+      <ol class="ol-list" id="olList"></ol>
+      <button id="olMore" class="load-more hidden" type="button">Show more</button>
+      <section class="panel"><h3>What goes into it</h3><ul class="podds-method"><li><strong>Skaters:</strong> scoring, shooting, ice time, how the team does with him on the ice against how it does for his teammates, and the chances given up while he’s out there.</li><li><strong>Goalies:</strong> how many shots they stop against the rest of the league.</li><li><strong>All of them:</strong> recent seasons and this one, with age taken into account. No rating is set or changed by hand.</li></ul></section>
+      <section class="panel"><h3>Where it can be wrong</h3><ul class="podds-method"><li><strong>Playing beside a star:</strong> it can make a player read high. Evan Bouchard and Mattias Ekholm get some of theirs from playing with Connor McDavid.</li><li><strong>Goalies are the shakiest.</strong> Save percentage changes a lot from year to year, so a goalie’s rating is a weaker guide than a skater’s.</li><li><strong>Few games:</strong> the tag means there isn’t much NHL play behind the number yet, so it sits close to what’s usual for his age and position.</li><li><strong>Who’s missing:</strong> anyone who hasn’t played an NHL game this season, hurt players and prospects included.</li><li><strong>Not used in the picks:</strong> the game picks and win chances here don’t read these ratings.</li></ul></section>
+    </section>
     <section id="roster" role="tabpanel" class="view">
       <div class="view-head"><div><h2>Roster Simulation</h2><p>Build custom NHL rosters and simulate matchups without leaving NHL Analytics.</p></div><div class="source-note">Embedded NHL Game Simulator</div></div>
       <section class="panel roster-panel">
@@ -361,10 +378,11 @@
   </main>
   <footer class="footer">NHL Analytics reads model outputs produced by the NHL-Predictions repository. It does not recalculate or replace the prediction model.</footer>
 </div>
-<script src="./nhl-analytics.js?v=0.9.16"></script>
+<script src="./nhl-analytics.js?v=0.9.18"></script>
 <script src="./playoff-odds.js?v=0.7.0"></script>
 <script src="./future-games.js?v=0.7.2"></script>
 <script src="./draft.js?v=0.9.16"></script>
 <script src="./prospects.js?v=0.9.16"></script>
+<script src="./overalls.js?v=0.9.18"></script>
 </body>
 </html>

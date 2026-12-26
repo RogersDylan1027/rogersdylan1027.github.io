@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.9.16
+0.9.18
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -1189,3 +1189,21 @@ VERSION 0.9.16 CHANGES
   own. They'll be replaced with full-season totals after the season. Without that file the page shows the program's order alone.
 - Names come from a scout's list, so others are missing. High school isn't in it.
 - The other drafts, every score, the redraft, goalies, Prospects and the other tabs are unchanged. No forecast or database change.
+
+Version 0.9.18: Player overalls
+
+A new Overalls tab rates every NHL player who has played this season from 0 to 99.
+
+VERSION 0.9.18 CHANGES
+======================
+- 917 players: 551 forwards, 282 defensemen and 84 goalies, highest first. Search by name, or filter by position and team.
+- 80 is the middle NHL regular at his position. 90 beats about 95% of them, and 70 beats about 5%.
+- 211 players have a "Few games" tag, because there isn't much NHL play behind their number yet. One button hides them.
+- Linked to the shared player list by NHL id. Tap a player to open him in Player Comparison, and his entry there shows the same overall, with
+  the date and credit. All 917 are on the list. Everyone else shows no overall, because it needs NHL games.
+- It's a snapshot of games through December 22, 2026, and doesn't update by itself. The date is on the page.
+- The defense part uses data from MoneyPuck.com, credited on the page. Its data is free for non-commercial use only.
+- Known limits, stated on the page: players beside stars can read high, and goalies are the shakiest.
+- The list sits in data/overalls/index.json, a file of its own, with NHL ids, names, teams, positions, ratings and
+  the tag only.
+- The picks, win chances, Prospects chances, draft orders and the comparisons themselves are unchanged. No forecast or database change.
