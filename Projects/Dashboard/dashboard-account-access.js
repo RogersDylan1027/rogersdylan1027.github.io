@@ -1,6 +1,6 @@
 /*
-  My Dashboard · Account Approval Runtime · Version 0.11.3
-  Raspberry Pi Scheduler Runtime Tracking · 2026-10-09
+  My Dashboard · Account Approval Runtime · Version 0.11.5
+  AI Account Manager · 2026-12-04
 */
 (function () {
   "use strict";
@@ -333,6 +333,10 @@
           const label=document.createElement("span"); label.textContent=user.email;
           if (user.role === "main_admin") {
             const badge=document.createElement("strong"); badge.textContent="Main Admin"; row.append(label,badge);
+          } else if (user.role === "ai_helper") {
+            const badge=document.createElement("span"); badge.textContent="AI Helper · AI Account Manager";
+            badge.style.cssText="font-size:12px;font-weight:700;color:#53657b;";
+            row.append(label,badge);
           } else {
             const select=document.createElement("select");
             select.innerHTML='<option value="user">Regular</option><option value="admin">Admin</option>';
@@ -351,8 +355,127 @@
           }
           content.appendChild(row);
         });
+        content.appendChild(await renderAiAccountManager());
       }
       content.appendChild(await renderSupport());
+    }
+
+    // AI Account Manager (Main Admin only; every call is checked again in Supabase).
+    async function renderAiAccountManager() {
+      const wrapper = document.createElement("div");
+      wrapper.id = "dashboard-ai-account-manager";
+      wrapper.innerHTML = `<h4 style="margin:22px 0 4px;">AI Account Manager</h4>
+        <p style="margin:0 0 8px;color:#68707c;font-size:12px;line-height:1.45;">Each AI Helper has its own account, starts with no permissions, and can be revoked at once. Every change and every action it takes is recorded below.</p>`;
+      const { data: overview, error } = await client.rpc("main_admin_ai_overview");
+      if (error) {
+        wrapper.insertAdjacentHTML("beforeend", '<p style="font-size:13px;color:#68707c;">The AI Account Manager is not available yet.</p>');
+        return wrapper;
+      }
+      const permissions = overview?.permissions || [];
+      const helpers = overview?.helpers || [];
+      const candidates = overview?.candidates || [];
+      const names = {};
+      helpers.forEach(h => { names[h.user_id] = h.display_name; });
+
+      async function act(button, rpc, args) {
+        button.disabled = true;
+        try {
+          const { error: actError } = await client.rpc(rpc, args);
+          if (actError) throw actError;
+          await renderAll();
+        } catch (err) {
+          alert(err?.message || "The change could not be saved.");
+          button.disabled = false;
+        }
+      }
+
+      if (!helpers.length) wrapper.insertAdjacentHTML("beforeend", '<p style="font-size:13px;color:#68707c;">No AI Helpers yet.</p>');
+      helpers.forEach(helper => {
+        const box = document.createElement("div");
+        box.style.cssText = "margin:10px 0;padding:12px;border:1px solid #dfe3e8;border-radius:12px;background:#f7f8fa;";
+        const revoked = helper.status === "revoked";
+        const warnings = [];
+        if (!helper.account_approved) warnings.push("account request not approved, so it cannot sign in");
+        if (!helper.role_ok) warnings.push("role is not AI Helper");
+        if (helper.banned) warnings.push("banned in Supabase Auth");
+        box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
+            <div><strong>${esc(helper.display_name)}</strong>
+              <div style="font-size:12px;color:#68707c;">${esc(helper.email)} · ${esc(helper.agent_key)}</div>
+              <div style="font-size:11px;color:#68707c;margin-top:2px;">Last sign-in: ${helper.last_sign_in_at ? esc(formatDate(helper.last_sign_in_at)) : "never"}${
+                (helper.groups || []).length ? " · Groups: " + esc(helper.groups.join(", ")) : ""}</div>
+              ${warnings.length ? `<div style="font-size:11px;color:#8a5a00;margin-top:2px;">${esc(warnings.join("; "))}</div>` : ""}
+            </div>
+            <strong style="font-size:12px;color:${revoked ? "#b3261e" : "#1f7a3d"};">${revoked ? "Revoked" : "Active"}</strong>
+          </div>`;
+        const grantList = document.createElement("div");
+        grantList.style.cssText = "display:grid;gap:6px;margin:10px 0;";
+        permissions.forEach(perm => {
+          const grant = (helper.grants || []).find(g => g.permission === perm.permission);
+          const line = document.createElement("label");
+          line.style.cssText = "display:flex;gap:8px;align-items:flex-start;font-size:12px;";
+          const box2 = document.createElement("input");
+          box2.type = "checkbox"; box2.checked = !!grant;
+          box2.addEventListener("change", () => act(box2, "main_admin_ai_set_grant", {
+            p_user_id: helper.user_id, p_permission: perm.permission, p_enabled: box2.checked
+          }));
+          const text = document.createElement("span");
+          text.innerHTML = `<b>${esc(perm.permission)}</b> · ${esc(perm.description)}${
+            grant?.expires_at ? ` <i>(until ${esc(formatDate(grant.expires_at))})</i>` : ""}`;
+          line.append(box2, text); grantList.appendChild(line);
+        });
+        box.appendChild(grantList);
+        const toggle = document.createElement("button");
+        toggle.type = "button";
+        toggle.textContent = revoked ? "Restore access" : "Revoke access";
+        styleButton(toggle, revoked, !revoked);
+        toggle.addEventListener("click", () => {
+          if (revoked) { act(toggle, "main_admin_ai_set_status", { p_user_id: helper.user_id, p_status: "active" }); return; }
+          const reason = window.prompt(`Revoke ${helper.display_name}? It is locked out of My Dashboard at once. Reason (optional):`, "");
+          if (reason === null) return;
+          act(toggle, "main_admin_ai_set_status", { p_user_id: helper.user_id, p_status: "revoked", p_reason: reason });
+        });
+        box.appendChild(toggle);
+        wrapper.appendChild(box);
+      });
+
+      if (candidates.length) {
+        const form = document.createElement("form");
+        form.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0;";
+        const pick = document.createElement("select");
+        pick.innerHTML = candidates.map(c => `<option value="${esc(c.user_id)}">${esc(c.email)}</option>`).join("");
+        const name = document.createElement("input");
+        name.placeholder = "Display name"; name.required = true; name.maxLength = 80;
+        name.style.cssText = "flex:1;min-width:140px;padding:8px 10px;border:1px solid #c8cdd5;border-radius:10px;";
+        const add = document.createElement("button"); add.type = "submit"; add.textContent = "Register AI Helper"; styleButton(add, true);
+        form.append(pick, name, add);
+        form.addEventListener("submit", e => {
+          e.preventDefault();
+          const email = candidates.find(c => c.user_id === pick.value)?.email || "";
+          act(add, "main_admin_ai_register", {
+            p_user_id: pick.value, p_agent_key: email.split("@")[0], p_display_name: name.value.trim()
+          });
+        });
+        wrapper.insertAdjacentHTML("beforeend", '<div style="font-size:12px;font-weight:700;margin-top:12px;">Register an AI Helper account (starts with no permissions)</div>');
+        wrapper.appendChild(form);
+      }
+
+      const { data: log, error: logError } = await client.rpc("main_admin_ai_activity", { p_limit: 50 });
+      const history = document.createElement("details");
+      history.style.cssText = "margin:10px 0;font-size:12px;";
+      history.innerHTML = "<summary style=\"cursor:pointer;font-weight:700;\">Activity history</summary>";
+      const list = document.createElement("div");
+      list.style.cssText = "display:grid;gap:4px;margin-top:8px;";
+      if (logError) list.textContent = "Activity history could not be loaded.";
+      else if (!(log || []).length) list.textContent = "No activity yet.";
+      else (log || []).forEach(entry => {
+        const item = document.createElement("div");
+        const detail = entry.detail && Object.keys(entry.detail).length ? " · " + JSON.stringify(entry.detail) : "";
+        item.textContent = `${formatDate(entry.at)} · ${names[entry.subject_id] || "AI Helper"} · ${entry.action} · by ${entry.actor_email || "system"}${detail}`;
+        list.appendChild(item);
+      });
+      history.appendChild(list);
+      wrapper.appendChild(history);
+      return wrapper;
     }
 
     async function review(request, decision, reason, ...buttons) {
