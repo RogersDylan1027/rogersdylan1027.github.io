@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.9.16
+0.9.17
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -1189,3 +1189,21 @@ VERSION 0.9.16 CHANGES
   own. They'll be replaced with full-season totals after the season. Without that file the page shows the program's order alone.
 - Names come from a scout's list, so others are missing. High school isn't in it.
 - The other drafts, every score, the redraft, goalies, Prospects and the other tabs are unchanged. No forecast or database change.
+
+Version 0.9.17: Teams ranked in every draft
+
+The Draft tab has a Teams view: every team's draft-day rank beside its redraft rank, for each draft since 2005.
+
+VERSION 0.9.17 CHANGES
+======================
+- Two buttons under the draft year switch between Players and Teams. It opens on Players, which is unchanged.
+- Teams are ranked by everyone they drafted, even players traded later. Extra picks count in full, and stars count for more.
+- A defenseman's scoring counts for less than a forward's, because it did less to decide past games. Good defense adds credit, from 2008-09 on.
+  That part uses data from MoneyPuck.com, credited on the page. Its data is free for non-commercial use only.
+- The Redraft on Players is unchanged. It gives defensemen's points extra, so a team's best player can differ between the two views.
+- Each rank has a range, and the page says what it means. Each draft has a label: settled (2005 to 2019), likely to hold (2020 and 2021),
+  early (2022 and 2023), or too early to judge (2024 and 2025, where only draft day has a rank). 2026 has draft day only.
+- Draft day has predicted about as well as pick position alone, so it isn't proven better. Drafts before 2012 are built with hindsight.
+- One list puts the 2005 to 2019 drafts together. Only its ends are clearly apart. Vegas has too few drafts to judge, and Seattle isn't in it.
+- The ranks sit in data/draft/teams.json, a new file. The other draft files, every score and the other tabs are unchanged.
+- Fixed a note that said college picks joined the program's column in 0.9.16. It was 0.9.15.
