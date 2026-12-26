@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.9.20
+0.9.21
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -1264,3 +1264,20 @@ VERSION 0.9.20 CHANGES
   "higher" and "later" notes in that draft by one spot. No program order or class score changes.
 - Defense uses data from MoneyPuck.com, credited on the page. Its data is free for non-commercial use only.
 - Team ranks, Prospects, picks, win chances, overalls and trade values are unchanged.
+
+Version 0.9.21: Corrected player history on the Draft tab
+
+The player history behind the Draft tab had some players mixed up and some wrong birth dates. Both are corrected. The way players are counted hasn't changed.
+
+VERSION 0.9.21 CHANGES
+======================
+- Birth dates now match the NHL's. An undrafted player joins the class of his first eligible year, so seven change class in the Redraft column:
+  Eric Robinson and Ryan Lomberg are now in 2013, Buddy Robinson 2010, David Wolf 2007, Vojtech Mozik and Mike Vecchione 2011,
+  and Mitch Reinke 2014. Brayden Irwin is new, in 2005.
+- The players around them move by a place or two. Two move further, both in 2005: Mikko Lehtonen up nine and Vladimir Mihalik down five.
+- Bobby Ryan and Carey Price swap 10th and 11th in 2005.
+- Teams: Columbus is now 14th and Chicago 15th in the 2005 redraft. Four pairs of neighbors swap on draft day: Chicago and the Islanders,
+  and Boston and the Rangers in 2012, Anaheim and Detroit in 2014, Florida and Montreal in 2017. No team's combined 2005 to 2019 rank changes.
+- Some of the small ranges beside team ranks move, mostly by one place.
+- This is a data correction. It doesn't predict past games better than before.
+- No class score, program order, pick or win chance changes. Overalls and trade values stay as they are until their next update.
