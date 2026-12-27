@@ -3647,7 +3647,7 @@
     },
     "outcome": "CGY, CGY: 0.6611 v VAN: 0.44359      Expected difference: 0.78965, (CGY: 3.34004 v VAN: 2.55039) (CGY: 65.28% , VAN: 34.72%)",
     "startingTime": "22:05:00",
-    "timeLastRun": "21:28:45",
+    "timeLastRun": "21:58:55",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -3657,13 +3657,13 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-26",
-    "generatedAt": "2026-12-26T21:28:45-05:00"
+    "generatedAt": "2026-12-26T21:58:55-05:00"
   },
   {
     "homeABV": "LAK",
     "awayABV": "UTA",
-    "homeGoalie": {},
-    "awayGoalie": {},
+    "homeGoalie": "LAK: Anton Forsberg",
+    "awayGoalie": "UTA: Karel Vejmelka",
     "homeScorers": "Artemi Panarin, LAK: 0.20851      (0.320784615384615)",
     "awayScorers": {},
     "allHomePoints": {
@@ -3928,7 +3928,7 @@
     },
     "outcome": "UTA (OTW), LAK: 1.04815 v UTA: 1.12109      Expected difference: 0.01185, (LAK: 3.12679 v UTA: 3.13864) (LAK: 49.8% , UTA: 50.2%)",
     "startingTime": "22:05:00",
-    "timeLastRun": "21:29:02",
+    "timeLastRun": "21:59:12",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -3938,13 +3938,13 @@
     "correctLines": 0,
     "totalLines": 2,
     "gameDate": "2026-12-26",
-    "generatedAt": "2026-12-26T21:29:02-05:00"
+    "generatedAt": "2026-12-26T21:59:12-05:00"
   },
   {
     "homeABV": "SJS",
     "awayABV": "VGK",
     "homeGoalie": "SJS: Alex Nedeljkovic",
-    "awayGoalie": {},
+    "awayGoalie": "VGK: Adin Hill",
     "homeScorers": "Macklin Celebrini, SJS: 0.31869      (0.490292307692308)",
     "awayScorers": "Jack Eichel, VGK: 0.21023      (0.323430769230769)",
     "allHomePoints": {
@@ -4202,7 +4202,7 @@
     },
     "outcome": "VGK, SJS: 0.89469 v VGK: 0.95852      Expected difference: 0.55037, (SJS: 2.87266 v VGK: 3.42303) (SJS: 41.83% , VGK: 58.17%)",
     "startingTime": "22:05:00",
-    "timeLastRun": "21:29:14",
+    "timeLastRun": "21:59:24",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -4212,6 +4212,6 @@
     "correctLines": 0,
     "totalLines": 3,
     "gameDate": "2026-12-26",
-    "generatedAt": "2026-12-26T21:29:14-05:00"
+    "generatedAt": "2026-12-26T21:59:24-05:00"
   }
 ]
