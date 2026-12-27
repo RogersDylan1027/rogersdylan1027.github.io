@@ -3,7 +3,7 @@
     "homeABV": "CHI",
     "awayABV": "PHI",
     "homeGoalie": {},
-    "awayGoalie": {},
+    "awayGoalie": "PHI: Joseph Woll",
     "homeScorers": {},
     "awayScorers": {},
     "allHomePoints": {
@@ -268,7 +268,7 @@
     },
     "outcome": "PHI, CHI: 0.59246 v PHI: 0.6522      Expected difference: 0.36013, (CHI: 2.68293 v PHI: 3.04306) (CHI: 43.51% , PHI: 56.49%)",
     "startingTime": "15:05:00",
-    "timeLastRun": "13:29:43",
+    "timeLastRun": "13:59:42",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -278,7 +278,7 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-27",
-    "generatedAt": "2026-12-27T13:29:43-05:00"
+    "generatedAt": "2026-12-27T13:59:42-05:00"
   },
   {
     "homeABV": "STL",
@@ -549,7 +549,7 @@
     },
     "outcome": "STL (OTW), STL: 0.8015 v NYR: 0.94733      Expected difference: 0.21771, (STL: 3.11694 v NYR: 2.89923) (STL: 52.38% , NYR: 47.62%)",
     "startingTime": "17:05:00",
-    "timeLastRun": "13:30:04",
+    "timeLastRun": "14:00:04",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -559,7 +559,7 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-27",
-    "generatedAt": "2026-12-27T13:30:04-05:00"
+    "generatedAt": "2026-12-27T14:00:04-05:00"
   },
   {
     "homeABV": "CBJ",
@@ -830,7 +830,7 @@
     },
     "outcome": "EDM, CBJ: 0.63491 v EDM: 1.40599      Expected difference: 0.49966, (CBJ: 2.86669 v EDM: 3.36635) (CBJ: 35.17% , EDM: 64.83%)",
     "startingTime": "18:05:00",
-    "timeLastRun": "13:30:20",
+    "timeLastRun": "14:00:20",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -840,7 +840,7 @@
     "correctLines": 0,
     "totalLines": 3,
     "gameDate": "2026-12-27",
-    "generatedAt": "2026-12-27T13:30:20-05:00"
+    "generatedAt": "2026-12-27T14:00:20-05:00"
   },
   {
     "homeABV": "MTL",
@@ -1090,7 +1090,7 @@
     },
     "outcome": "DAL, MTL: 0.65181 v DAL: 0.68924      Expected difference: 0.11886, (MTL: 2.82039 v DAL: 2.93925) (MTL: 44.41% , DAL: 55.59%)",
     "startingTime": "19:05:00",
-    "timeLastRun": "13:30:35",
+    "timeLastRun": "14:00:34",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -1100,7 +1100,7 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-27",
-    "generatedAt": "2026-12-27T13:30:35-05:00"
+    "generatedAt": "2026-12-27T14:00:34-05:00"
   },
   {
     "homeABV": "NJD",
@@ -1371,7 +1371,7 @@
     },
     "outcome": "NJD, NJD: 1.37052 v BOS: 0.92412      Expected difference: 0.90654, (NJD: 3.69995 v BOS: 2.79341) (NJD: 66.07% , BOS: 33.93%)",
     "startingTime": "19:05:00",
-    "timeLastRun": "13:30:49",
+    "timeLastRun": "14:00:48",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -1381,7 +1381,7 @@
     "correctLines": 0,
     "totalLines": 3,
     "gameDate": "2026-12-27",
-    "generatedAt": "2026-12-27T13:30:49-05:00"
+    "generatedAt": "2026-12-27T14:00:48-05:00"
   },
   {
     "homeABV": "NYI",
@@ -1652,7 +1652,7 @@
     },
     "outcome": "OTT, NYI: 0.63931 v OTT: 0.75812      Expected difference: 0.03572, (NYI: 2.83564 v OTT: 2.87136) (NYI: 43.47% , OTT: 56.53%)",
     "startingTime": "19:05:00",
-    "timeLastRun": "13:31:03",
+    "timeLastRun": "14:01:02",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -1662,7 +1662,7 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-27",
-    "generatedAt": "2026-12-27T13:31:03-05:00"
+    "generatedAt": "2026-12-27T14:01:02-05:00"
   },
   {
     "homeABV": "ANA",
@@ -1933,7 +1933,7 @@
     },
     "outcome": "COL, ANA: 1.18421 v COL: 1.62059      Expected difference: 0.60375, (ANA: 3.17861 v COL: 3.78236) (ANA: 38.56% , COL: 61.44%)",
     "startingTime": "20:05:00",
-    "timeLastRun": "13:31:18",
+    "timeLastRun": "14:01:17",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -1943,6 +1943,6 @@
     "correctLines": 0,
     "totalLines": 2,
     "gameDate": "2026-12-27",
-    "generatedAt": "2026-12-27T13:31:18-05:00"
+    "generatedAt": "2026-12-27T14:01:17-05:00"
   }
 ]
