@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.9.21
+0.9.22
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -1281,3 +1281,17 @@ VERSION 0.9.21 CHANGES
 - Some of the small ranges beside team ranks move, mostly by one place.
 - This is a data correction. It doesn't predict past games better than before.
 - No class score, program order, pick or win chance changes. Overalls and trade values stay as they are until their next update.
+
+Version 0.9.22: Redraft ranks goalies by stopping shots
+
+In the Redraft column, goalies now go in by how well they stopped shots over their careers. Before, it was wins, which also depend on the team in front of them.
+
+VERSION 0.9.22 CHANGES
+======================
+- 230 of the 237 goalies move, half of them by 13 places or fewer. In 2005, Carey Price goes from 11th to 3rd and Jonathan Quick from 6th
+  to 16th. In 2012, Connor Hellebuyck goes from 3rd to 1st and Joonas Korpisalo from 22nd to 52nd.
+- In a test on 13 past NHL seasons, each using only the seasons before it, it explained game results better than wins in 9 of them.
+- Skaters keep their order. They move only where a goalie goes in above or below them.
+- The page still shows each goalie's wins, and says that they don't set the order.
+- It doesn't know how hard each shot was. How goalies are lined up with skaters hasn't changed and hasn't been tested.
+- Team ranks, class scores, the program's order, Prospects, picks, win chances, overalls and trade values are unchanged.
