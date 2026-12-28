@@ -1288,7 +1288,7 @@
   {
     "homeABV": "MTL",
     "awayABV": "DAL",
-    "homeGoalie": {},
+    "homeGoalie": "MTL: Jacob Fowler",
     "awayGoalie": "DAL: Jake Oettinger",
     "homeScorers": {},
     "awayScorers": {},
@@ -1533,7 +1533,7 @@
     },
     "outcome": "DAL, MTL: 0.65181 v DAL: 0.68924      Expected difference: 0.11886, (MTL: 2.82039 v DAL: 2.93925) (MTL: 44.41% , DAL: 55.59%)",
     "startingTime": "19:05:00",
-    "timeLastRun": "18:29:40",
+    "timeLastRun": "18:59:45",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -1543,12 +1543,12 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-27",
-    "generatedAt": "2026-12-27T18:29:40-05:00"
+    "generatedAt": "2026-12-27T18:59:45-05:00"
   },
   {
     "homeABV": "NJD",
     "awayABV": "BOS",
-    "homeGoalie": {},
+    "homeGoalie": "NJD: Jake Allen",
     "awayGoalie": "BOS: Michael DiPietro",
     "homeScorers": {},
     "awayScorers": "David Pastrnak, BOS: 0.2404      (0.369846153846154)",
@@ -1814,7 +1814,7 @@
     },
     "outcome": "NJD, NJD: 1.12133 v BOS: 0.92412      Expected difference: 0.81212, (NJD: 3.60553 v BOS: 2.79341) (NJD: 63.17% , BOS: 36.83%)",
     "startingTime": "19:05:00",
-    "timeLastRun": "18:30:00",
+    "timeLastRun": "19:00:07",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -1824,7 +1824,7 @@
     "correctLines": 0,
     "totalLines": 2,
     "gameDate": "2026-12-27",
-    "generatedAt": "2026-12-27T18:30:00-05:00"
+    "generatedAt": "2026-12-27T19:00:07-05:00"
   },
   {
     "homeABV": "NYI",
@@ -2095,7 +2095,7 @@
     },
     "outcome": "OTT, NYI: 0.63931 v OTT: 0.90473      Expected difference: 0.09127, (NYI: 2.83564 v OTT: 2.92691) (NYI: 41.24% , OTT: 58.76%)",
     "startingTime": "19:05:00",
-    "timeLastRun": "18:30:15",
+    "timeLastRun": "19:00:21",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -2105,7 +2105,7 @@
     "correctLines": 0,
     "totalLines": 1,
     "gameDate": "2026-12-27",
-    "generatedAt": "2026-12-27T18:30:15-05:00"
+    "generatedAt": "2026-12-27T19:00:21-05:00"
   },
   {
     "homeABV": "ANA",
@@ -2376,7 +2376,7 @@
     },
     "outcome": "COL, ANA: 1.18421 v COL: 1.62059      Expected difference: 0.60375, (ANA: 3.17861 v COL: 3.78236) (ANA: 38.56% , COL: 61.44%)",
     "startingTime": "20:05:00",
-    "timeLastRun": "18:30:40",
+    "timeLastRun": "19:00:38",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -2386,6 +2386,6 @@
     "correctLines": 0,
     "totalLines": 2,
     "gameDate": "2026-12-27",
-    "generatedAt": "2026-12-27T18:30:40-05:00"
+    "generatedAt": "2026-12-27T19:00:38-05:00"
   }
 ]
