@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.9.23
+0.9.26
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -1309,3 +1309,23 @@ VERSION 0.9.23 CHANGES
 - Skaters keep their order. They move only where a goalie goes in above or below them, by 2 places at most.
 - The same goalies' games are corrected in the pick list and the program's list. No place moves there.
 - Team ranks, class scores, the program's order, Prospects, picks, win chances, overalls and trade values are unchanged.
+
+Version 0.9.26: Goalies in Player Comparison
+
+313 goalies have a comparison page. Before, every goalie showed only his own stats.
+
+VERSION 0.9.26 CHANGES
+======================
+- 84 NHL goalies: this season beside the NHL average, games and save percentage expected next season, games over the next five, and the ten most
+  similar goalies with how many games each went on to play. Games come with a likely range.
+- Three NHL goalies are also ranked on Prospects. They show that chance and no five-season games, so nobody has two answers to one question.
+- 229 goalies in the AHL, ECHL, OHL, WHL, QMJHL, USHL and BCHL: this season beside their league's average, their chance of 50 NHL games, and the
+  ten goalies who looked most like them at their age, with what came next. The chance is the one on Prospects, read from the same file.
+- Every page also lists the goalie's own seasons.
+- Games are the part to trust. In testing, the games expected beat a goalie's recent games in 15 of 15 past seasons. Save percentage is close to the
+  NHL average for nearly everyone, because past seasons say little about the next one. The page says so.
+- It's a snapshot, NHL games through December 22 and other leagues through December 1, 2026. The date is on every page. The weekly update keeps the
+  goalies but doesn't change their numbers.
+- 619 college goalies say "No goalie stats for college yet". The others without a comparison say why.
+- Skaters, Prospects, overalls, drafts, picks and win chances are unchanged.
+- Needs the next player table. Until it's published, goalies show their own stats as before.
