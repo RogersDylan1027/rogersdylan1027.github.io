@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.9.22
+0.9.25
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -1295,3 +1295,19 @@ VERSION 0.9.22 CHANGES
 - The page still shows each goalie's wins, and says that they don't set the order.
 - It doesn't know how hard each shot was. How goalies are lined up with skaters hasn't changed and hasn't been tested.
 - Team ranks, class scores, the program's order, Prospects, picks, win chances, overalls and trade values are unchanged.
+
+Version 0.9.25: Goalies in the Trade Builder
+
+Goalie prospects join the Trade Builder, and NHL goalies get new values that count their age.
+
+VERSION 0.9.25 CHANGES
+======================
+- 55 drafted goalies in the AHL, ECHL, Canadian juniors, USHL and BCHL can be added to a trade. Drafted goalies in college and Europe
+  can't, because we have no goalie stats for those leagues.
+- All 84 NHL goalies have new values. Before, a goalie's age didn't count. In general, younger goalies go up and older ones go down.
+- Checked on past seasons, the new values came closer to what goalies turned out to be worth, for NHL goalies and for prospects, in
+  every season tested.
+- Goalies are still hard to call. Every goalie has an "Uncertain" tag, prospects included, and the very best ones still read about a
+  fifth too high.
+- The values stay on the server and load separately from this page. Skaters, skater prospects and picks keep their values.
+- No pick, win chance, rank or other tab changes.

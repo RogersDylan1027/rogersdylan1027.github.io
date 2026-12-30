@@ -57,7 +57,7 @@
 
   // ---- The page
   const rowsOf = i => S.side[i].ids.map(id => S.d.byId.get(id)).filter(Boolean);
-  const tag = r => (r.likely ? ' <span class="old-tag">Likely, not proven</span>' : "") + (r.few ? ' <span class="old-tag">Few games</span>' : "") + (r.kind === "g" ? ' <span class="old-tag">Uncertain</span>' : "") + (r.untested ? ' <span class="old-tag">Star credit not tested</span>' : "");
+  const tag = r => (r.likely ? ' <span class="old-tag">Likely, not proven</span>' : "") + (r.few ? ' <span class="old-tag">Few games</span>' : "") + (r.pos === "G" ? ' <span class="old-tag">Uncertain</span>' : "") + (r.untested ? ' <span class="old-tag">Star credit not tested</span>' : "");
   const about = r => r.kind === "d" ? r.note : [r.kind === "p" ? "Prospect, " + POS[r.pos] + (r.lg ? ", " + r.lg : "") : POS[r.pos][0].toUpperCase() + POS[r.pos].slice(1), r.age ? "age " + r.age : ""].filter(Boolean).join(", ");
   const dealNote = r => { const w = item(r); return !later(r) ? "Type his cap hit to count his contract" : !w ? "Working it out" : num(w.play) + " of play, less " + num(w.cost) + " of cap space" + (w.later ? ", plus " + num(w.later) + " from restricted years" : ""); };
   // The summer his deal ends is offered as "when this deal ends", even if he could have left sooner without it.
@@ -77,7 +77,7 @@
   }
   function results(i) {
     const s = S.side[i], hit = found(i), n = SHOW + s.more, left = hit.length - n;
-    $("tbFound" + i).innerHTML = hit.slice(0, n).map(r => '<li><button type="button" data-add="' + i + ":" + r.id + '"><span class="tb-who"><strong>' + esc(r.name) + "</strong>" + tag(r) + "<small>" + esc(about(r)) + '</small></span><strong class="tb-val">' + (S.sure ? num(r.worth) : DOTS) + '</strong><span class="tb-plus" aria-hidden="true">+</span></button></li>').join("") + (left > 0 ? '<li><button type="button" class="tb-more" data-more="' + i + '">Show more (' + left + " left)</button></li>" : "") || '<li class="tb-none">Nobody matches. Only players who have played this season, ranked prospects the team drafted, and picks from 2027 to 2029 are here.</li>';
+    $("tbFound" + i).innerHTML = hit.slice(0, n).map(r => '<li><button type="button" data-add="' + i + ":" + r.id + '"><span class="tb-who"><strong>' + esc(r.name) + "</strong>" + tag(r) + "<small>" + esc(about(r)) + '</small></span><strong class="tb-val">' + (S.sure ? num(r.worth) : DOTS) + '</strong><span class="tb-plus" aria-hidden="true">+</span></button></li>').join("") + (left > 0 ? '<li><button type="button" class="tb-more" data-more="' + i + '">Show more (' + left + " left)</button></li>" : "") || '<li class="tb-none">Nobody matches. Only players who have played this season, ranked prospects the team drafted, and picks from 2027 to 2029 are here. Drafted goalies in college and Europe aren’t, because we have no goalie stats there.</li>';
   }
   const teams = () => [...new Set(S.d.rows.map(r => r.team))].filter(Boolean).sort((a, b) => nick(a).localeCompare(nick(b)));
   function sideHtml(i) {
