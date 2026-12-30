@@ -1310,6 +1310,21 @@ VERSION 0.9.23 CHANGES
 - The same goalies' games are corrected in the pick list and the program's list. No place moves there.
 - Team ranks, class scores, the program's order, Prospects, picks, win chances, overalls and trade values are unchanged.
 
+Version 0.9.24: Team draft rankings count goalies by stopping shots
+
+The Teams rankings on the Draft tab now count goalies by how well they stopped shots, the same measure the Redraft uses. Before, it was games played. They also get the 28 goalie seasons that were missing from 2021-22, 2022-23 and 2024-25.
+
+VERSION 0.9.24 CHANGES
+======================
+- 153 of the 676 team ranks in the redraft move, usually by one place and never by more than 10. 70 draft-day ranks move, by 4 places at most.
+- For 2005 to 2019 together, Vegas, Edmonton and St. Louis stay the top three. Toronto goes from 11th to 7th, Los Angeles from 4th to 6th,
+  Boston from 16th to 14th and Nashville from 17th to 22nd.
+- The missing seasons alone move 39 team ranks, by 3 places at most. The rest comes from the new measure.
+- In a test on past NHL seasons, the goalie measure explained game results better than games played in 11 of 13. The team order itself
+  has no test of its own.
+- In a weak draft, a goalie with only a game or two can show as a team's best player.
+- Picks, players who reached the NHL, the player lists, class scores, Prospects, win chances, overalls and trade values are unchanged.
+
 Version 0.9.26: Goalies in Player Comparison
 
 313 goalies have a comparison page. Before, every goalie showed only his own stats.
