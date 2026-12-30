@@ -1325,6 +1325,22 @@ VERSION 0.9.24 CHANGES
 - In a weak draft, a goalie with only a game or two can show as a team's best player.
 - Picks, players who reached the NHL, the player lists, class scores, Prospects, win chances, overalls and trade values are unchanged.
 
+Version 0.9.25: Goalies in the Trade Builder
+
+Goalie prospects join the Trade Builder, and NHL goalies get new values that count their age.
+
+VERSION 0.9.25 CHANGES
+======================
+- 55 drafted goalies in the AHL, ECHL, Canadian juniors, USHL and BCHL can be added to a trade. Drafted goalies in college and Europe
+  can't, because we have no goalie stats for those leagues.
+- All 84 NHL goalies have new values. Before, a goalie's age didn't count. In general, younger goalies go up and older ones go down.
+- Checked on past seasons, the new values came closer to what goalies turned out to be worth, for NHL goalies and for prospects, in
+  every season tested.
+- Goalies are still hard to call. Every goalie has an "Uncertain" tag, prospects included, and the very best ones still read about a
+  fifth too high.
+- The values stay on the server and load separately from this page. Skaters, skater prospects and picks keep their values.
+- No pick, win chance, rank or other tab changes.
+
 Version 0.9.26: Goalies in Player Comparison
 
 313 goalies have a comparison page. Before, every goalie showed only his own stats.
