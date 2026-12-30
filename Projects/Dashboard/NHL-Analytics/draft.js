@@ -2,13 +2,13 @@
 // Reads data/draft/index.json and data/draft/YEAR.json, written by draft/build_draft_page.py in NHL-Predictions (results only).
 (() => {
   "use strict";
-  const V = "?v=0.9.22", DIR = "./data/draft/", STEP = 32;
+  const V = "?v=0.9.23", DIR = "./data/draft/", STEP = 32;
   const $ = id => document.getElementById(id);
   const esc = v => String(v ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
   const S = { index: null, files: new Map(), year: 0, all: false, mix: 2, view: "players", sort: "re", teams: null, shown: STEP, started: false, seq: 0 };
   const get = f => fetch(DIR + f, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status + " " + r.statusText); return r.json(); });
   // the index names its version in full, so the release check can see it change
-  const loadIndex = async () => S.index || (S.index = await get("index.json?v=0.9.22"));
+  const loadIndex = async () => S.index || (S.index = await get("index.json?v=0.9.23"));
   const loadYear = async y => {
     if (!S.files.has(y)) { const [f, x] = await Promise.all([get(y + ".json" + V), S.index.classes.some(c => c.year === y && c.kind === "next") ? get(y + "-extra.json" + V).catch(() => null) : null]); S.files.set(y, x ? join(f, x) : f); }
     return S.files.get(y);

@@ -1296,6 +1296,20 @@ VERSION 0.9.22 CHANGES
 - It doesn't know how hard each shot was. How goalies are lined up with skaters hasn't changed and hasn't been tested.
 - Team ranks, class scores, the program's order, Prospects, picks, win chances, overalls and trade values are unchanged.
 
+Version 0.9.23: Redraft: 28 missing goalie seasons added
+
+The Redraft column was missing 28 goalie seasons, 855 games in all, because the NHL's stats list was cut off at 100 goalies in three seasons: 2021-22, 2022-23 and 2024-25. They are in now.
+
+VERSION 0.9.23 CHANGES
+======================
+- 22 goalies show more NHL games, and most of them more wins. 111 of the 237 goalies change place, half of them by 3 places or fewer.
+- In 2017, Jake Oettinger goes from 5th to 1st and Jeremy Swayman from 1st to 5th. In 2014, Igor Shesterkin goes from 16th to 13th and
+  Thatcher Demko from 41st to 23rd.
+- The added seasons match the public box scores on games, shots and wins.
+- Skaters keep their order. They move only where a goalie goes in above or below them, by 2 places at most.
+- The same goalies' games are corrected in the pick list and the program's list. No place moves there.
+- Team ranks, class scores, the program's order, Prospects, picks, win chances, overalls and trade values are unchanged.
+
 Version 0.9.25: Goalies in the Trade Builder
 
 Goalie prospects join the Trade Builder, and NHL goalies get new values that count their age.
