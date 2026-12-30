@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const VERSION = "0.9.25";
+  const VERSION = "0.9.26";
   const HISTORY_URL = "/All%20Results.json";
   const TODAY_URL = "/Game%20Results.json";
   const PICKS_STORAGE_KEY = "nhlAnalyticsModelPicks:v1";
@@ -1286,7 +1286,8 @@
   function comparisonSection(title, note, body) { return body ? '<section class="panel compare-section"><div class="panel-head"><h3>' + esc(title) + '</h3>' + (note ? '<span class="panel-note">' + esc(note) + '</span>' : '') + '</div>' + body + '</section>' : ''; }
   // The one player list's extra fields: old stats label, why there's no comparison, his own line, his college seasons.
   const oldTag = p => p.old ? ' <span class="old-tag">Old stats: ' + esc(p.old) + "</span>" : "";
-  const lineText = x => (x.gp === 1 ? "1 game" : x.gp + " games") + (x.sa ? ", " + Number(x.sa).toLocaleString() + " shots faced, ." + String(Math.round(1000 * x.sv / x.sa)).padStart(3, "0") : Number.isFinite(x.g) ? ", " + x.g + " G, " + x.a + " A" : "");
+  const savePct = v => v >= .9995 ? "1.000" : "." + String(Math.round(1000 * v)).padStart(3, "0");
+  const lineText = x => (x.gp === 1 ? "1 game" : x.gp + " games") + (x.sa ? ", " + Number(x.sa).toLocaleString() + " shots faced, " + savePct(x.sv / x.sa) : Number.isFinite(x.g) ? ", " + x.g + " G, " + x.a + " A" : "");
   // How far to trust each part of a comparison built on college stats, from the test of 2026-12-25. Change the words here; an empty one shows nothing.
   const COLLEGE_NOTES = {
     now: "Approximate. In testing, this put college players in the right order much better than age, position and league alone. But the numbers ran about 17% high for players who started in the AHL or ECHL, and 22% low for those who went straight to the NHL.",
@@ -1331,11 +1332,35 @@
       comparisonSection("Ways to build that line", "", blendRows(exp.blends)) +
       comparisonSection("Prospects who looked most like him at his age", "And what came next", exp.similarProspects ? compRows(exp.similarProspects) : "");
   }
+  // Goalies: a block of their own, a snapshot with its date (nhl-sandbox's test of 2026-12-30). His chance isn't in it: chancePanel reads that from Prospects.
+  // Never add a save percentage worked out from the similar goalies, or how many of them made the NHL: both tested worse. Change the words here.
+  const GOALIE_NOTES = {
+    range: "In testing, about 9 in 10 goalies landed inside a range like this one.",
+    save: "Close to the NHL average for nearly everyone. Past seasons say little about the next one.",
+    similar: "Closest in age, workload, save percentage and career games. What came next is what happened to them, not a prediction for him.",
+    prospects: "Closest in age, league, save percentage, workload and height. What came next is what happened to them, not a prediction for him."
+  };
+  const strip = cells => '<div class="stat-strip">' + cells.map(([label, value]) => '<div class="stat"><label>' + esc(label) + '</label><strong>' + esc(value) + '</strong></div>').join("") + '</div>';
+  const plural = (n, one) => Number(n).toLocaleString() + " " + one + (n === 1 ? "" : "s");
+  const goalieRows = (rows, left, who, text) => rows?.length ? '<div class="compare-list">' + rows.map(x => '<div class="compare-row"><div class="compare-sim">' + esc(left(x)) + '</div><div><div class="compare-who">' + esc(who(x)) + '</div><div class="compare-stats">' + esc(text(x)) + '</div></div></div>').join("") + '</div>' : "";
+  function goalieView(p) {
+    const g = p.goalie, now = g.now, day = new Date(g.through + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+    const range = x => x.low + " to " + x.high, average = v => { const d = Math.round(1000 * v); return d ? "." + String(Math.abs(d)).padStart(3, "0") + (d > 0 ? " above" : " below") + " the NHL average" : "at the NHL average"; };
+    const called = p.kind === "nhl" && now.league !== "NHL" && p.own?.league === "NHL" ? '<p class="compare-line"><strong>In the NHL this season:</strong> ' + esc(lineText(p.own)) + ".</p>" : "";
+    const next = g.nextSeason, five = p.chance?.text ? null : g.nextFive;      // on Prospects too: the chance there already says how the next five seasons look
+    return comparisonSection("This season so far, " + now.league, "Through " + day, strip([["Games", now.gp], ["Shots faced", now.sa.toLocaleString()], ["Save %", savePct(now.svPct)], [now.league + " average", savePct(now.leagueAvg)]]) + called) +
+      (next ? comparisonSection("Expected next season, " + next.season, "", strip([["Games", next.games], ["Likely range", range(next)], ["Save %", savePct(next.svPct)], ["NHL average", savePct(next.leagueAvg)]]) + '<p class="compare-line">' + esc(GOALIE_NOTES.range) + '</p><p class="compare-line"><strong>Save %:</strong> ' + esc(GOALIE_NOTES.save) + '</p>') : "") +
+      (five ? comparisonSection("Expected over the next five seasons", "", strip([["Games", five.games], ["Likely range", range(five)]])) : "") +
+      comparisonSection(g.kind === "nhl" ? "Most similar NHL goalies at that stage" : "Goalies who looked most like him at his age", "And what came next", '<p class="compare-line">' + esc(g.kind === "nhl" ? GOALIE_NOTES.similar : GOALIE_NOTES.prospects) + '</p>' + goalieRows(g.similar, x => simPct(x.similarity), x => x.name,
+        x => x.season + (x.league ? " " + x.league : "") + ", age " + x.age + ": " + (x.league ? savePct(x.svPct) + ", league average " + savePct(x.leagueAvg) : plural(x.gp, "game") + ", " + average(x.svVsAvg)) + ". Next five seasons: " + plural(x.gamesNextFive, "NHL game"))) +
+      comparisonSection("His own seasons", "Pro, college and top junior leagues", goalieRows(g.ownSeasons, x => x.season, x => x.league, x => plural(x.gp, "game") + (x.sa ? ", " + x.sa.toLocaleString() + " shots faced, " + savePct(x.svPct) : "")));
+  }
   // Compared on an older season than his newest stats (a player now in the BCHL, say): his newest line is shown too.
   const newerLine = p => p.old && p.own && p.own.season !== p.old ? '<p class="compare-line"><strong>Newest stats, ' + esc(p.own.league + " " + p.own.season) + ":</strong> " + esc(lineText(p.own)) + ". Not used, because we can’t compare them fairly yet.</p>" : "";
   const draftText = d => Array.isArray(d) ? "drafted " + d[0] + ", #" + d[1] + (d[2] ? " " + d[2] : "") : d ? "first draft in " + d : "";
   function comparisonView(p) {
-    const head = '<section class="panel compare-head"><div class="panel-head"><div><h3>' + esc(p.name) + oldTag(p) + '</h3><p>' + esc([p.pos, Number.isFinite(comparisonNumber(p.age)) ? "age " + comparisonNumber(p.age) : "", p.current?.label, draftText(p.draft)].filter(Boolean).join(" · ")) + '</p></div>' + (p.scoring ? '<span class="panel-note">Lines in ' + esc(p.scoring) + ' scoring</span>' : '') + '</div>' + (p.why ? "" : statStrip(p.current?.line) + newerLine(p)) + (isCollege(p) && p.old && !p.prospect?.jumpNow?.line ? collegeNote(true, "old").replace("OLD", esc(p.old)) : "") + '</section>';
+    const head = '<section class="panel compare-head"><div class="panel-head"><div><h3>' + esc(p.name) + oldTag(p) + '</h3><p>' + esc([p.pos, Number.isFinite(comparisonNumber(p.age)) ? "age " + comparisonNumber(p.age) : "", p.current?.label, draftText(p.draft)].filter(Boolean).join(" · ")) + '</p></div>' + (p.scoring ? '<span class="panel-note">Lines in ' + esc(p.scoring) + ' scoring</span>' : '') + '</div>' + (p.why || p.goalie ? "" : statStrip(p.current?.line) + newerLine(p)) + (isCollege(p) && p.old && !p.prospect?.jumpNow?.line ? collegeNote(true, "old").replace("OLD", esc(p.old)) : "") + '</section>';
+    if (p.goalie) return '<div class="compare-player">' + head + overallPanel(p) + chancePanel(p) + goalieView(p) + (p.goalie.ownSeasons.some(x => x.league === "College") ? "" : collegeYears(p)) + '</div>';
     if (p.why) return '<div class="compare-player">' + head + overallPanel(p) + chancePanel(p) + noComparison(p) + collegeYears(p) + '</div>';
     if (p.kind === "prospect") return '<div class="compare-player">' + head + overallPanel(p) + chancePanel(p) + prospectBlock(p.prospect, "", p.old, isCollege(p)) + collegeYears(p) + '</div>';
     const nhl = p.nhl || {};
