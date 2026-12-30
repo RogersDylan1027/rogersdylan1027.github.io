@@ -2,13 +2,13 @@
 // Reads data/draft/index.json and data/draft/YEAR.json, written by draft/build_draft_page.py in NHL-Predictions (results only).
 (() => {
   "use strict";
-  const V = "?v=0.9.23", DIR = "./data/draft/", STEP = 32;
+  const V = "?v=0.9.24", DIR = "./data/draft/", STEP = 32;
   const $ = id => document.getElementById(id);
   const esc = v => String(v ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
   const S = { index: null, files: new Map(), year: 0, all: false, mix: 2, view: "players", sort: "re", teams: null, shown: STEP, started: false, seq: 0 };
   const get = f => fetch(DIR + f, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status + " " + r.statusText); return r.json(); });
   // the index names its version in full, so the release check can see it change
-  const loadIndex = async () => S.index || (S.index = await get("index.json?v=0.9.23"));
+  const loadIndex = async () => S.index || (S.index = await get("index.json?v=0.9.24"));
   const loadYear = async y => {
     if (!S.files.has(y)) { const [f, x] = await Promise.all([get(y + ".json" + V), S.index.classes.some(c => c.year === y && c.kind === "next") ? get(y + "-extra.json" + V).catch(() => null) : null]); S.files.set(y, x ? join(f, x) : f); }
     return S.files.get(y);
@@ -151,7 +151,7 @@
     const re = !!c.teams[0][6], by = re && S.sort === "re" ? 6 : 3, tied = (r, i) => c.teams.filter(x => x[i] === r[i]).length > 1 ? '<span class="dr-tie">tied</span>' : "";
     const rows = c.teams.slice().sort((a, b) => a[by] - b[by] || a[3] - b[3]), mv = r => r[3] - r[6], up = rows.reduce((m, r) => mv(r) > mv(m) ? r : m, rows[0]), down = rows.reduce((m, r) => mv(r) < mv(m) ? r : m, rows[0]);
     return '<section class="panel dr-panel"><h3>Teams in the ' + y + ' draft <span class="dr-tag">' + STATUS[c.status][0] + "</span></h3><p>Each team is ranked by everyone it drafted, even players it traded later. Extra picks count in full, and stars count for more.</p>" +
-      "<p><strong>Defensemen:</strong> their scoring counts for less than a forward’s, because it did less to decide past games. Good defense adds credit for forwards and defensemen, from the 2008-09 season on. The Redraft on Players counts skaters the same way. Goalies go in there by how well they stopped shots. The team ranks count goalies differently, so a team’s best player can be someone else.</p>" +
+      "<p><strong>Defensemen:</strong> their scoring counts for less than a forward’s, because it did less to decide past games. Good defense adds credit for forwards and defensemen, from the 2008-09 season on. Goalies count by how well they stopped shots. The Redraft on Players goes by the same measures, though a team’s best player can still be someone else now and then.</p>" +
       "<p><strong>Draft day</strong> uses where each player was picked, plus the program’s view of him for about half of them. It has predicted about as well as pick position alone, so it isn’t proven better. The small numbers show where teams with picks like these usually end up." + (c.hindsight ? " Drafts before 2012 are built with hindsight, because there weren’t enough earlier drafts to learn from." : "") + "</p>" +
       "<p><strong>Redraft</strong> " + (re ? "goes by NHL careers so far. " + STATUS[c.status][1] : c.status === "new" ? "isn’t here yet, because these players have barely started." : "isn’t shown, because " + (c.seasons === 1 ? "one season is" : "two seasons are") + " too few to judge a team’s draft.") + "</p>" +
       (re ? '<p><strong>Biggest rise:</strong> ' + name(up[0]) + ", " + nth(up[3]) + " to " + nth(up[6]) + ". <strong>Biggest fall:</strong> " + name(down[0]) + ", " + nth(down[3]) + " to " + nth(down[6]) + ".</p>" : "") + "</section>" +
