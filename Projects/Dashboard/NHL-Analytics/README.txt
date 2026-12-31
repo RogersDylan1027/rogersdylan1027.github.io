@@ -1398,7 +1398,7 @@ Version 0.9.29: Overalls and the Trade Builder say how they are kept up to date
 
 VERSION 0.9.29 CHANGES
 ======================
-- Overalls shows when its defense data was last added, once the file carries that date.
+- Overalls shows how far its defense data goes, once the file carries that date.
 - Overalls and the Trade Builder say "updated every week during the season" once the weekly job writes the ratings file. Until then both still
   say they are a snapshot, so this version changes no words by itself.
 - The Trade Builder then also says that prospects change only when the Prospects tab gets new stats.

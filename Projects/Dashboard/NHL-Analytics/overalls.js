@@ -1,6 +1,6 @@
 // NHL Analytics: Overalls. One 0 to 99 rating for every NHL player who has played this season.
 // The list is data/overalls/index.json, made in the private repository (results only): { through, updates, defense, rows: [[NHL id, name, team, position, overall, 1 if few games]] },
-// highest first. updates is "weekly" once the weekly job writes the file; without it the page says it is a snapshot. defense is the day of the last MoneyPuck files. The id is the
+// highest first. updates is "weekly" once the weekly job writes the file; without it the page says it is a snapshot. defense is the last day the MoneyPuck numbers cover. The id is the
 // player's id on the shared player list, so a row opens his Player Comparison entry, and that entry shows his overall. No rank, chance or pick reads it.
 (() => {
   "use strict";
@@ -36,7 +36,7 @@
     $("olTeam").length = 1; for (const t of [...new Set(d.players.map(p => p.team))].sort()) $("olTeam").add(new Option((t + " " + (window.nhlTeam?.info(t).name || "")).trim(), t)); $("olTeam").value = S.tm;
     $("olDate").textContent = d.day;
     if (d.updates === "weekly") $("olHow").textContent = "Updated every week during the season.";
-    if (d.defense) $("olDefense").textContent = ", last on " + date(d.defense);
+    if (d.defense) $("olDefense").textContent = " It covers games through " + date(d.defense) + ".";
   }
   // The track runs from 60 to 100, so its middle mark is 80, the middle regular.
   const row = p => '<li><button type="button" data-id="' + p.id + '">' + (window.nhlTeam ? window.nhlTeam.logo(p.team, 34) : "<span></span>") + '<span class="ol-who"><strong>' + esc(p.name) + "</strong>" + (p.few ? ' <span class="old-tag">Few games</span>' : "") + "<small>" + esc(p.team) + " · " + place(S.d, p) + '</small></span><span class="ol-num"><strong>' + p.overall + '</strong><span class="ol-line" aria-hidden="true"><i style="left:' + Math.min(100, Math.max(0, (p.overall - 60) * 2.5)) + '%"></i></span></span></button></li>';
