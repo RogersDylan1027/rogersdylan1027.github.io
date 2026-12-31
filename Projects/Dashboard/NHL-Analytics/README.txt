@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.9.28
+0.9.31
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -1393,3 +1393,19 @@ VERSION 0.9.28 CHANGES
 - "Even on our values" explains why a side can match on worth and still be behind when the player leaves this summer.
 - The numbers load separately from this page. Until they're in, cards look as before.
 - Offers, their order, the trade values and every other tab are unchanged.
+
+Version 0.9.31: Playoff odds that leave room for change
+
+The Playoff Odds tab used to treat every team's strength as fixed until April. Now each simulated season lets it drift, because injuries, trades
+and form change teams.
+
+VERSION 0.9.31 CHANGES
+======================
+- Odds far from the end of the season are less sure of themselves: favorites come down a little and long shots go up a little.
+- Every date since 2013-14 is made again the same way, and so is the accuracy panel. Teams, dates, standings and History says are unchanged.
+- Tested on 12 past seasons. The range the simulation expects for a team's final points held the real total more often in all 12. That range is
+  in the data and not shown on the page yet.
+- The playoff odds themselves scored a little better, in 7 of the 12 seasons, so that part is likely and not proven. The gain is early in the
+  season. From February on it's level.
+- The baselines in the accuracy panel don't get the drift.
+- Daily win chances, picks, Future games and every other tab are unchanged.
