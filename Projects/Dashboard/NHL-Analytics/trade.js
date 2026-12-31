@@ -131,6 +131,7 @@
     try { S.d = await list("off"); } catch (e) { $("tbResult").innerHTML = '<h3>The trade values didn’t load</h3><p>' + esc(why(e)) + '</p><div class="pr-row tb-again"><button type="button" data-again="1">Try again</button></div>'; return; }
     S.key = "off"; S.sure = true; S.caps = S.d.caps.map(c => c.cap); let o = null; try { o = JSON.parse(localStorage.getItem(KEY)); } catch (_) {} if (o) restore(o);
     $("tbDate").textContent = S.d.day;
+    window.nhlRatingsWeekly?.().then(on => { if (on) $("tbHow").textContent = "NHL players, picks and offers are updated every week during the season. Prospects change only when the Prospects tab gets new stats."; }).catch(() => {});
     $("tbTry").innerHTML = S.d.examples.map((x, i) => '<button type="button" data-try="' + i + '">' + esc(x.label) + "</button>").join("");
     draw();
   }

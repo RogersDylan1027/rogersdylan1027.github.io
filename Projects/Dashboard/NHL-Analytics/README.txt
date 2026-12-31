@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.9.28
+0.9.29
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -1393,3 +1393,13 @@ VERSION 0.9.28 CHANGES
 - "Even on our values" explains why a side can match on worth and still be behind when the player leaves this summer.
 - The numbers load separately from this page. Until they're in, cards look as before.
 - Offers, their order, the trade values and every other tab are unchanged.
+
+Version 0.9.29: Overalls and the Trade Builder say how they are kept up to date
+
+VERSION 0.9.29 CHANGES
+======================
+- Overalls shows when its defense data was last added, once the file carries that date.
+- Overalls and the Trade Builder say "updated every week during the season" once the weekly job writes the ratings file. Until then both still
+  say they are a snapshot, so this version changes no words by itself.
+- The Trade Builder then also says that prospects change only when the Prospects tab gets new stats.
+- No rating, trade value, offer, pick, win chance or other tab changes.
