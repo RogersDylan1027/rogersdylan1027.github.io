@@ -413,13 +413,13 @@
     "outcome": "WSH, NYI: 0.6282 v WSH: 0.93951      Expected difference: 0.24888, (NYI: 2.85628 v WSH: 3.10516) (NYI: 41.84% , WSH: 58.16%)",
     "startingTime": "16:05:00",
     "timeLastRun": "16:01:25",
-    "homeMeanSquaredError": {},
-    "awayMeanSquaredError": {},
-    "homeLogLoss": {},
-    "awayLogLoss": {},
+    "homeMeanSquaredError": 0.2172,
+    "awayMeanSquaredError": 0.2049,
+    "homeLogLoss": 0.6295,
+    "awayLogLoss": 0.5969,
     "bettingLines": "WSH: Money Line",
-    "correctBettingLines": 0,
-    "correctLines": 0,
+    "correctBettingLines": 1,
+    "correctLines": 1,
     "totalLines": 1,
     "gameDate": "2026-12-30",
     "generatedAt": "2026-12-30T16:01:25-05:00"
@@ -827,19 +827,19 @@
     "outcome": "FLA, FLA: 1.37413 v BUF: 0.74402      Expected difference: 0.67156, (FLA: 3.52665 v BUF: 2.85509) (FLA: 64.87% , BUF: 35.13%)",
     "startingTime": "19:05:00",
     "timeLastRun": "18:31:22",
-    "homeMeanSquaredError": {},
-    "awayMeanSquaredError": {},
-    "homeLogLoss": {},
-    "awayLogLoss": {},
+    "homeMeanSquaredError": 0.188,
+    "awayMeanSquaredError": 0.2328,
+    "homeLogLoss": 0.5624,
+    "awayLogLoss": 0.6862,
     "bettingLines": [
       "FLA: Money Line",
       "Matthew Tkachuk: +1 Point"
     ],
     "correctBettingLines": [
-      0,
-      0
+      1,
+      1
     ],
-    "correctLines": 0,
+    "correctLines": 2,
     "totalLines": 2,
     "gameDate": "2026-12-30",
     "generatedAt": "2026-12-30T18:31:22-05:00"
@@ -1261,21 +1261,21 @@
     "outcome": "EDM, BOS: 0.74453 v EDM: 1.14782      Expected difference: 0.12268, (BOS: 3.10297 v EDM: 3.22565) (BOS: 44.65% , EDM: 55.35%)",
     "startingTime": "19:35:00",
     "timeLastRun": "19:31:32",
-    "homeMeanSquaredError": {},
-    "awayMeanSquaredError": {},
-    "homeLogLoss": {},
-    "awayLogLoss": {},
+    "homeMeanSquaredError": 0.2433,
+    "awayMeanSquaredError": 0.2189,
+    "homeLogLoss": 0.7057,
+    "awayLogLoss": 0.6335,
     "bettingLines": [
       "EDM: Money Line",
       "Leon Draisaitl: +1 Point",
       "Connor McDavid: +1 Point"
     ],
     "correctBettingLines": [
-      0,
-      0,
-      0
+      1,
+      1,
+      1
     ],
-    "correctLines": 0,
+    "correctLines": 3,
     "totalLines": 3,
     "gameDate": "2026-12-30",
     "generatedAt": "2026-12-30T19:31:32-05:00"
@@ -1683,10 +1683,10 @@
     "outcome": "SEA, VAN: 0.46643 v SEA: 0.89411      Expected difference: 0.50402, (VAN: 2.87376 v SEA: 3.37778) (VAN: 43.45% , SEA: 56.55%)",
     "startingTime": "21:35:00",
     "timeLastRun": "21:31:49",
-    "homeMeanSquaredError": {},
-    "awayMeanSquaredError": {},
-    "homeLogLoss": {},
-    "awayLogLoss": {},
+    "homeMeanSquaredError": 0.3187,
+    "awayMeanSquaredError": 0.148,
+    "homeLogLoss": 0.8674,
+    "awayLogLoss": 0.4654,
     "bettingLines": "SEA: Money Line",
     "correctBettingLines": 0,
     "correctLines": 0,
@@ -2097,19 +2097,19 @@
     "outcome": "LAK, LAK: 1.00758 v TOR: 0.88497      Expected difference: 0.64289, (LAK: 3.38944 v TOR: 2.74655) (LAK: 63.79% , TOR: 36.21%)",
     "startingTime": "22:05:00",
     "timeLastRun": "22:01:29",
-    "homeMeanSquaredError": {},
-    "awayMeanSquaredError": {},
-    "homeLogLoss": {},
-    "awayLogLoss": {},
+    "homeMeanSquaredError": 0.189,
+    "awayMeanSquaredError": 0.1618,
+    "homeLogLoss": 0.5613,
+    "awayLogLoss": 0.4835,
     "bettingLines": [
       "LAK: Money Line",
       "Artemi Panarin: +1 Point"
     ],
     "correctBettingLines": [
-      0,
-      0
+      1,
+      1
     ],
-    "correctLines": 0,
+    "correctLines": 2,
     "totalLines": 2,
     "gameDate": "2026-12-30",
     "generatedAt": "2026-12-30T22:01:29-05:00"
