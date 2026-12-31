@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const VERSION = "0.9.27";
+  const VERSION = "0.9.28";
   const HISTORY_URL = "/All%20Results.json";
   const TODAY_URL = "/Game%20Results.json";
   const PICKS_STORAGE_KEY = "nhlAnalyticsModelPicks:v1";

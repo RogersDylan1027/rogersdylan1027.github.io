@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.9.27
+0.9.28
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -1378,3 +1378,18 @@ VERSION 0.9.27 CHANGES
 - The offers and their order stay on the server, for signed-in people with access to NHL Analytics, and load separately from this page.
 - Past trades come from Wikipedia's yearly "NHL transactions" lists (CC BY-SA 4.0).
 - Trades you build yourself give the same numbers as before. No pick, win chance, rank or other tab changes.
+
+Version 0.9.28: Who comes out ahead, on every offer card
+
+Each offer in the trade finder shows how often each side comes out ahead. Before, you had to open the offer to see it.
+
+VERSION 0.9.28 CHANGES
+======================
+- Every card shows both teams' numbers and the same bar as the builder. It is the number the builder shows when you open the offer.
+- It is how often each side ends up with more on our values, not the chance that the trade happens. The page says so above the list.
+- If you change the trade in the builder, the builder's number moves and the card's stays.
+- The tag names the team it is about: "Helps Tampa now" or "Helps Tampa later", for whichever team the picked player is on. So does the filter.
+  Now means at least a tenth of what that team gets back comes this season, as before.
+- "Even on our values" explains why a side can match on worth and still be behind when the player leaves this summer.
+- The numbers load separately from this page. Until they're in, cards look as before.
+- Offers, their order, the trade values and every other tab are unchanged.
