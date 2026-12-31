@@ -1,4 +1,5 @@
 // NHL Analytics: Trade Builder. Two teams, what each one sends, and which side is worth more.
+// A player can also be marked as leaving this summer, so only this season counts for him. The finder (trade-finder.js) does that.
 // This file only draws the page. The values and the sums stay on the server, which answers people signed in to the Dashboard with access to NHL Analytics.
 (() => {
   "use strict";
@@ -12,7 +13,7 @@
   const nick = t => info(t).name || t;
   const blank = () => ({ team: "", ids: [], q: "", f: "", more: 0, open: false });
   // d: the list everyone picks from. sure: the values on it match the settings. res: the server's last answer. fresh: that answer is for the trade on the page.
-  const S = { d: null, sure: false, side: [blank(), blank()], contracts: false, deal: {}, caps: null, saves: 0, started: false, res: null, fresh: false, error: "", asked: "" };
+  const S = { d: null, sure: false, side: [blank(), blank()], contracts: false, deal: {}, leaves: {}, caps: null, saves: 0, started: false, res: null, fresh: false, error: "", asked: "" };
 
   // ---- Asking the server
   const ask = async (name, args) => {
@@ -35,10 +36,13 @@
   const seasonName = y => 2026 + y + "-" + String(27 + y);
   // The typed contracts of the players in this trade, as the server takes them.
   const deals = rows => Object.fromEntries(rows.filter(later).map(r => { const d = S.deal[r.id]; return [r.id, { hit: Math.min(40, d.hit), yrs: d.yrs || 0, ...(d.ufa ? { ufa: d.ufa } : {}), ...(d.by ? { by: Array.from({ length: (d.yrs || 0) + 1 }, (_, y) => d.by[y] || 0) } : {}) }]; }));
+  // Players marked as leaving this summer. The server hears of it only when someone in the trade has the mark.
+  const goes = r => canDeal(r) && S.leaves[r.id] === 1;
+  const terms = rows => { const t = S.contracts ? deals(rows) : {}; for (const r of rows.filter(goes)) t[r.id] = { ...t[r.id], now: 1 }; return t; };
   let seq = 0, timer = 0;
   // Asks for the list and the trade again after a change. Typing waits a moment, so each key isn't its own question.
   function refresh(wait) {
-    const n = ++seq, a = rowsOf(0), b = rowsOf(1), key = setting(), both = a.concat(b), q = { p_a: a.map(r => r.id), p_b: b.map(r => r.id), p_on: S.contracts, p_deals: S.contracts ? deals(both) : {}, p_caps: S.caps, p_saves: S.saves }, asked = JSON.stringify(q);
+    const n = ++seq, a = rowsOf(0), b = rowsOf(1), key = setting(), both = a.concat(b), q = { p_a: a.map(r => r.id), p_b: b.map(r => r.id), p_on: S.contracts, p_deals: terms(both), p_caps: S.caps, p_saves: S.saves }, asked = JSON.stringify(q);
     clearTimeout(timer); S.sure = S.key === key; S.error = ""; if (!both.length) S.res = null; S.fresh = S.sure && (!both.length || (!!S.res && S.asked === asked)); paint(); if (S.fresh) return;
     timer = setTimeout(async () => {
       try {
@@ -48,7 +52,7 @@
     }, wait || 0);
   }
   // A number that isn't settled yet shows as dots.
-  const DOTS = "…", item = r => S.fresh && S.res?.items[r.id], shown = r => item(r) ? num(item(r).total) : later(r) || !S.sure ? DOTS : num(r.worth);
+  const DOTS = "…", item = r => S.fresh && S.res?.items[r.id], shown = r => item(r) ? num(item(r).total) : later(r) || goes(r) || !S.sure ? DOTS : num(r.worth);
   const sideSum = i => !S.side[i].ids.length ? "0" : S.fresh && S.res ? num(S.res[i ? "b" : "a"].total) : DOTS;
   function paint() {
     for (const i of [0, 1]) { if ($("tbSum" + i)) $("tbSum" + i).textContent = sideSum(i); for (const r of rowsOf(i)) { if ($("tbVal-" + r.id)) $("tbVal-" + r.id).textContent = shown(r); if ($("tbNote-" + r.id)) $("tbNote-" + r.id).textContent = dealNote(r); } }
@@ -66,7 +70,8 @@
   function assetRow(r, i) {
     const d = S.deal[r.id] || {};
     const money = S.contracts && canDeal(r) ? '<div class="tb-deal"><label>Cap hit, $M<input type="number" inputmode="decimal" min="0" max="40" step="0.1" id="tbHit-' + r.id + '" data-hit="' + r.id + '" value="' + (d.hit || "") + '" placeholder="0.0"></label><label>Seasons left after this one<select id="tbYrs-' + r.id + '" data-yrs="' + r.id + '">' + [0,1,2,3,4,5,6,7].map(y => "<option" + (y === (d.yrs ?? 0) ? " selected" : "") + ">" + y + "</option>").join("") + '</select></label><label class="tb-after">Can leave as an unrestricted free agent<select id="tbFree-' + r.id + '" data-free="' + r.id + '">' + pickFree(r) + '</select></label><button type="button" class="tb-each" data-each="' + r.id + '" aria-expanded="' + !!d.open + '">' + (d.open ? "Same cap hit every season" : "Cap hit changes by season") + '</button><div class="tb-by" id="tbByBox-' + r.id + '">' + bySeason(r) + '</div><small id="tbNote-' + r.id + '">' + dealNote(r) + "</small></div>" : S.contracts && !canDeal(r) ? '<p class="tb-hint tb-entry">Counts entry-level seasons' + (S.saves ? ", plus " + 100 * S.saves + "% of the restricted years after" : "") + ".</p>" : "";
-    return '<li><div class="tb-asset"><span class="tb-who"><strong>' + esc(r.name) + "</strong>" + tag(r) + "<small>" + esc(about(r)) + '</small></span><strong class="tb-val" id="tbVal-' + r.id + '">' + shown(r) + '</strong><button type="button" class="tb-x" data-drop="' + i + ":" + r.id + '" aria-label="Remove ' + esc(r.name) + '">×</button></div>' + money + "</li>";
+    const stay = r.id in S.leaves ? '<div class="tb-leave"><small>' + (goes(r) ? "Leaves this summer: only this season counts" : "Stays: this season and later ones count") + '</small><button type="button" data-leaves="' + r.id + '">' + (goes(r) ? "Count later seasons too" : "Count only this season") + "</button></div>" : "";
+    return '<li><div class="tb-asset"><span class="tb-who"><strong>' + esc(r.name) + "</strong>" + tag(r) + "<small>" + esc(about(r)) + '</small></span><strong class="tb-val" id="tbVal-' + r.id + '">' + shown(r) + '</strong><button type="button" class="tb-x" data-drop="' + i + ":" + r.id + '" aria-label="Remove ' + esc(r.name) + '">×</button></div>' + stay + money + "</li>";
   }
   function found(i) {
     const s = S.side[i], q = fold(s.q.trim()), taken = new Set([...S.side[0].ids, ...S.side[1].ids]);
@@ -86,6 +91,7 @@
       (s.team ? '<p class="tb-sends"><span>The ' + esc(nick(s.team)) + ' send</span><strong id="tbSum' + i + '">' + sideSum(i) + "</strong></p>" + (rows.length ? '<ul class="tb-list">' + rows.map(r => assetRow(r, i)).join("") + "</ul>" : '<p class="tb-hint">Nothing yet.</p>') +
         (rows.length >= MOST ? '<p class="tb-hint">That’s the most one side can send: ' + MOST + ".</p>" : s.open || !rows.length ? '<div class="tb-add"><div class="pr-row" role="group" aria-label="What to add">' + [["", "All"], ["s", "Players"], ["p", "Prospects"], ["d", "Picks"]].map(([k, l]) => '<button type="button" data-f="' + i + ":" + k + '" aria-pressed="' + (s.f === k) + '">' + l + "</button>").join("") + '</div><input id="tbQ' + i + '" data-q="' + i + '" type="search" autocomplete="off" aria-label="Search to add for the ' + esc(nick(s.team)) + '" placeholder="' + (s.f === "d" ? "Type a team for a pick from them" : "Search a name") + '" value="' + esc(s.q) + '"><ul class="tb-found" id="tbFound' + i + '"></ul>' + (rows.length ? '<button type="button" class="secondary tb-done" data-open="' + i + '">Done adding</button>' : "") + "</div>" : '<button type="button" class="secondary tb-done" data-open="' + i + '">Add another</button>') : '<p class="tb-hint">Pick a team to see its players, prospects and picks.</p>');
   }
+  const range = s => num(s.lo) + (num(s.lo) === num(s.hi) ? "" : " to " + num(s.hi));
   function verdict() {
     const [x, y] = S.side, a = rowsOf(0), b = rowsOf(1), box = $("tbResult"), c = S.res; box.classList.toggle("tb-wait", !S.fresh && !S.error && !!(a.length && b.length)); box.setAttribute("aria-busy", String(!S.fresh && !S.error));
     if (S.error) { box.innerHTML = '<h3 aria-live="polite">The trade couldn’t be worked out</h3><p>' + esc(S.error) + '</p><div class="pr-row tb-again"><button type="button" data-again="1">Try again</button></div>'; return; }
@@ -96,11 +102,11 @@
     const even = c.verdict === "even", win = c.verdict === "a" ? 1 : 0, W = [X, Y][win], share = win ? pa : 100 - pa, gets = [100 - pa, pa];
     box.innerHTML = '<h3 aria-live="polite">' + (even ? "About even" : "The " + esc(W) + " come out ahead") + "</h3><p>" + (even ? "What the " + esc(X) + " get turns out worth more " + gets[0] + " times in 100, and what the " + esc(Y) + " get, " + gets[1] + ". Between 40 and 60 counts as even." : "In " + share + " of 100 ways this could turn out, the " + esc(W) + " get more than they give up.") + "</p>" +
       '<div class="tb-split" role="img" aria-label="' + esc(X) + " ahead " + gets[0] + " in 100, " + esc(Y) + " ahead " + gets[1] + ' in 100"><i style="width:' + gets[0] + '%"></i><b></b></div><div class="tb-ends"><span><strong>' + gets[0] + "%</strong> " + esc(X) + '</span><small>40 to 60 is even</small><span>' + esc(Y) + " <strong>" + gets[1] + "%</strong></span></div>" +
-      '<table class="tb-table"><thead><tr><th></th><th>The ' + esc(X) + " get</th><th>The " + esc(Y) + " get</th></tr></thead><tbody><tr><th>" + (S.contracts ? "Worth, contracts counted" : "Worth today") + "</th><td>" + num(c.b.total) + "</td><td>" + num(c.a.total) + "</td></tr><tr><th>Likely range</th><td>" + num(c.b.lo) + " to " + num(c.b.hi) + "</td><td>" + num(c.a.lo) + " to " + num(c.a.hi) + "</td></tr></tbody></table>" + (S.contracts ? note(a.concat(b)) : "");
+      '<table class="tb-table"><thead><tr><th></th><th>The ' + esc(X) + " get</th><th>The " + esc(Y) + " get</th></tr></thead><tbody><tr><th>" + (S.contracts ? "Worth, contracts counted" : "Worth today") + "</th><td>" + num(c.b.total) + "</td><td>" + num(c.a.total) + "</td></tr><tr><th>Likely range</th><td>" + range(c.b) + "</td><td>" + range(c.a) + "</td></tr></tbody></table>" + (S.contracts ? note(a.concat(b)) : "");
   }
   // What to know about the percentage with contracts on.
   function note(all) {
-    const free = all.filter(r => canDeal(r) && !later(r)).map(r => r.name), short = all.some(r => later(r) && S.deal[r.id].yrs < 3);
+    const free = all.filter(r => canDeal(r) && !later(r) && !goes(r)).map(r => r.name), short = all.some(r => later(r) && S.deal[r.id].yrs < 3);
     return (free.length ? "<p>No cap hit typed yet for " + esc(free.join(", ")) + ", so all seven seasons count at no cost.</p>" : "") + '<p class="tb-hint">With contracts on, the percentage is likely right, not proven.' + (short ? " It reads slightly too sure on deals this short." : "") + "</p>";
   }
   const totals = wait => { refresh(wait); save(); };
@@ -110,13 +116,14 @@
     $("tbCapRow").innerHTML = S.d.caps.map((c, i) => "<label>" + esc(c.season) + "<small>" + esc(c.status) + '</small><input id="tbCap' + i + '" data-cap="' + i + '" type="number" inputmode="decimal" min="50" max="400" step="0.5" value="' + S.caps[i] + '"></label>').join("");
   }
   function draw() { S.sure = S.key === setting(); S.fresh = false; for (const i of [0, 1]) { $("tbSide" + i).innerHTML = sideHtml(i); if ($("tbFound" + i)) results(i); } capsHtml(); totals(); }
-  const state = () => ({ side: S.side.map(s => ({ team: s.team, ids: s.ids })), contracts: S.contracts, deal: S.deal, caps: S.caps, saves: S.saves });
+  const state = () => ({ side: S.side.map(s => ({ team: s.team, ids: s.ids })), contracts: S.contracts, deal: S.deal, leaves: S.leaves, caps: S.caps, saves: S.saves });
   function restore(o) {
-    try { S.side = o.side.map(s => ({ ...blank(), team: String(s.team || ""), ids: (s.ids || []).filter(id => S.d.byId.has(id)) })); S.contracts = !!o.contracts; S.deal = o.deal || {}; S.saves = S.d.saves.includes(o.saves) ? o.saves : 0; if (Array.isArray(o.caps) && o.caps.length === S.caps.length && o.caps.every(c => c >= 50 && c <= 400)) S.caps = o.caps.map(Number); if (S.side.length !== 2) throw 0; } catch (_) { S.side = [blank(), blank()]; S.contracts = false; S.deal = {}; }
+    try { S.side = o.side.map(s => ({ ...blank(), team: String(s.team || ""), ids: (s.ids || []).filter(id => S.d.byId.has(id)) })); S.contracts = !!o.contracts; S.deal = o.deal || {}; S.leaves = Object.fromEntries(Object.entries(o.leaves || {}).filter(([, v]) => v === 0 || v === 1)); S.saves = S.d.saves.includes(o.saves) ? o.saves : 0; if (Array.isArray(o.caps) && o.caps.length === S.caps.length && o.caps.every(c => c >= 50 && c <= 400)) S.caps = o.caps.map(Number); if (S.side.length !== 2) throw 0; } catch (_) { S.side = [blank(), blank()]; S.contracts = false; S.deal = {}; }
   }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state())); } catch (_) {} };
-  const load = (t0, a, t1, b) => { S.side = [{ ...blank(), team: t0, ids: a }, { ...blank(), team: t1, ids: b }]; draw(); };
-  window.nhlTrade = { load, state };
+  // leaves: { id: 1 } for a player who leaves this summer.
+  const load = (t0, a, t1, b, leaves) => { S.leaves = leaves || {}; S.side = [{ ...blank(), team: t0, ids: a }, { ...blank(), team: t1, ids: b }]; draw(); };
+  window.nhlTrade = { load, state, ask, why, tag, about, list: () => list("off"), contractsOff: () => { S.contracts = false; } };
 
   async function open() {
     // Opened before the Dashboard has checked the sign-in: its own signal starts this again.
@@ -134,6 +141,7 @@
       const b = e.target.closest("button"); if (!b) return; const D = b.dataset; if (D.again) { if (S.d) refresh(); else { $("tbResult").innerHTML = "<h3>Loading the trade values</h3>"; open(); } return; } if (!S.d) return;
       if (D.add) { const [i, id] = pair(D.add); S.side[i].ids.push(id); S.side[i].open = true; S.side[i].q = ""; S.side[i].more = 0; draw(); }
       else if (D.drop) { const [i, id] = pair(D.drop); S.side[i].ids = S.side[i].ids.filter(x => x !== id); draw(); }
+      else if (D.leaves) { S.leaves[D.leaves] = S.leaves[D.leaves] ? 0 : 1; draw(); }
       else if (D.f !== undefined) { const [i, k] = pair(D.f); S.side[i].f = k; S.side[i].more = 0; draw(); }
       else if (D.more) { S.side[+D.more].more += 12; results(+D.more); }
       else if (D.open) { S.side[+D.open].open = !S.side[+D.open].open; draw(); }
@@ -141,7 +149,7 @@
       else if (b.id === "tbContracts") { S.contracts = !S.contracts; draw(); }
       else if (D.each) { const d = S.deal[D.each] ||= { hit: 0, yrs: 0 }; d.open = !d.open; if (!d.open) delete d.by; draw(); }
       else if (D.saves) { S.saves = +D.saves; draw(); }
-      else if (b.id === "tbClear") { S.side = [blank(), blank()]; S.deal = {}; draw(); }
+      else if (b.id === "tbClear") { S.side = [blank(), blank()]; S.deal = {}; S.leaves = {}; draw(); }
       else if (b.id === "tbCapReset") { S.caps = S.d.caps.map(c => c.cap); draw(); }
     });
     root.addEventListener("input", e => {
