@@ -6,6 +6,8 @@
   const T = window.nhlTrade, $ = id => document.getElementById(id); if (!T || !$("tfPane")) return;
   const esc = v => String(v ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch])), num = n => Math.round(n).toLocaleString("en-US");
   const info = t => window.NHLA?.teamInfo(t) || { name: "" }, nick = t => info(t).name || t, logo = (t, n) => window.NHLA ? window.NHLA.teamLogo(t, n) : "";
+  // Where a team plays, as people say it. The two in New York go by name.
+  const PLACE = { ANA: "Anaheim", BOS: "Boston", BUF: "Buffalo", CAR: "Carolina", CBJ: "Columbus", CGY: "Calgary", CHI: "Chicago", COL: "Colorado", DAL: "Dallas", DET: "Detroit", EDM: "Edmonton", FLA: "Florida", LAK: "Los Angeles", MIN: "Minnesota", MTL: "Montreal", NJD: "New Jersey", NSH: "Nashville", NYI: "the Islanders", NYR: "the Rangers", OTT: "Ottawa", PHI: "Philadelphia", PIT: "Pittsburgh", SEA: "Seattle", SJS: "San Jose", STL: "St. Louis", TBL: "Tampa", TOR: "Toronto", UTA: "Utah", VAN: "Vancouver", VGK: "Vegas", WPG: "Winnipeg", WSH: "Washington" }, place = t => PLACE[t] || t;
   const VIEWS = ["Usual price", "Even on our values", "With a piece added"], SORTS = { past: "Most like past trades", even: "Closest to even", most: "Most back", team: "Team, A to Z" };
   const clear = () => { F.teams = []; F.pieces = 0; F.when = ""; F.show = SHOW; };
   // leaves: players set to leave this summer. sort: the views with a price, and the one with a piece added, which has no past trades to go by.
@@ -24,7 +26,7 @@
     if (n === seq) draw();
   }
 
-  // One offer: [0 leaves / 1 stays, view, team, ids back, ids added, worth back, worth back this season, place in the past-trades order]
+  // One offer: [0 leaves / 1 stays, view, team, ids back, ids added, worth back, worth back this season, place in the past-trades order, how often his team comes out ahead in 100]
   const his = () => gone() ? F.res.leaves : F.res.stays, sent = o => his() + o[4].reduce((n, id) => n + row(id).worth, 0), soon = o => o[6] >= .1 * o[5];
   const inView = () => F.res.rows.filter(o => o[0] === (gone() ? 0 : 1) && o[1] === F.view && o[3] && [...o[3], ...o[4]].every(id => row(id)));
   function offers() {
@@ -47,12 +49,17 @@
   }
   const ABOUT = [
     () => "In past trades, teams paid about a quarter of what our values say a player is worth. That’s why these offers look low beside his number." + (gone() ? " Prices for a player who leaves are likely right, not proven." : ""),
-    () => "These come close to his full worth on our values. Past trades usually brought back much less, so they’re harder to get.",
+    () => "These come close to his full worth on our values. Past trades usually brought back much less, so they’re harder to get." + (gone() ? " Worth is an average. Picks and later seasons usually turn out below it and sometimes far above, so a side can match on worth and still be behind here." : ""),
     () => "The " + nick(F.team) + " add one piece of their own to get a better main piece back. Prices for these haven’t been tested against past trades, so take them as ideas."];
+  // The same number the builder shows when the offer is opened. Offers loaded before it was added go without.
+  function aheadHtml(o) {
+    if (!Number.isInteger(o[8])) return ""; const X = esc(nick(F.team)), Y = esc(nick(o[2])), y = 100 - o[8];
+    return '<span class="tf-ahead"><span>Comes out ahead</span><span class="tb-split" aria-hidden="true"><i style="width:' + o[8] + '%"></i><b></b></span><span class="tb-ends"><span><strong>' + o[8] + "%</strong> " + X + "</span><span>" + Y + " <strong>" + y + "%</strong></span></span></span>";
+  }
   function offerHtml(o, i) {
     const plus = o[4].map(row), piece = r => "<li><span>" + esc(r.name) + T.tag(r) + "<small>" + esc(T.about(r)) + "</small></span><b>" + num(r.worth) + "</b></li>";
-    return '<li><button type="button" class="tf-offer" data-tf-offer="' + i + '"><span class="tf-top">' + logo(o[2], 28) + "<strong>" + esc(nick(o[2])) + '</strong><span class="tf-when">' + (soon(o) ? "Helps now" : "Helps later") + '</span></span><ul class="tf-get">' + o[3].map(id => piece(row(id))).join("") + "</ul>" +
-      (plus.length ? '<span class="tf-plus">The ' + esc(nick(F.team)) + ' also send</span><ul class="tf-get">' + plus.map(piece).join("") + "</ul>" : "") + '<span class="tf-sum"><span>Get <strong>' + num(o[5]) + "</strong>, send <strong>" + num(sent(o)) + '</strong></span><span class="tf-go">Open in the builder ›</span></span></button></li>';
+    return '<li><button type="button" class="tf-offer" data-tf-offer="' + i + '"><span class="tf-top">' + logo(o[2], 28) + "<strong>" + esc(nick(o[2])) + '</strong><span class="tf-when">' + esc("Helps " + place(F.team) + (soon(o) ? " now" : " later")) + '</span></span><ul class="tf-get">' + o[3].map(id => piece(row(id))).join("") + "</ul>" +
+      (plus.length ? '<span class="tf-plus">The ' + esc(nick(F.team)) + ' also send</span><ul class="tf-get">' + plus.map(piece).join("") + "</ul>" : "") + aheadHtml(o) + '<span class="tf-sum"><span>Get <strong>' + num(o[5]) + "</strong>, send <strong>" + num(sent(o)) + '</strong></span><span class="tf-go">Open in the builder ›</span></span></button></li>';
   }
   function offersHtml() {
     if (!F.id) return "";
@@ -64,10 +71,11 @@
     const all = inView(), list = offers(), sorts = Object.entries(SORTS).filter(([k]) => F.view !== 2 || k !== "past"), some = new Set(all.map(o => o[2])).size, short = F.res.buyers.length - some;
     return '<p class="pr-warn tf-note">These offers don’t check cap space, trade clauses or picks that have already been traded. Every pick is treated as the team’s own.</p>' +
       '<div class="tf-mode tf-views" role="group" aria-label="Kind of offer">' + VIEWS.map((v, i) => '<button type="button" data-tf-view="' + i + '" aria-pressed="' + (F.view === i) + '">' + v + "</button>").join("") + '</div><p class="tb-hint">' + esc(ABOUT[F.view]()) + "</p>" +
-      '<div class="tf-filters"><label>Sort by<select id="tfSort">' + sorts.map(([k, l]) => option(k, l, F.sort[sortAt()] === k)).join("") + '</select></label><label>Pieces back<select id="tfPieces">' + [[0, "Any number"], [1, "1 piece"], [2, "2 pieces"], [3, "3 pieces"]].map(([k, l]) => option(k, l, F.pieces === k)).join("") + '</select></label><label>Helps<select id="tfWhen">' + [["", "Now or later"], ["now", "This season"], ["later", "Later"]].map(([k, l]) => option(k, l, F.when === k)).join("") +
+      '<div class="tf-filters"><label>Sort by<select id="tfSort">' + sorts.map(([k, l]) => option(k, l, F.sort[sortAt()] === k)).join("") + '</select></label><label>Pieces back<select id="tfPieces">' + [[0, "Any number"], [1, "1 piece"], [2, "2 pieces"], [3, "3 pieces"]].map(([k, l]) => option(k, l, F.pieces === k)).join("") + '</select></label><label>' + esc("Helps " + place(F.team)) + '<select id="tfWhen">' + [["", "Now or later"], ["now", "Now"], ["later", "Later"]].map(([k, l]) => option(k, l, F.when === k)).join("") +
       '</select></label><button type="button" class="secondary" id="tfTeams" aria-expanded="' + F.pick + '">' + (F.teams.length ? F.teams.length === 1 ? "The " + esc(nick(F.teams[0])) + " only" : F.teams.length + " teams" : "All teams") + "</button></div>" +
       (F.pick ? '<div class="tf-teams" role="group" aria-label="Teams to show">' + F.res.buyers.slice().sort((a, b) => nick(a).localeCompare(nick(b))).map(t => '<button type="button" data-tf-team="' + t + '" aria-pressed="' + F.teams.includes(t) + '" aria-label="' + esc(nick(t)) + '">' + logo(t, 22) + t + "</button>").join("") + "</div>" : "") +
       '<p class="tf-count" aria-live="polite">' + (list.length ? num(list.length) + (list.length === 1 ? " offer" : " offers") : "No offers fit") + (F.teams.length || F.pieces || F.when ? ' <button type="button" class="link-btn" data-tf-clear="1">Clear filters</button>' : "") + "</p>" +
+      (all.some(o => Number.isInteger(o[8])) ? '<p class="tb-hint">“Comes out ahead” is how often each side ends up with more on our values. It isn’t the chance the trade happens. Between 40 and 60 is about even.</p>' : "") + '<p class="tb-hint">' + esc("“Helps " + place(F.team) + " now” means at least a tenth of what " + (/^the /.test(place(F.team)) ? place(F.team) + " get" : place(F.team) + " gets") + " back comes this season.") + "</p>" +
       '<ul class="tf-list">' + list.slice(0, F.show).map(offerHtml).join("") + "</ul>" + (list.length > F.show ? '<button type="button" class="secondary tb-done" data-tf-more="1">Show ' + Math.min(20, list.length - F.show) + " more of " + num(list.length - F.show) + "</button>" : "") +
       (short > 0 ? '<p class="tb-hint">' + short + (short === 1 ? " team has" : " teams have") + (F.view === 1 ? " nothing that comes out about even.</p>" : " no offer like this.</p>") : "") +
       (F.view === 2 ? "" : '<p class="tb-hint">The team order comes from past trades. The real buyer was in the top five a quarter of the time.</p>');
