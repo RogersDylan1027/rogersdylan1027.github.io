@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.9.26
+0.9.27
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -1360,3 +1360,21 @@ VERSION 0.9.26 CHANGES
 - 619 college goalies say "No goalie stats for college yet". The others without a comparison say why.
 - Skaters, Prospects, overalls, drafts, picks and win chances are unchanged.
 - Needs the next player table. Until it's published, goalies show their own stats as before.
+
+Version 0.9.27: Trade finder in the Trade Builder
+
+Pick one player and see what every other team could offer for him. Before, you had to think of each trade yourself.
+
+VERSION 0.9.27 CHANGES
+======================
+- New choice at the top of the Trade Builder: "Build a trade" (as before) or "Find trades for a player".
+- Pick a team and a player, then say whether he leaves this summer or stays. Covers the 608 NHL players worth 30 or more.
+- Three kinds of offers: the usual price in past trades, even on our values, and with a piece added by his own team.
+- Sort by most like past trades, closest to even, most back, or team. Filter by team, by number of pieces, and by help now or later.
+- Tap an offer to open both sides in the builder and change anything. A player who leaves counts for this season only, and a tap undoes that.
+- The page says it above every list: the offers don't check cap space, trade clauses or picks that have already been traded.
+- The order is not a chance that a trade happens. Prices for players who leave are likely right, not proven, and offers with a piece added have
+  not been tested against past trades.
+- The offers and their order stay on the server, for signed-in people with access to NHL Analytics, and load separately from this page.
+- Past trades come from Wikipedia's yearly "NHL transactions" lists (CC BY-SA 4.0).
+- Trades you build yourself give the same numbers as before. No pick, win chance, rank or other tab changes.
