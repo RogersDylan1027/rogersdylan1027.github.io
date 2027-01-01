@@ -413,13 +413,13 @@
     "outcome": "OTT, OTT: 0.89919 v PIT: 0.7      Expected difference: 0.62789, (OTT: 3.40522 v PIT: 2.77733) (OTT: 61.25% , PIT: 38.75%)",
     "startingTime": "14:05:00",
     "timeLastRun": "14:01:29",
-    "homeMeanSquaredError": {},
-    "awayMeanSquaredError": {},
-    "homeLogLoss": {},
-    "awayLogLoss": {},
+    "homeMeanSquaredError": 0.2761,
+    "awayMeanSquaredError": 0.2523,
+    "homeLogLoss": 0.7582,
+    "awayLogLoss": 0.7057,
     "bettingLines": "OTT: Money Line",
-    "correctBettingLines": 0,
-    "correctLines": 0,
+    "correctBettingLines": 1,
+    "correctLines": 1,
     "totalLines": 1,
     "gameDate": "2026-12-31",
     "generatedAt": "2026-12-31T14:01:29-05:00"
@@ -838,13 +838,13 @@
     "outcome": "CAR, DET: 0.66881 v CAR: 1.13363      Expected difference: 1.0998, (DET: 2.49102 v CAR: 3.59082) (DET: 32.09% , CAR: 67.91%)",
     "startingTime": "14:05:00",
     "timeLastRun": "14:01:55",
-    "homeMeanSquaredError": {},
-    "awayMeanSquaredError": {},
-    "homeLogLoss": {},
-    "awayLogLoss": {},
+    "homeMeanSquaredError": 0.2289,
+    "awayMeanSquaredError": 0.3184,
+    "homeLogLoss": 0.6577,
+    "awayLogLoss": 0.8534,
     "bettingLines": "CAR: Money Line",
-    "correctBettingLines": 0,
-    "correctLines": 0,
+    "correctBettingLines": 1,
+    "correctLines": 1,
     "totalLines": 1,
     "gameDate": "2026-12-31",
     "generatedAt": "2026-12-31T14:01:55-05:00"
@@ -1241,10 +1241,10 @@
     "outcome": "TBL (OTW), TBL: 0.49177 v MTL: 0.79431      Expected difference: 0.35446, (TBL: 3.1108 v MTL: 2.75634) (TBL: 51.67% , MTL: 48.33%)",
     "startingTime": "14:05:00",
     "timeLastRun": "14:02:18",
-    "homeMeanSquaredError": {},
-    "awayMeanSquaredError": {},
-    "homeLogLoss": {},
-    "awayLogLoss": {},
+    "homeMeanSquaredError": 0.1432,
+    "awayMeanSquaredError": 0.256,
+    "homeLogLoss": 0.4641,
+    "awayLogLoss": 0.7222,
     "bettingLines": "TBL: Money Line",
     "correctBettingLines": 0,
     "correctLines": 0,
@@ -1666,13 +1666,13 @@
     "outcome": "WSH, CBJ: 0.87755 v WSH: 1.20328      Expected difference: 0.43993, (CBJ: 2.9507 v WSH: 3.39063) (CBJ: 45.48% , WSH: 54.52%)",
     "startingTime": "14:05:00",
     "timeLastRun": "14:02:35",
-    "homeMeanSquaredError": {},
-    "awayMeanSquaredError": {},
-    "homeLogLoss": {},
-    "awayLogLoss": {},
+    "homeMeanSquaredError": 0.2201,
+    "awayMeanSquaredError": 0.258,
+    "homeLogLoss": 0.6164,
+    "awayLogLoss": 0.7197,
     "bettingLines": "WSH: Money Line",
-    "correctBettingLines": 0,
-    "correctLines": 0,
+    "correctBettingLines": 1,
+    "correctLines": 1,
     "totalLines": 1,
     "gameDate": "2026-12-31",
     "generatedAt": "2026-12-31T14:02:35-05:00"
@@ -2080,19 +2080,19 @@
     "outcome": "VGK, VGK: 0.9401 v STL: 0.75712      Expected difference: 0.88716, (VGK: 3.51533 v STL: 2.62817) (VGK: 62.55% , STL: 37.45%)",
     "startingTime": "15:05:00",
     "timeLastRun": "15:01:25",
-    "homeMeanSquaredError": {},
-    "awayMeanSquaredError": {},
-    "homeLogLoss": {},
-    "awayLogLoss": {},
+    "homeMeanSquaredError": 0.2005,
+    "awayMeanSquaredError": 0.209,
+    "homeLogLoss": 0.5889,
+    "awayLogLoss": 0.6147,
     "bettingLines": [
       "VGK: Money Line",
       "Jack Eichel: +1 Point"
     ],
     "correctBettingLines": [
       0,
-      0
+      1
     ],
-    "correctLines": 0,
+    "correctLines": 1,
     "totalLines": 2,
     "gameDate": "2026-12-31",
     "generatedAt": "2026-12-31T15:01:25-05:00"
@@ -2511,19 +2511,19 @@
     "outcome": "COL, UTA: 0.93402 v COL: 1.34882      Expected difference: 0.43855, (UTA: 3.00615 v COL: 3.4447) (UTA: 41.56% , COL: 58.44%)",
     "startingTime": "18:05:00",
     "timeLastRun": "18:01:28",
-    "homeMeanSquaredError": {},
-    "awayMeanSquaredError": {},
-    "homeLogLoss": {},
-    "awayLogLoss": {},
+    "homeMeanSquaredError": 0.1546,
+    "awayMeanSquaredError": 0.1381,
+    "homeLogLoss": 0.481,
+    "awayLogLoss": 0.4469,
     "bettingLines": [
       "COL: Money Line",
       "Nathan MacKinnon: +1 Point"
     ],
     "correctBettingLines": [
       0,
-      0
+      1
     ],
-    "correctLines": 0,
+    "correctLines": 1,
     "totalLines": 2,
     "gameDate": "2026-12-31",
     "generatedAt": "2026-12-31T18:01:28-05:00"
@@ -2942,19 +2942,19 @@
     "outcome": "WPG, CGY: 0.59 v WPG: 1.02178      Expected difference: 0.17555, (CGY: 2.82683 v WPG: 3.00238) (CGY: 42.95% , WPG: 57.05%)",
     "startingTime": "20:05:00",
     "timeLastRun": "20:01:44",
-    "homeMeanSquaredError": {},
-    "awayMeanSquaredError": {},
-    "homeLogLoss": {},
-    "awayLogLoss": {},
+    "homeMeanSquaredError": 0.2444,
+    "awayMeanSquaredError": 0.1256,
+    "homeLogLoss": 0.689,
+    "awayLogLoss": 0.4124,
     "bettingLines": [
       "WPG: Money Line",
       "Kyle Connor: +1 Point"
     ],
     "correctBettingLines": [
       0,
-      0
+      1
     ],
-    "correctLines": 0,
+    "correctLines": 1,
     "totalLines": 2,
     "gameDate": "2026-12-31",
     "generatedAt": "2026-12-31T20:01:44-05:00"
@@ -3362,19 +3362,19 @@
     "outcome": "DAL, DAL: 0.66591 v NYR: 0.79224      Expected difference: 0.7379, (DAL: 3.2434 v NYR: 2.5055) (DAL: 59.73% , NYR: 40.27%)",
     "startingTime": "21:05:00",
     "timeLastRun": "21:01:48",
-    "homeMeanSquaredError": {},
-    "awayMeanSquaredError": {},
-    "homeLogLoss": {},
-    "awayLogLoss": {},
+    "homeMeanSquaredError": 0.1525,
+    "awayMeanSquaredError": 0.2097,
+    "homeLogLoss": 0.4693,
+    "awayLogLoss": 0.601,
     "bettingLines": [
       "DAL: Money Line",
       "Wyatt Johnston: +1 Point"
     ],
     "correctBettingLines": [
       0,
-      0
+      1
     ],
-    "correctLines": 0,
+    "correctLines": 1,
     "totalLines": 2,
     "gameDate": "2026-12-31",
     "generatedAt": "2026-12-31T21:01:48-05:00"
