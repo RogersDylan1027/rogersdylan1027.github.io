@@ -2536,44 +2536,188 @@
     "homeScorers": {},
     "awayScorers": "Kyle Connor, WPG: 0.42621      (0.655707692307692)",
     "allHomePoints": {
-      "Mikael Backlund": ["0.1848", "39.09%", "2.434"],
-      "Jonathan Castagna": ["0.0348", "19.83%", "1.0589"],
-      "Matt Coronato": ["0.266", "46.34%", "2.4044"],
-      "Joel Farabee": ["0.267", "42.23%", "2.3346"],
-      "Morgan Frost": ["0.1112", "36.02%", "1.4707"],
-      "Matvei Gridin": ["0.1843", "46.48%", "1.9482"],
-      "Jonathan Huberdeau": ["0.1209", "38.76%", "1.5319"],
-      "Adam Klapka": ["0.034", "20.85%", "1.6704"],
-      "Martin Pospisil": ["0.0756", "25.83%", "1.5659"],
-      "Yegor Sharangovich": ["0.1706", "39.68%", "1.8492"],
-      "Ryan Strome": ["0.0641", "29.6%", "1.5795"],
-      "Aydar Suniev": ["0.0683", "27.13%", "1.5802"],
-      "Joel Hanley": ["0.0141", "14.76%", "0.7339"],
-      "Yan Kuznetsov": ["0.0102", "16.39%", "0.9697"],
-      "Jake Middleton": ["0.0471", "21.71%", "1.1773"],
-      "Simon Nemec": ["0.1057", "33.98%", "1.5793"],
-      "Zayne Parekh": ["0.0555", "29.62%", "1.6633"],
-      "Zach Whitecloud": ["0.0295", "22.61%", "0.9576"]
+      "Mikael Backlund": [
+        "0.1848",
+        "39.09%",
+        "2.434"
+      ],
+      "Jonathan Castagna": [
+        "0.0348",
+        "19.83%",
+        "1.0589"
+      ],
+      "Matt Coronato": [
+        "0.266",
+        "46.34%",
+        "2.4044"
+      ],
+      "Joel Farabee": [
+        "0.267",
+        "42.23%",
+        "2.3346"
+      ],
+      "Morgan Frost": [
+        "0.1112",
+        "36.02%",
+        "1.4707"
+      ],
+      "Matvei Gridin": [
+        "0.1843",
+        "46.48%",
+        "1.9482"
+      ],
+      "Jonathan Huberdeau": [
+        "0.1209",
+        "38.76%",
+        "1.5319"
+      ],
+      "Adam Klapka": [
+        "0.034",
+        "20.85%",
+        "1.6704"
+      ],
+      "Martin Pospisil": [
+        "0.0756",
+        "25.83%",
+        "1.5659"
+      ],
+      "Yegor Sharangovich": [
+        "0.1706",
+        "39.68%",
+        "1.8492"
+      ],
+      "Ryan Strome": [
+        "0.0641",
+        "29.6%",
+        "1.5795"
+      ],
+      "Aydar Suniev": [
+        "0.0683",
+        "27.13%",
+        "1.5802"
+      ],
+      "Joel Hanley": [
+        "0.0141",
+        "14.76%",
+        "0.7339"
+      ],
+      "Yan Kuznetsov": [
+        "0.0102",
+        "16.39%",
+        "0.9697"
+      ],
+      "Jake Middleton": [
+        "0.0471",
+        "21.71%",
+        "1.1773"
+      ],
+      "Simon Nemec": [
+        "0.1057",
+        "33.98%",
+        "1.5793"
+      ],
+      "Zayne Parekh": [
+        "0.0555",
+        "29.62%",
+        "1.6633"
+      ],
+      "Zach Whitecloud": [
+        "0.0295",
+        "22.61%",
+        "0.9576"
+      ]
     },
     "allAwayPoints": {
-      "Morgan Barron": ["0.206", "34.13%", "2.1183"],
-      "Viggo Björck": ["0.0478", "31.24%", "1.2626"],
-      "Kyle Connor": ["1.3319", "71.22%", "3.9475"],
-      "Noah Gregor": ["0.0493", "17.53%", "1.2023"],
-      "Alex Iafallo": ["0.0962", "30.11%", "1.1955"],
-      "Adam Lowry": ["0.0674", "25.88%", "1.0108"],
-      "Dawson Mercer": ["0.1676", "37.05%", "1.3922"],
-      "Vladislav Namestnikov": ["0.0298", "20.25%", "1.2475"],
-      "Cole Perfetti": ["0.2665", "47.34%", "2.5347"],
-      "Isak Rosen": ["0.0258", "18.29%", "1.1149"],
-      "Mark Scheifele": ["0.445", "64.43%", "2.1611"],
-      "Tyrel Bauer": ["0.0052", "6.35%", "0.4696"],
-      "Dylan DeMelo": ["0.0138", "14.62%", "0.6887"],
-      "Mario Ferraro": ["0.0501", "18.8%", "1.2733"],
-      "Josh Morrissey": ["0.1903", "46.67%", "2.3618"],
-      "Neal Pionk": ["0.1318", "32.87%", "1.7817"],
-      "Elias Salomonsson": ["0.0112", "17.98%", "1.5707"],
-      "Dylan Samberg": ["0.0573", "28.44%", "1.2952"]
+      "Morgan Barron": [
+        "0.206",
+        "34.13%",
+        "2.1183"
+      ],
+      "Viggo Björck": [
+        "0.0478",
+        "31.24%",
+        "1.2626"
+      ],
+      "Kyle Connor": [
+        "1.3319",
+        "71.22%",
+        "3.9475"
+      ],
+      "Noah Gregor": [
+        "0.0493",
+        "17.53%",
+        "1.2023"
+      ],
+      "Alex Iafallo": [
+        "0.0962",
+        "30.11%",
+        "1.1955"
+      ],
+      "Adam Lowry": [
+        "0.0674",
+        "25.88%",
+        "1.0108"
+      ],
+      "Dawson Mercer": [
+        "0.1676",
+        "37.05%",
+        "1.3922"
+      ],
+      "Vladislav Namestnikov": [
+        "0.0298",
+        "20.25%",
+        "1.2475"
+      ],
+      "Cole Perfetti": [
+        "0.2665",
+        "47.34%",
+        "2.5347"
+      ],
+      "Isak Rosen": [
+        "0.0258",
+        "18.29%",
+        "1.1149"
+      ],
+      "Mark Scheifele": [
+        "0.445",
+        "64.43%",
+        "2.1611"
+      ],
+      "Tyrel Bauer": [
+        "0.0052",
+        "6.35%",
+        "0.4696"
+      ],
+      "Dylan DeMelo": [
+        "0.0138",
+        "14.62%",
+        "0.6887"
+      ],
+      "Mario Ferraro": [
+        "0.0501",
+        "18.8%",
+        "1.2733"
+      ],
+      "Josh Morrissey": [
+        "0.1903",
+        "46.67%",
+        "2.3618"
+      ],
+      "Neal Pionk": [
+        "0.1318",
+        "32.87%",
+        "1.7817"
+      ],
+      "Elias Salomonsson": [
+        "0.0112",
+        "17.98%",
+        "1.5707"
+      ],
+      "Dylan Samberg": [
+        "0.0573",
+        "28.44%",
+        "1.2952"
+      ]
     },
     "allHomeShotChances": {
       "Mikael Backlund": {
@@ -2802,8 +2946,14 @@
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
     "awayLogLoss": {},
-    "bettingLines": ["WPG: Money Line", "Kyle Connor: +1 Point"],
-    "correctBettingLines": [0, 0],
+    "bettingLines": [
+      "WPG: Money Line",
+      "Kyle Connor: +1 Point"
+    ],
+    "correctBettingLines": [
+      0,
+      0
+    ],
     "correctLines": 0,
     "totalLines": 2,
     "gameDate": "2026-12-31",
@@ -3071,7 +3221,7 @@
     },
     "outcome": "DAL, DAL: 0.66591 v NYR: 0.79224      Expected difference: 0.7379, (DAL: 3.2434 v NYR: 2.5055) (DAL: 59.73% , NYR: 40.27%)",
     "startingTime": "21:05:00",
-    "timeLastRun": "20:02:12",
+    "timeLastRun": "20:31:41",
     "homeMeanSquaredError": {},
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
@@ -3081,6 +3231,6 @@
     "correctLines": 0,
     "totalLines": 2,
     "gameDate": "2026-12-31",
-    "generatedAt": "2026-12-31T20:02:12-05:00"
+    "generatedAt": "2026-12-31T20:31:41-05:00"
   }
 ]
