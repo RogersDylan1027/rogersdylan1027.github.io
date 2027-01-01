@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>NHL Analytics · Version 0.9.28</title>
-  <meta name="description" content="My Dashboard NHL Analytics · Version 0.9.28 · Playoff odds by date">
+  <title>NHL Analytics · Version 0.9.32</title>
+  <meta name="description" content="My Dashboard NHL Analytics · Version 0.9.32 · Playoff odds by date">
   <meta name="theme-color" content="#f2f5f9" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0b111c" media="(prefers-color-scheme: dark)">
-  <script src="../dashboard-config.js?v=0.11.4-nhl6"></script>
+  <script src="../dashboard-config.js?v=0.11.4-nhl7"></script>
   <script src="../dashboard-auth.js?v=0.10.4" data-dashboard-project="nhl-analytics"></script>
   <style>
     :root{color-scheme:light dark;--bg:#f2f5f9;--card:#fff;--card2:#f6f8fb;--text:#0f1b2d;--muted:#5f6b7e;--line:#dde3ec;--line2:#edf0f5;--blue:#1f4f9c;--blue2:#2f66c2;--accent:#1f4f9c;--accent-soft:#e8eff9;--on-accent:#fff;--good:#14804a;--good-soft:#e3f4ea;--warn:#9a5b06;--warn-soft:#fdf2e2;--bad:#b42318;--bad-soft:#fdecea;--chart1:#2f66c2;--chart2:#b7791f;--topbar:rgba(242,245,249,.9);--shadow:0 1px 2px rgba(16,24,40,.04),0 6px 18px rgba(16,24,40,.06);--shadow-sm:0 1px 2px rgba(16,24,40,.05);--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px)}
@@ -188,6 +188,17 @@
     .tf-list,.tf-get{list-style:none;margin:0;padding:0}.tf-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}.tf-list>li{display:grid}.tf-offer{display:flex;flex-direction:column;width:100%;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--text);text-align:left;box-shadow:var(--shadow)}.tf-offer:hover{border-color:var(--accent)}.tf-top{display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px;margin-bottom:6px;font-size:16px}.tf-get li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:7px 0;border-top:1px solid var(--line2);font-size:14px;font-weight:700;line-height:1.35!important}.tf-get small{display:block;color:var(--muted);font-size:12px;font-weight:500}.tf-get b,.tf-sum strong{font-variant-numeric:tabular-nums}.tf-plus{display:block;margin-top:8px;padding-bottom:4px;color:var(--muted);font-size:12px;font-weight:700}.tf-ahead{display:block;margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}.tf-ahead>span:first-child{color:var(--muted);font-size:12px;font-weight:700}.tf-ahead .tb-split{display:block;height:8px;margin:6px 0 4px;border-radius:4px}.tf-ahead .tb-ends{font-size:13px}.tf-ahead strong{font-size:15px;font-variant-numeric:tabular-nums}.tf-ahead+.tf-sum{margin-top:10px}.tf-sum{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:14px}.tf-go{color:var(--accent);font-weight:800}
     .tb-leave{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px;padding:0 0 8px}.tb-leave small{color:var(--muted);font-size:12px}.tb-leave button{min-height:44px;padding:0;border:0;background:none;color:var(--accent);font-size:13px;font-weight:800}
     @media(max-width:760px){.tf-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.tf-filters>:is(:first-child,:last-child){grid-column:1/-1}}@media(max-width:480px){.tf-two{grid-template-columns:minmax(0,1fr)}}
+    /* Organizations */
+    .og-top{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;margin:0 0 12px}.og-top select{width:100%;height:48px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);font-size:17px;font-weight:800}
+    .og-views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;margin:0 0 14px;background:var(--card2);border:1px solid var(--line);border-radius:14px}.og-views button{min-height:44px;padding:8px 6px;border:0;border-radius:10px;background:none;color:var(--muted);font-size:14px;font-weight:700;line-height:1.25}.og-views button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+    #organizations .panel p,#organizations .panel li{font-size:14px;line-height:1.5}#organizations .panel p{margin:8px 0 0}.og-panel{margin:0 0 14px}.og-est,.og-tag{display:inline-block;margin-left:4px;padding:1px 8px;border:1px solid var(--warn);border-radius:999px;color:var(--warn);font-size:12px;font-weight:700;vertical-align:1px}
+    #organizations .og-fine{margin:12px 0;color:var(--muted);font-size:13px;line-height:1.5}.og-fine a{color:var(--accent)}.og-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.og-next{padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card2)}.og-next.is-on{border-color:var(--accent);background:var(--accent-soft)}.og-next h4{margin:0;font-size:15px;line-height:1.35}
+    .og-next ol{list-style:none;margin:6px 0 0;padding:0}.og-next li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.og-next li:first-child{border-top:0}.og-n{color:var(--muted);font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}.og-first strong{font-size:17px}.og-first .og-n{color:var(--accent)}.og-next small,.og-list small,.og-pick small{display:block;margin-top:2px;color:var(--muted);font-size:13px;line-height:1.4}.og-next .og-maybe{color:var(--text)}
+    .og-out{min-width:52px;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);font-size:14px;font-weight:700}.og-out[aria-pressed=true]{background:var(--bad);border-color:var(--bad);color:var(--card)}.og-clear{height:auto;min-height:44px;margin-top:12px}
+    .og-h{margin:18px 0 8px;font-size:15px}.og-list{list-style:none;margin:0;padding:0 12px;background:var(--card);border:1px solid var(--line);border-radius:14px}.og-list li{border-bottom:1px solid var(--line2)}.og-list li:last-child{border-bottom:0}.og-row{display:grid;grid-template-columns:minmax(0,1fr) 46px 52px;gap:8px;align-items:center;padding:4px 0}.og-who{min-height:44px;padding:6px 0;border:0;background:none;color:var(--text);text-align:left}.og-list strong{font-size:16px;overflow-wrap:anywhere}.og-row.is-out .og-who strong{text-decoration:line-through;color:var(--muted)}.og-ov{text-align:center}.og-ov strong{font-size:18px;font-weight:850;font-variant-numeric:tabular-nums}.og-ov small{margin:0;font-size:11px}
+    .og-drafted li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0}.og-drafted span{flex:none;color:var(--muted);font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}.og-years{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}.og-picks{list-style:none;margin:8px 0 0;padding:0}.og-picks li{display:grid;grid-template-columns:38px minmax(0,1fr);gap:8px;padding:10px 0;border-top:1px solid var(--line2)}.og-round{font-size:15px;color:var(--muted)}.og-pick+.og-pick{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}.og-pick strong{font-size:15px}.og-gone strong{color:var(--muted);font-weight:600}.og-in strong{color:var(--good)}
+    .og-none{border-style:dashed;border-color:var(--muted);box-shadow:none}.og-none ul{margin:8px 0 0;padding-left:18px}#ogSay{position:fixed;left:14px;right:14px;bottom:calc(14px + var(--safe-bottom));z-index:40;max-width:520px;margin:auto;padding:12px 16px;border-radius:12px;background:var(--text);color:var(--bg);font-size:14px;font-weight:650;line-height:1.4;opacity:0;pointer-events:none;transition:opacity .15s}#ogSay.is-on{opacity:1}
+    @media(max-width:760px){.og-two,.og-years{grid-template-columns:minmax(0,1fr)}.og-years{gap:0}}
   </style>
 </head>
 <body>
@@ -195,7 +206,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <button class="back" id="backBtn" type="button" aria-label="Back to Dashboard">Dashboard</button>
-      <div class="brand"><h1>NHL Analytics</h1><p>Version 0.9.28 · Current model Overview</p></div>
+      <div class="brand"><h1>NHL Analytics</h1><p>Version 0.9.32 · Current model Overview</p></div>
       <button class="refresh" id="refreshBtn" type="button" aria-label="Refresh NHL data">Refresh</button>
     </div>
     <div class="nav-wrap"><nav class="tabs" role="tablist" aria-label="NHL Analytics sections">
@@ -209,6 +220,7 @@
       <button role="tab" aria-selected="false" aria-controls="draft" tabindex="-1" class="tab" data-view="draft">Draft</button>
       <button role="tab" aria-selected="false" aria-controls="prospects" tabindex="-1" class="tab" data-view="prospects">Prospects</button>
       <button role="tab" aria-selected="false" aria-controls="overalls" tabindex="-1" class="tab" data-view="overalls">Overalls</button>
+      <button role="tab" aria-selected="false" aria-controls="organizations" tabindex="-1" class="tab" data-view="organizations">Organizations</button>
       <button role="tab" aria-selected="false" aria-controls="trade" tabindex="-1" class="tab" data-view="trade">Trade Builder</button>
       <button role="tab" aria-selected="false" aria-controls="roster" tabindex="-1" class="tab" data-view="roster">Roster Simulation</button>
       <button role="tab" aria-selected="false" aria-controls="model" tabindex="-1" class="tab admin-only hidden" data-view="model" data-admin-only="true">Model Diagnostics</button>
@@ -376,6 +388,15 @@
       <section class="panel"><h3>What goes into it</h3><ul class="podds-method"><li><strong>Skaters:</strong> scoring, shooting, ice time, how the team does with him on the ice against how it does for his teammates, and the chances given up while he’s out there.</li><li><strong>Goalies:</strong> how many shots they stop against the rest of the league.</li><li><strong>All of them:</strong> recent seasons and this one, with age taken into account. No rating is set or changed by hand.</li></ul></section>
       <section class="panel"><h3>Where it can be wrong</h3><ul class="podds-method"><li><strong>Playing beside a star:</strong> it can make a player read high. Evan Bouchard and Mattias Ekholm get some of theirs from playing with Connor McDavid.</li><li><strong>Goalies are the shakiest.</strong> Save percentage changes a lot from year to year, so a goalie’s rating is a weaker guide than a skater’s.</li><li><strong>Few games:</strong> the tag means there isn’t much NHL play behind the number yet, so it sits close to what’s usual for his age and position.</li><li><strong>Who’s missing:</strong> anyone who hasn’t played an NHL game this season, hurt players and prospects included.</li><li><strong>Not used in the picks:</strong> the game picks and win chances here don’t read these ratings.</li></ul></section>
     </section>
+    <section id="organizations" role="tabpanel" class="view">
+      <div class="view-head"><div><h2>Organizations</h2><p>Every club’s players, draft picks and draftees, and who would likely come in when someone is out.</p></div></div>
+      <div class="og-top"><span id="ogLogo"></span><select id="ogClub" aria-label="Club"></select></div>
+      <div class="og-views" role="group" aria-label="What to show"><button type="button" data-og="lineup" aria-pressed="true">Players</button><button type="button" data-og="picks" aria-pressed="false">Draft picks</button><button type="button" data-og="drafted" aria-pressed="false">Draftees</button></div>
+      <div id="ogBody"><p class="og-fine">Loading the clubs</p></div>
+      <section class="panel og-panel og-none"><h3>No source yet</h3><p>These stay blank because every source we found costs money or doesn’t allow automatic collection.</p><ul><li><strong>Salary cap:</strong> cap hits, years left and cap space.</li><li><strong>AHL and ECHL clubs:</strong> who is on them.</li><li><strong>Other leagues’ stats here:</strong> AHL, USHL and junior lines.</li><li><strong>Injuries:</strong> mark who is out yourself, under Players.</li></ul></section>
+      <p class="panel-note">Games through <span id="ogDate"></span>. Traded picks read <span id="ogRead"></span>.</p>
+      <div id="ogSay" role="status"></div>
+    </section>
     <section id="trade" role="tabpanel" class="view">
       <div class="view-head"><div><h2>Trade Builder</h2><p>Pick two teams, add what each one sends, and see which side is worth more. Or pick one player and see what every other team could offer.</p></div></div>
       <div class="tf-mode" role="group" aria-label="What to do"><button type="button" id="tfBuild" aria-pressed="true">Build a trade</button><button type="button" id="tfFind" aria-pressed="false">Find trades for a player</button></div>
@@ -418,12 +439,13 @@
   </main>
   <footer class="footer">NHL Analytics reads model outputs produced by the NHL-Predictions repository. It does not recalculate or replace the prediction model.</footer>
 </div>
-<script src="./nhl-analytics.js?v=0.9.28"></script>
+<script src="./nhl-analytics.js?v=0.9.32"></script>
 <script src="./playoff-odds.js?v=0.7.0"></script>
 <script src="./future-games.js?v=0.7.2"></script>
 <script src="./draft.js?v=0.9.24"></script>
 <script src="./prospects.js?v=0.9.17"></script>
 <script src="./overalls.js?v=0.9.18"></script>
+<script src="./organizations.js?v=0.9.32"></script>
 <script src="./trade.js?v=0.9.27"></script>
 <script src="./trade-finder.js?v=0.9.28"></script>
 </body>

@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.9.28
+0.9.32
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -1393,3 +1393,21 @@ VERSION 0.9.28 CHANGES
 - "Even on our values" explains why a side can match on worth and still be behind when the player leaves this summer.
 - The numbers load separately from this page. Until they're in, cards look as before.
 - Offers, their order, the trade values and every other tab are unchanged.
+
+Version 0.9.32: Organizations
+
+One club at a time: its players, its draft picks, its draftees, and who would likely come in when someone is out.
+
+VERSION 0.9.32 CHANGES
+======================
+- New tab, Organizations, between Overalls and Trade Builder. Pick one of the 32 clubs. The page remembers it on this device.
+- Players: everyone the club has dressed this season, with games, scoring, ice time and overall. The last lineup comes first.
+- Next man up: tap Out beside a player to see who would likely come in. It goes by who dressed most recently at his position, F or D. In 5,156 past
+  cases with one skater out, the first name was right 52% of the time and one of the first three 76%. Labeled an estimate. Not tested for goalies.
+- Who you mark stays on this device until he dresses again. The tab reads no injury list.
+- Draft picks: 2027 and 2028, traded picks and conditions included, from Wikipedia's draft pages (Wikipedia contributors, CC BY-SA 4.0; the picks in
+  data/organizations/index.json are under the same licence). There is no 2029 page yet.
+- Draftees: name, draft year and pick, last five drafts. We know who drafted a player, not who holds his rights now, and the page says so.
+- Shown as "No source yet": cap hits, AHL and ECHL clubs, other leagues' stats, injuries.
+- data/organizations/index.json holds results only. The service worker reads it fresh, like the other daily files.
+- No pick, win chance, rank or other tab changes, and the daily model doesn't use the next man up.
