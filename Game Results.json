@@ -1697,43 +1697,183 @@
     "homeScorers": {},
     "awayScorers": "Kirill Kaprizov, MIN: 0.31508      (0.484738461538462)",
     "allHomePoints": {
-      "Sidney Crosby": ["0.3873", "53.89%", "1.9141"],
-      "Connor Dewar": ["0.0358", "20.68%", "0.9231"],
-      "Ben Kindel": ["0.1982", "44.63%", "2.0764"],
-      "Ville Koivunen": ["0.0374", "27.84%", "1.1123"],
-      "Hendrix Lapierre": ["0.0299", "20.09%", "1.0766"],
-      "Rutger McGroarty": ["0.1187", "30.16%", "1.3928"],
-      "Tommy Novak": ["0.1962", "41.82%", "1.9187"],
-      "Nick Robertson": ["0.1175", "29.57%", "1.558"],
-      "Bryan Rust": ["0.3071", "46.17%", "1.8224"],
-      "Elmer Soderblom": ["0.0694", "22.5%", "1.2854"],
-      "Bill Zonnon": ["0.0229", "19.5%", "1.3765"],
-      "Samuel Girard": ["0.0549", "27.45%", "0.9946"],
-      "Erik Karlsson": ["0.1865", "47.02%", "1.7634"],
-      "Kaedan Korczak": ["0.0061", "21.18%", "1.1495"],
-      "Kris Letang": ["0.0539", "28.03%", "1.7336"],
-      "Spencer Stastney": ["0.0217", "17.01%", "0.8448"],
-      "Trevor van Riemsdyk": ["0.0045", "14.79%", "0.7479"]
+      "Sidney Crosby": [
+        "0.3873",
+        "53.89%",
+        "1.9141"
+      ],
+      "Connor Dewar": [
+        "0.0358",
+        "20.68%",
+        "0.9231"
+      ],
+      "Ben Kindel": [
+        "0.1982",
+        "44.63%",
+        "2.0764"
+      ],
+      "Ville Koivunen": [
+        "0.0374",
+        "27.84%",
+        "1.1123"
+      ],
+      "Hendrix Lapierre": [
+        "0.0299",
+        "20.09%",
+        "1.0766"
+      ],
+      "Rutger McGroarty": [
+        "0.1187",
+        "30.16%",
+        "1.3928"
+      ],
+      "Tommy Novak": [
+        "0.1962",
+        "41.82%",
+        "1.9187"
+      ],
+      "Nick Robertson": [
+        "0.1175",
+        "29.57%",
+        "1.558"
+      ],
+      "Bryan Rust": [
+        "0.3071",
+        "46.17%",
+        "1.8224"
+      ],
+      "Elmer Soderblom": [
+        "0.0694",
+        "22.5%",
+        "1.2854"
+      ],
+      "Bill Zonnon": [
+        "0.0229",
+        "19.5%",
+        "1.3765"
+      ],
+      "Samuel Girard": [
+        "0.0549",
+        "27.45%",
+        "0.9946"
+      ],
+      "Erik Karlsson": [
+        "0.1865",
+        "47.02%",
+        "1.7634"
+      ],
+      "Kaedan Korczak": [
+        "0.0061",
+        "21.18%",
+        "1.1495"
+      ],
+      "Kris Letang": [
+        "0.0539",
+        "28.03%",
+        "1.7336"
+      ],
+      "Spencer Stastney": [
+        "0.0217",
+        "17.01%",
+        "0.8448"
+      ],
+      "Trevor van Riemsdyk": [
+        "0.0045",
+        "14.79%",
+        "0.7479"
+      ]
     },
     "allAwayPoints": {
-      "Matt Boldy": ["1.0223", "69.06%", "3.5015"],
-      "Bobby Brink": ["0.1232", "34.95%", "1.616"],
-      "Blake Coleman": ["0.2873", "39.47%", "1.9894"],
-      "Joel Eriksson Ek": ["0.5115", "51.85%", "2.9351"],
-      "Marcus Foligno": ["0.0433", "20.16%", "1.1175"],
-      "Nick Foligno": ["0.0214", "18.5%", "0.7029"],
-      "Ryan Hartman": ["0.1783", "38.2%", "1.6989"],
-      "Kirill Kaprizov": ["0.9846", "71.18%", "2.4163"],
-      "Rieger Lorenz": ["0.0303", "16.58%", "0.9374"],
-      "Michael McCarron": ["0.0945", "24.23%", "1.8616"],
-      "Maxim Shabanov": ["0.1879", "43.13%", "1.638"],
-      "Danila Yurov": ["0.1528", "36.62%", "1.7535"],
-      "Jonas Brodin": ["0.0258", "27.01%", "1.1212"],
-      "Brock Faber": ["0.2065", "43.33%", "2.3476"],
-      "Quinn Hughes": ["0.4226", "65.48%", "2.7119"],
-      "Matt Kiersted": ["0.0145", "17.89%", "1.0811"],
-      "Olli Maatta": ["0.0118", "19.29%", "0.5957"],
-      "Jared Spurgeon": ["0.0439", "26.15%", "1.1676"]
+      "Matt Boldy": [
+        "1.0223",
+        "69.06%",
+        "3.5015"
+      ],
+      "Bobby Brink": [
+        "0.1232",
+        "34.95%",
+        "1.616"
+      ],
+      "Blake Coleman": [
+        "0.2873",
+        "39.47%",
+        "1.9894"
+      ],
+      "Joel Eriksson Ek": [
+        "0.5115",
+        "51.85%",
+        "2.9351"
+      ],
+      "Marcus Foligno": [
+        "0.0433",
+        "20.16%",
+        "1.1175"
+      ],
+      "Nick Foligno": [
+        "0.0214",
+        "18.5%",
+        "0.7029"
+      ],
+      "Ryan Hartman": [
+        "0.1783",
+        "38.2%",
+        "1.6989"
+      ],
+      "Kirill Kaprizov": [
+        "0.9846",
+        "71.18%",
+        "2.4163"
+      ],
+      "Rieger Lorenz": [
+        "0.0303",
+        "16.58%",
+        "0.9374"
+      ],
+      "Michael McCarron": [
+        "0.0945",
+        "24.23%",
+        "1.8616"
+      ],
+      "Maxim Shabanov": [
+        "0.1879",
+        "43.13%",
+        "1.638"
+      ],
+      "Danila Yurov": [
+        "0.1528",
+        "36.62%",
+        "1.7535"
+      ],
+      "Jonas Brodin": [
+        "0.0258",
+        "27.01%",
+        "1.1212"
+      ],
+      "Brock Faber": [
+        "0.2065",
+        "43.33%",
+        "2.3476"
+      ],
+      "Quinn Hughes": [
+        "0.4226",
+        "65.48%",
+        "2.7119"
+      ],
+      "Matt Kiersted": [
+        "0.0145",
+        "17.89%",
+        "1.0811"
+      ],
+      "Olli Maatta": [
+        "0.0118",
+        "19.29%",
+        "0.5957"
+      ],
+      "Jared Spurgeon": [
+        "0.0439",
+        "26.15%",
+        "1.1676"
+      ]
     },
     "allHomeShotChances": {
       "Sidney Crosby": {
@@ -1956,8 +2096,14 @@
     "awayMeanSquaredError": {},
     "homeLogLoss": {},
     "awayLogLoss": {},
-    "bettingLines": ["MIN: Money Line", "Kirill Kaprizov: +1 Point"],
-    "correctBettingLines": [0, 0],
+    "bettingLines": [
+      "MIN: Money Line",
+      "Kirill Kaprizov: +1 Point"
+    ],
+    "correctBettingLines": [
+      0,
+      0
+    ],
     "correctLines": 0,
     "totalLines": 2,
     "gameDate": "2027-01-01",
