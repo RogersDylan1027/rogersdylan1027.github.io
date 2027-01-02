@@ -3,7 +3,7 @@
 (() => {
   "use strict";
   const BASE = "./data/playoff-odds/";
-  const DATA_V = "?v=0.7.0";   // a new address skips copies an older service worker kept
+  const DATA_V = "?v=0.9.42";  // a new address skips copies an older service worker kept
   const A = () => window.NHLA;
   const $ = id => document.getElementById(id);
   const esc = v => String(v ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
@@ -12,7 +12,7 @@
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const S = { index: null, files: new Map(), cases: null, season: "", date: "", team: "", metric: "brier", view: "wildcard", sort: "standings", seq: 0, started: false, latest: false, day: "" };
   const fetchJson = url => fetch(url, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status + " " + r.statusText); return r.json(); });
-  const idx = () => S.index ? Promise.resolve(S.index) : fetchJson(BASE + "index.json" + DATA_V).then(j => (S.index = j));
+  const idx = () => S.index ? Promise.resolve(S.index) : fetchJson(BASE + "index.json?v=0.9.42").then(j => (S.index = j));
   const casesFile = () => S.cases ? Promise.resolve(S.cases) : fetchJson(BASE + "history-cases.json" + DATA_V).then(j => (S.cases = j)).catch(() => (S.cases = { rows: [] }));
   function seasonFile(key) {
     if (!S.files.has(key)) S.files.set(key, fetchJson(BASE + "season-" + key + ".json" + DATA_V).catch(e => { S.files.delete(key); throw e; }));
@@ -207,7 +207,7 @@
     ["Gap", "Points above the first team out of a playoff spot, or points behind the last team in.", false],
     ["GIH", "Games in hand vs the team on the other side of the cut line. Positive means this team has games in hand.", true],
     ["SOS", "Remaining strength of schedule: average points % of remaining opponents, using their records before this date. Rank 1 is the hardest remaining schedule.", true],
-    ["Model", "The current model's chance of making the playoffs, from 10,000 simulations of the rest of the season with every input frozen on this date.", false],
+    ["Model", "The current model's chance of making the playoffs, from 10,000 simulations of the rest of the season using only what was known on this date. Each one lets every team's strength drift a little as the season goes on.", false],
     ["History", "What happened to teams in earlier seasons of the same playoff format who had a similar points %, gap to the cut line, games remaining, remaining SOS and goal differential.", false]
   ];
 
