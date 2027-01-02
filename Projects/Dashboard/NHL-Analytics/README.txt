@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.9.39
+0.9.40
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -1455,9 +1455,9 @@ VERSION 0.9.38 CHANGES
 - The percents load separately from this page, and the page itself works as before.
 - No pick, win chance, overall, rank or other tab changes.
 
-Version 0.9.39: Overalls and the Trade Builder say how they are kept up to date
+Version 0.9.40: Overalls and the Trade Builder say how they are kept up to date
 
-VERSION 0.9.39 CHANGES
+VERSION 0.9.40 CHANGES
 ======================
 - Overalls shows how far its defense data goes, once the file carries that date.
 - Overalls and the Trade Builder say "updated every week during the season" once the weekly job writes the ratings file. Until then both still
