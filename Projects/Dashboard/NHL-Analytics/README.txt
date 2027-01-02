@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.9.34
+0.9.37
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -1423,3 +1423,18 @@ VERSION 0.9.34 CHANGES
 - Third teams usually join to keep part of a player's salary. We don't have salaries, so that help doesn't show, and the page says so.
 - The finder stays with two teams. An offer opened from it can still get a third team by hand.
 - The sums stay on the server, for people signed in with access to NHL Analytics. No value, percent or other tab changes.
+
+Version 0.9.37: Skaters' trade values corrected
+
+NHL skaters in the Trade Builder read too low, most by about a tenth. They now have the right values, and the trade finder's offers match.
+
+VERSION 0.9.37 CHANGES
+======================
+- A mistake made skaters lose value too fast as they get older. It was there since the Trade Builder opened on December 26, 2026.
+- Among skaters worth 30 or more, half go up by more than 10.7%. Connor McDavid goes from 1,528 to 1,699 and Nikita Kucherov from 794 to 859.
+  Players with few NHL games move less, and a handful fall by 1 to 3.
+- Goalies, prospects and picks keep their values, so next to skaters they're worth a little less than before.
+- Checked on six past seasons, the corrected values came closer to what players turned out to be worth in all six.
+- The trade finder's offers and percents are made again from these values. About a third of the offers change, and it now covers 619 players.
+- Games still run through December 22, 2026. The values load separately from this page, and the page itself works as before.
+- No pick, win chance, overall, rank or other tab changes.
