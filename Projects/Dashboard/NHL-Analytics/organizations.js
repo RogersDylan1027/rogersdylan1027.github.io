@@ -7,7 +7,7 @@
 // It reads no injury list. You mark who is out, and that stays on this device until he dresses again. Nothing here feeds a pick or a win chance.
 (() => {
   "use strict";
-  const URL_ = "./data/organizations/index.json?v=0.9.39", OUT_KEY = "nhlAnalyticsOut:v1", CLUB_KEY = "nhlAnalyticsClub:v1";
+  const URL_ = "./data/organizations/index.json?v=0.9.43", OUT_KEY = "nhlAnalyticsOut:v1", CLUB_KEY = "nhlAnalyticsClub:v1";
   const PLACE = { ANA: "Anaheim", BOS: "Boston", BUF: "Buffalo", CAR: "Carolina", CBJ: "Columbus", CGY: "Calgary", CHI: "Chicago", COL: "Colorado", DAL: "Dallas", DET: "Detroit", EDM: "Edmonton",
     FLA: "Florida", LAK: "Los Angeles", MIN: "Minnesota", MTL: "Montreal", NJD: "New Jersey", NSH: "Nashville", NYI: "the Islanders", NYR: "the Rangers", OTT: "Ottawa", PHI: "Philadelphia", PIT: "Pittsburgh",
     SEA: "Seattle", SJS: "San Jose", STL: "St. Louis", TBL: "Tampa Bay", TOR: "Toronto", UTA: "Utah", VAN: "Vancouver", VGK: "Vegas", WPG: "Winnipeg", WSH: "Washington" };

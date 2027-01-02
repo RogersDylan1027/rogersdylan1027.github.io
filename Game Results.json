@@ -402,10 +402,10 @@
     "outcome": "FLA, NSH: 0.85653 v FLA: 1.36478      Expected difference: 0.18323, (NSH: 3.03732 v FLA: 3.22055) (NSH: 41.91% , FLA: 58.09%)",
     "startingTime": "14:05:00",
     "timeLastRun": "14:01:50",
-    "homeMeanSquaredError": {},
-    "awayMeanSquaredError": {},
-    "homeLogLoss": {},
-    "awayLogLoss": {},
+    "homeMeanSquaredError": 0.3105,
+    "awayMeanSquaredError": 0.1975,
+    "homeLogLoss": 0.8418,
+    "awayLogLoss": 0.574,
     "bettingLines": "FLA: Money Line",
     "correctBettingLines": 0,
     "correctLines": 0,
@@ -827,10 +827,10 @@
     "outcome": "BOS, CHI: 0.60821 v BOS: 0.74444      Expected difference: 0.56627, (CHI: 2.71964 v BOS: 3.28591) (CHI: 40.75% , BOS: 59.25%)",
     "startingTime": "15:05:00",
     "timeLastRun": "15:01:43",
-    "homeMeanSquaredError": {},
-    "awayMeanSquaredError": {},
-    "homeLogLoss": {},
-    "awayLogLoss": {},
+    "homeMeanSquaredError": 0.1949,
+    "awayMeanSquaredError": 0.2056,
+    "homeLogLoss": 0.578,
+    "awayLogLoss": 0.603,
     "bettingLines": "BOS: Money Line",
     "correctBettingLines": 0,
     "correctLines": 0,
@@ -1241,19 +1241,19 @@
     "outcome": "NJD, ANA: 1.04751 v NJD: 1.20906      Expected difference: 0.2326, (ANA: 3.26102 v NJD: 3.49362) (ANA: 44.86% , NJD: 55.14%)",
     "startingTime": "16:05:00",
     "timeLastRun": "16:01:49",
-    "homeMeanSquaredError": {},
-    "awayMeanSquaredError": {},
-    "homeLogLoss": {},
-    "awayLogLoss": {},
+    "homeMeanSquaredError": 0.2039,
+    "awayMeanSquaredError": 0.1263,
+    "homeLogLoss": 0.5947,
+    "awayLogLoss": 0.4197,
     "bettingLines": [
       "NJD: Money Line",
       "Jack Hughes: +1 Point"
     ],
     "correctBettingLines": [
       0,
-      0
+      1
     ],
-    "correctLines": 0,
+    "correctLines": 1,
     "totalLines": 2,
     "gameDate": "2027-01-01",
     "generatedAt": "2027-01-01T16:01:49-05:00"
@@ -1672,10 +1672,10 @@
     "outcome": "SJS, SJS: 0.94839 v PHI: 0.72887      Expected difference: 0.16746, (SJS: 3.09289 v PHI: 2.92543) (SJS: 54.19% , PHI: 45.81%)",
     "startingTime": "16:05:00",
     "timeLastRun": "16:02:22",
-    "homeMeanSquaredError": {},
-    "awayMeanSquaredError": {},
-    "homeLogLoss": {},
-    "awayLogLoss": {},
+    "homeMeanSquaredError": 0.1579,
+    "awayMeanSquaredError": 0.2239,
+    "homeLogLoss": 0.4867,
+    "awayLogLoss": 0.6593,
     "bettingLines": [
       "SJS: Money Line",
       "Macklin Celebrini: +1 Point"
@@ -2092,19 +2092,19 @@
     "outcome": "MIN, PIT: 0.5914 v MIN: 1.396      Expected difference: 0.66712, (PIT: 2.86552 v MIN: 3.53264) (PIT: 31.89% , MIN: 68.11%)",
     "startingTime": "18:05:00",
     "timeLastRun": "18:01:36",
-    "homeMeanSquaredError": {},
-    "awayMeanSquaredError": {},
-    "homeLogLoss": {},
-    "awayLogLoss": {},
+    "homeMeanSquaredError": 0.1713,
+    "awayMeanSquaredError": 0.1949,
+    "homeLogLoss": 0.5259,
+    "awayLogLoss": 0.5679,
     "bettingLines": [
       "MIN: Money Line",
       "Kirill Kaprizov: +1 Point"
     ],
     "correctBettingLines": [
-      0,
-      0
+      1,
+      1
     ],
-    "correctLines": 0,
+    "correctLines": 2,
     "totalLines": 2,
     "gameDate": "2027-01-01",
     "generatedAt": "2027-01-01T18:01:36-05:00"
