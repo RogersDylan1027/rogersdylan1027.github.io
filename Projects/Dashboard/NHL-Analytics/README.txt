@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.9.40
+0.9.43
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -1455,9 +1455,25 @@ VERSION 0.9.38 CHANGES
 - The percents load separately from this page, and the page itself works as before.
 - No pick, win chance, overall, rank or other tab changes.
 
-Version 0.9.40: Overalls and the Trade Builder say how they are kept up to date
+Version 0.9.42: Playoff odds that leave room for change
 
-VERSION 0.9.40 CHANGES
+The Playoff Odds tab used to treat every team's strength as fixed until April. Now each simulated season lets it drift, because injuries, trades
+and form change teams.
+
+VERSION 0.9.42 CHANGES
+======================
+- Odds far from the end of the season are less sure of themselves: favorites come down a little and long shots go up a little.
+- Every date since 2013-14 is made again the same way, and so is the accuracy panel. Teams, dates, standings and History says are unchanged.
+- Tested on 12 past seasons. The range the simulation expects for a team's final points held the real total more often in all 12. That range is
+  in the data and not shown on the page yet.
+- The playoff odds themselves scored a little better, in 7 of the 12 seasons, so that part is likely and not proven. The gain is early in the
+  season. From February on it's level.
+- The baselines in the accuracy panel don't get the drift.
+- Daily win chances, picks, Future games and every other tab are unchanged.
+
+Version 0.9.43: Overalls and the Trade Builder say how they are kept up to date
+
+VERSION 0.9.43 CHANGES
 ======================
 - Overalls shows how far its defense data goes, once the file carries that date.
 - Overalls and the Trade Builder say "updated every week during the season" once the weekly job writes the ratings file. Until then both still
