@@ -3,7 +3,7 @@
 (() => {
   "use strict";
   const BASE = "./data/playoff-odds/";
-  const DATA_V = "?v=0.9.31";  // a new address skips copies an older service worker kept
+  const DATA_V = "?v=0.9.42";  // a new address skips copies an older service worker kept
   const A = () => window.NHLA;
   const $ = id => document.getElementById(id);
   const esc = v => String(v ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
@@ -12,7 +12,7 @@
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const S = { index: null, files: new Map(), cases: null, season: "", date: "", team: "", metric: "brier", view: "wildcard", sort: "standings", seq: 0, started: false, latest: false, day: "" };
   const fetchJson = url => fetch(url, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status + " " + r.statusText); return r.json(); });
-  const idx = () => S.index ? Promise.resolve(S.index) : fetchJson(BASE + "index.json?v=0.9.31").then(j => (S.index = j));
+  const idx = () => S.index ? Promise.resolve(S.index) : fetchJson(BASE + "index.json?v=0.9.42").then(j => (S.index = j));
   const casesFile = () => S.cases ? Promise.resolve(S.cases) : fetchJson(BASE + "history-cases.json" + DATA_V).then(j => (S.cases = j)).catch(() => (S.cases = { rows: [] }));
   function seasonFile(key) {
     if (!S.files.has(key)) S.files.set(key, fetchJson(BASE + "season-" + key + ".json" + DATA_V).catch(e => { S.files.delete(key); throw e; }));

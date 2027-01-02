@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.9.31
+0.9.42
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -1394,12 +1394,73 @@ VERSION 0.9.28 CHANGES
 - The numbers load separately from this page. Until they're in, cards look as before.
 - Offers, their order, the trade values and every other tab are unchanged.
 
-Version 0.9.31: Playoff odds that leave room for change
+Version 0.9.33: An easier Trade Builder
+
+Choosing teams, players and picks takes fewer taps, and the percent bars are in the teams' own colors.
+
+VERSION 0.9.33 CHANGES
+======================
+- Every team list on the Trade Builder goes by letter code, ANA to WSH, as on Games, Playoff Odds and Overalls.
+- On an iPhone, a menu could open again right after a pick. The page was making the menu again and putting the keyboard focus back on it.
+  The menus now stay in place, and the page never puts focus on one.
+- In the builder's list, a tap ticks a player, prospect or pick. Ticks stay while you search or switch between Players and Picks, and one button
+  adds them all. One side can still send 12 at most.
+- "Comes out ahead" bars, in the builder and on the offer cards, use the two teams' own colors, with a dot of the same color by each name.
+  When two teams look alike, the second one takes its second color. All 992 pairings were measured, in light and dark mode and for color blindness.
+- No value, percent, offer, pick, win chance or other tab changes.
+
+Version 0.9.34: Three-team trades
+
+A third team can join a trade in the Trade Builder, behind a switch that is off by default.
+
+VERSION 0.9.34 CHANGES
+======================
+- "Three-team trade" adds a third team. Each piece then asks where it goes, and nothing is worked out until every piece has a team.
+- Each team is judged on its own, on what it gets against what it sends, so each has its own number and its own bar. They don't add up to 100.
+  A team that only gets or only gives pieces has no number.
+- With the switch off, or with the third team empty, the page asks the server the same question as before and shows the same answer.
+- Turning the switch off keeps the third team and its pieces for the next time.
+- Third teams usually join to keep part of a player's salary. We don't have salaries, so that help doesn't show, and the page says so.
+- The finder stays with two teams. An offer opened from it can still get a third team by hand.
+- The sums stay on the server, for people signed in with access to NHL Analytics. No value, percent or other tab changes.
+
+Version 0.9.37: Skaters' trade values corrected
+
+NHL skaters in the Trade Builder read too low, most by about a tenth. They now have the right values, and the trade finder's offers match.
+
+VERSION 0.9.37 CHANGES
+======================
+- A mistake made skaters lose value too fast as they get older. It was there since the Trade Builder opened on December 26, 2026.
+- Among skaters worth 30 or more, half go up by more than 10.7%. Connor McDavid goes from 1,528 to 1,699 and Nikita Kucherov from 794 to 859.
+  Players with few NHL games move less, and a handful fall by 1 to 3.
+- Goalies, prospects and picks keep their values, so next to skaters they're worth a little less than before.
+- Checked on six past seasons, the corrected values came closer to what players turned out to be worth in all six.
+- The trade finder's offers and percents are made again from these values. About a third of the offers change, and it now covers 619 players.
+- Games still run through December 22, 2026. The values load separately from this page, and the page itself works as before.
+- No pick, win chance, overall, rank or other tab changes.
+
+Version 0.9.38: More accurate trade percents
+
+The Trade Builder's percents now count past players and picks the same way the values do, and miss by less.
+
+VERSION 0.9.38 CHANGES
+======================
+- Checked on 425 past trades, the new percents missed by less in all six seasons.
+- The average offer's percent moves 4.7 points, some up and some down. About 1 offer in 8 changes between ahead, about even and behind.
+- Of the surest offers, 90 or more for one side, 3 in 4 come down.
+- The ranges beside each side's worth are wider.
+- A player shown as 0 can still move a percent a little, because some players like him turned out to be worth something.
+- The surest percents still read about 10 points too sure, because teams know things this doesn't. None of them is the chance that a trade happens.
+- What players and picks are worth, the finder's offers and their order stay the same. Goalies' own ranges do too.
+- The percents load separately from this page, and the page itself works as before.
+- No pick, win chance, overall, rank or other tab changes.
+
+Version 0.9.42: Playoff odds that leave room for change
 
 The Playoff Odds tab used to treat every team's strength as fixed until April. Now each simulated season lets it drift, because injuries, trades
 and form change teams.
 
-VERSION 0.9.31 CHANGES
+VERSION 0.9.42 CHANGES
 ======================
 - Odds far from the end of the season are less sure of themselves: favorites come down a little and long shots go up a little.
 - Every date since 2013-14 is made again the same way, and so is the accuracy panel. Teams, dates, standings and History says are unchanged.
