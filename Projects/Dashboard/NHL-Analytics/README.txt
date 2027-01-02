@@ -1424,6 +1424,21 @@ VERSION 0.9.34 CHANGES
 - The finder stays with two teams. An offer opened from it can still get a third team by hand.
 - The sums stay on the server, for people signed in with access to NHL Analytics. No value, percent or other tab changes.
 
+Version 0.9.37: Skaters' trade values corrected
+
+NHL skaters in the Trade Builder read too low, most by about a tenth. They now have the right values, and the trade finder's offers match.
+
+VERSION 0.9.37 CHANGES
+======================
+- A mistake made skaters lose value too fast as they get older. It was there since the Trade Builder opened on December 26, 2026.
+- Among skaters worth 30 or more, half go up by more than 10.7%. Connor McDavid goes from 1,528 to 1,699 and Nikita Kucherov from 794 to 859.
+  Players with few NHL games move less, and a handful fall by 1 to 3.
+- Goalies, prospects and picks keep their values, so next to skaters they're worth a little less than before.
+- Checked on six past seasons, the corrected values came closer to what players turned out to be worth in all six.
+- The trade finder's offers and percents are made again from these values. About a third of the offers change, and it now covers 619 players.
+- Games still run through December 22, 2026. The values load separately from this page, and the page itself works as before.
+- No pick, win chance, overall, rank or other tab changes.
+
 Version 0.9.38: More accurate trade percents
 
 The Trade Builder's percents now count past players and picks the same way the values do, and miss by less.
@@ -1431,7 +1446,7 @@ The Trade Builder's percents now count past players and picks the same way the v
 VERSION 0.9.38 CHANGES
 ======================
 - Checked on 425 past trades, the new percents missed by less in all six seasons.
-- The average offer's percent moves 4.5 points, some up and some down. About 1 offer in 9 changes between ahead, about even and behind.
+- The average offer's percent moves 4.7 points, some up and some down. About 1 offer in 8 changes between ahead, about even and behind.
 - Of the surest offers, 90 or more for one side, 3 in 4 come down.
 - The ranges beside each side's worth are wider.
 - A player shown as 0 can still move a percent a little, because some players like him turned out to be worth something.
