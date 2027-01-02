@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.9.32
+0.9.35
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -1394,13 +1394,7 @@ VERSION 0.9.28 CHANGES
 - The numbers load separately from this page. Until they're in, cards look as before.
 - Offers, their order, the trade values and every other tab are unchanged.
 
-Version 0.9.32: Organizations
-
-One club at a time: its players, its draft picks, its draftees, and who would likely come in when someone is out.
-
-VERSION 0.9.32 CHANGES
-======================
-- New tab, Organizations, between Overalls and Trade Builder. Pick one of the 32 clubs. The page remembers it on this device.
+- New tab, Organizations, between Overalls and Trade Builder. Pick one of the 32 clubs, listed by letter code. The page remembers it on this device.
 - Players: everyone the club has dressed this season, with games, scoring, ice time and overall. The last lineup comes first.
 - Next man up: tap Out beside a player to see who would likely come in. It goes by who dressed most recently at his position, F or D. In 5,156 past
   cases with one skater out, the first name was right 52% of the time and one of the first three 76%. Labeled an estimate. Not tested for goalies.
@@ -1411,3 +1405,25 @@ VERSION 0.9.32 CHANGES
 - Shown as "No source yet": cap hits, AHL and ECHL clubs, other leagues' stats, injuries.
 - data/organizations/index.json holds results only. The service worker reads it fresh, like the other daily files.
 - No pick, win chance, rank or other tab changes, and the daily model doesn't use the next man up.
+=======
+Version 0.9.33: An easier Trade Builder
+
+Choosing teams, players and picks takes fewer taps, and the percent bars are in the teams' own colors.
+
+VERSION 0.9.33 CHANGES
+======================
+- Every team list on the Trade Builder goes by letter code, ANA to WSH, as on Games, Playoff Odds and Overalls.
+- On an iPhone, a menu could open again right after a pick. The page was making the menu again and putting the keyboard focus back on it.
+  The menus now stay in place, and the page never puts focus on one.
+- In the builder's list, a tap ticks a player, prospect or pick. Ticks stay while you search or switch between Players and Picks, and one button
+  adds them all. One side can still send 12 at most.
+- "Comes out ahead" bars, in the builder and on the offer cards, use the two teams' own colors, with a dot of the same color by each name.
+  When two teams look alike, the second one takes its second color. All 992 pairings were measured, in light and dark mode and for color blindness.
+- No value, percent, offer, pick, win chance or other tab changes.
+
+Version 0.9.35: Organizations
+
+One club at a time: its players, its draft picks, its draftees, and who would likely come in when someone is out.
+
+VERSION 0.9.35 CHANGES
+===============

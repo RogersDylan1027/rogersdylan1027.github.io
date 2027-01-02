@@ -7,7 +7,7 @@
 // It reads no injury list. You mark who is out, and that stays on this device until he dresses again. Nothing here feeds a pick or a win chance.
 (() => {
   "use strict";
-  const URL_ = "./data/organizations/index.json?v=0.9.32", OUT_KEY = "nhlAnalyticsOut:v1", CLUB_KEY = "nhlAnalyticsClub:v1";
+  const URL_ = "./data/organizations/index.json?v=0.9.35", OUT_KEY = "nhlAnalyticsOut:v1", CLUB_KEY = "nhlAnalyticsClub:v1";
   const PLACE = { ANA: "Anaheim", BOS: "Boston", BUF: "Buffalo", CAR: "Carolina", CBJ: "Columbus", CGY: "Calgary", CHI: "Chicago", COL: "Colorado", DAL: "Dallas", DET: "Detroit", EDM: "Edmonton",
     FLA: "Florida", LAK: "Los Angeles", MIN: "Minnesota", MTL: "Montreal", NJD: "New Jersey", NSH: "Nashville", NYI: "the Islanders", NYR: "the Rangers", OTT: "Ottawa", PHI: "Philadelphia", PIT: "Pittsburgh",
     SEA: "Seattle", SJS: "San Jose", STL: "St. Louis", TBL: "Tampa Bay", TOR: "Toronto", UTA: "Utah", VAN: "Vancouver", VGK: "Vegas", WPG: "Winnipeg", WSH: "Washington" };
@@ -30,8 +30,8 @@
     try { S.out = JSON.parse(saved(OUT_KEY)) || {}; } catch { S.out = {}; }
     const now = new Map(Object.values(d.clubs).flatMap(c => c.players.map(p => [p.id, p.last])));
     for (const id in S.out) if (now.get(id) !== S.out[id]) delete S.out[id];      // he has dressed since you marked him, so he's back
-    const names = Object.keys(d.clubs).sort((a, b) => full(a).localeCompare(full(b)));
-    $("ogClub").innerHTML = names.map(t => '<option value="' + t + '">' + esc(full(t)) + "</option>").join("");
+    const names = Object.keys(d.clubs).sort();      // by letter code, as on the other tabs
+    $("ogClub").innerHTML = names.map(t => '<option value="' + t + '">' + t + " · " + esc(full(t)) + "</option>").join("");
     const was = saved(CLUB_KEY); S.club = d.clubs[S.club] ? S.club : d.clubs[was] ? was : names[0]; $("ogClub").value = S.club; S.d = d;
   }
 
