@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.9.30
+0.9.37
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -1394,11 +1394,41 @@ VERSION 0.9.28 CHANGES
 - The numbers load separately from this page. Until they're in, cards look as before.
 - Offers, their order, the trade values and every other tab are unchanged.
 
-Version 0.9.30: Skaters' trade values corrected
+Version 0.9.33: An easier Trade Builder
+
+Choosing teams, players and picks takes fewer taps, and the percent bars are in the teams' own colors.
+
+VERSION 0.9.33 CHANGES
+======================
+- Every team list on the Trade Builder goes by letter code, ANA to WSH, as on Games, Playoff Odds and Overalls.
+- On an iPhone, a menu could open again right after a pick. The page was making the menu again and putting the keyboard focus back on it.
+  The menus now stay in place, and the page never puts focus on one.
+- In the builder's list, a tap ticks a player, prospect or pick. Ticks stay while you search or switch between Players and Picks, and one button
+  adds them all. One side can still send 12 at most.
+- "Comes out ahead" bars, in the builder and on the offer cards, use the two teams' own colors, with a dot of the same color by each name.
+  When two teams look alike, the second one takes its second color. All 992 pairings were measured, in light and dark mode and for color blindness.
+- No value, percent, offer, pick, win chance or other tab changes.
+
+Version 0.9.34: Three-team trades
+
+A third team can join a trade in the Trade Builder, behind a switch that is off by default.
+
+VERSION 0.9.34 CHANGES
+======================
+- "Three-team trade" adds a third team. Each piece then asks where it goes, and nothing is worked out until every piece has a team.
+- Each team is judged on its own, on what it gets against what it sends, so each has its own number and its own bar. They don't add up to 100.
+  A team that only gets or only gives pieces has no number.
+- With the switch off, or with the third team empty, the page asks the server the same question as before and shows the same answer.
+- Turning the switch off keeps the third team and its pieces for the next time.
+- Third teams usually join to keep part of a player's salary. We don't have salaries, so that help doesn't show, and the page says so.
+- The finder stays with two teams. An offer opened from it can still get a third team by hand.
+- The sums stay on the server, for people signed in with access to NHL Analytics. No value, percent or other tab changes.
+
+Version 0.9.37: Skaters' trade values corrected
 
 NHL skaters in the Trade Builder read too low, most by about a tenth. They now have the right values, and the trade finder's offers match.
 
-VERSION 0.9.30 CHANGES
+VERSION 0.9.37 CHANGES
 ======================
 - A mistake made skaters lose value too fast as they get older. It was there since the Trade Builder opened on December 26, 2026.
 - Among skaters worth 30 or more, half go up by more than 10.7%. Connor McDavid goes from 1,528 to 1,699 and Nikita Kucherov from 794 to 859.
