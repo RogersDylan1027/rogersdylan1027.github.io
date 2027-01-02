@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.9.35
+0.9.39
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -1394,18 +1394,6 @@ VERSION 0.9.28 CHANGES
 - The numbers load separately from this page. Until they're in, cards look as before.
 - Offers, their order, the trade values and every other tab are unchanged.
 
-- New tab, Organizations, between Overalls and Trade Builder. Pick one of the 32 clubs, listed by letter code. The page remembers it on this device.
-- Players: everyone the club has dressed this season, with games, scoring, ice time and overall. The last lineup comes first.
-- Next man up: tap Out beside a player to see who would likely come in. It goes by who dressed most recently at his position, F or D. In 5,156 past
-  cases with one skater out, the first name was right 52% of the time and one of the first three 76%. Labeled an estimate. Not tested for goalies.
-- Who you mark stays on this device until he dresses again. The tab reads no injury list.
-- Draft picks: 2027 and 2028, traded picks and conditions included, from Wikipedia's draft pages (Wikipedia contributors, CC BY-SA 4.0; the picks in
-  data/organizations/index.json are under the same licence). There is no 2029 page yet.
-- Draftees: name, draft year and pick, last five drafts. We know who drafted a player, not who holds his rights now, and the page says so.
-- Shown as "No source yet": cap hits, AHL and ECHL clubs, other leagues' stats, injuries.
-- data/organizations/index.json holds results only. The service worker reads it fresh, like the other daily files.
-- No pick, win chance, rank or other tab changes, and the daily model doesn't use the next man up.
-=======
 Version 0.9.33: An easier Trade Builder
 
 Choosing teams, players and picks takes fewer taps, and the percent bars are in the teams' own colors.
@@ -1421,7 +1409,6 @@ VERSION 0.9.33 CHANGES
   When two teams look alike, the second one takes its second color. All 992 pairings were measured, in light and dark mode and for color blindness.
 - No value, percent, offer, pick, win chance or other tab changes.
 
-=======
 Version 0.9.34: Three-team trades
 
 A third team can join a trade in the Trade Builder, behind a switch that is off by default.
@@ -1437,9 +1424,35 @@ VERSION 0.9.34 CHANGES
 - The finder stays with two teams. An offer opened from it can still get a third team by hand.
 - The sums stay on the server, for people signed in with access to NHL Analytics. No value, percent or other tab changes.
 
-Version 0.9.35: Organizations
+Version 0.9.37: Skaters' trade values corrected
+
+NHL skaters in the Trade Builder read too low, most by about a tenth. They now have the right values, and the trade finder's offers match.
+
+VERSION 0.9.37 CHANGES
+======================
+- A mistake made skaters lose value too fast as they get older. It was there since the Trade Builder opened on December 26, 2026.
+- Among skaters worth 30 or more, half go up by more than 10.7%. Connor McDavid goes from 1,528 to 1,699 and Nikita Kucherov from 794 to 859.
+  Players with few NHL games move less, and a handful fall by 1 to 3.
+- Goalies, prospects and picks keep their values, so next to skaters they're worth a little less than before.
+- Checked on six past seasons, the corrected values came closer to what players turned out to be worth in all six.
+- The trade finder's offers and percents are made again from these values. About a third of the offers change, and it now covers 619 players.
+- Games still run through December 22, 2026. The values load separately from this page, and the page itself works as before.
+- No pick, win chance, overall, rank or other tab changes.
+
+Version 0.9.39: Organizations
 
 One club at a time: its players, its draft picks, its draftees, and who would likely come in when someone is out.
 
-VERSION 0.9.35 CHANGES
-========
+VERSION 0.9.39 CHANGES
+======================
+- New tab, Organizations, between Overalls and Trade Builder. Pick one of the 32 clubs, listed by letter code. The page remembers it on this device.
+- Players: everyone the club has dressed this season, with games, scoring, ice time and overall. The last lineup comes first.
+- Next man up: tap Out beside a player to see who would likely come in. It goes by who dressed most recently at his position, F or D. In 5,156 past
+  cases with one skater out, the first name was right 52% of the time and one of the first three 76%. Labeled an estimate. Not tested for goalies.
+- Who you mark stays on this device until he dresses again. The tab reads no injury list.
+- Draft picks: 2027 and 2028, traded picks and conditions included, from Wikipedia's draft pages (Wikipedia contributors, CC BY-SA 4.0; the picks in
+  data/organizations/index.json are under the same licence). There is no 2029 page yet.
+- Draftees: name, draft year and pick, last five drafts. We know who drafted a player, not who holds his rights now, and the page says so.
+- Shown as "No source yet": cap hits, AHL and ECHL clubs, other leagues' stats, injuries.
+- data/organizations/index.json holds results only. The service worker reads it fresh, like the other daily files.
+- No pick, win chance, rank or other tab changes, and the daily model doesn't use the next man up.
