@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.9.42
+0.9.43
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -1470,3 +1470,13 @@ VERSION 0.9.42 CHANGES
   season. From February on it's level.
 - The baselines in the accuracy panel don't get the drift.
 - Daily win chances, picks, Future games and every other tab are unchanged.
+
+Version 0.9.43: Overalls and the Trade Builder say how they are kept up to date
+
+VERSION 0.9.43 CHANGES
+======================
+- Overalls shows how far its defense data goes, once the file carries that date.
+- Overalls and the Trade Builder say "updated every week during the season" once the weekly job writes the ratings file. Until then both still
+  say they are a snapshot, so this version changes no words by itself.
+- The Trade Builder then also says that prospects change only when the Prospects tab gets new stats.
+- No rating, trade value, offer, pick, win chance or other tab changes.

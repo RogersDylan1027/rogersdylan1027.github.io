@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const VERSION = "0.9.42";
+  const VERSION = "0.9.43";
   const HISTORY_URL = "/All%20Results.json";
   const TODAY_URL = "/Game%20Results.json";
   const PICKS_STORAGE_KEY = "nhlAnalyticsModelPicks:v1";
@@ -1315,7 +1315,7 @@
   // His rating from the Overalls tab, joined by id. Someone without one gets no block at all.
   function overallPanel(p) {
     const o = p.overall;
-    return o ? comparisonSection("Overall", "Same as on Overalls", '<div class="stat-strip"><div class="stat"><label>' + esc(o.place) + '</label><strong>' + esc(o.overall) + '</strong></div></div><span class="stat-foot">80 is the middle NHL regular at his position. Games through ' + esc(o.day) + ", a snapshot." + (o.few ? " Few games behind it yet." : "") + ' Overalls use data from <a href="https://moneypuck.com/" target="_blank" rel="noopener">MoneyPuck.com</a>, free for non-commercial use.</span>') : "";
+    return o ? comparisonSection("Overall", "Same as on Overalls", '<div class="stat-strip"><div class="stat"><label>' + esc(o.place) + '</label><strong>' + esc(o.overall) + '</strong></div></div><span class="stat-foot">80 is the middle NHL regular at his position. Games through ' + esc(o.day) + (o.weekly ? "." : ", a snapshot.") + (o.few ? " Few games behind it yet." : "") + ' Overalls use data from <a href="https://moneypuck.com/" target="_blank" rel="noopener">MoneyPuck.com</a>, free for non-commercial use.</span>') : "";
   }
   // The chance inside a block is shown only when looking back at an NHL player: it's what an older method said then, and he has no chance of his own now.
   function prospectBlock(block, heading, old, college, then) {

@@ -1,6 +1,6 @@
 // NHL Analytics: Overalls. One 0 to 99 rating for every NHL player who has played this season.
-// The list is data/overalls/index.json, made in the private repository (results only): { through, rows: [[NHL id, name, team, position, overall, 1 if few games]] },
-// highest first. It is a snapshot that changes only when a new file is released. The id is the
+// The list is data/overalls/index.json, made in the private repository (results only): { through, updates, defense, rows: [[NHL id, name, team, position, overall, 1 if few games]] },
+// highest first. updates is "weekly" once the weekly job writes the file; without it the page says it is a snapshot. defense is the last day the MoneyPuck numbers cover. The id is the
 // player's id on the shared player list, so a row opens his Player Comparison entry, and that entry shows his overall. No rank, chance or pick reads it.
 (() => {
   "use strict";
@@ -12,6 +12,7 @@
   const nth = n => n + (n % 100 > 10 && n % 100 < 14 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
   const S = { d: null, tm: "", pos: "", q: "", few: 1, n: STEP, started: false };
 
+  const date = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
   let file = null;
   const ratings = () => file ||= (async () => {
     const r = await fetch(URL_, { cache: "no-cache" }); if (!r.ok) throw new Error(r.status + " " + r.statusText);
@@ -20,17 +21,22 @@
     for (const p of d.players) (by[p.pos] ||= []).push(p);
     // His place is among everyone at his position, whatever the filters. Equal ratings share it.
     for (const pos in by) { count[pos] = by[pos].length; for (const p of by[pos]) { p.place = 1 + by[pos].filter(o => o.overall > p.overall).length; p.tied = by[pos].some(o => o !== p && o.overall === p.overall); } }
-    d.count = count; d.byId = new Map(d.players.map(p => [p.id, p])); d.day = new Date(d.through + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }); return d;
+    d.count = count; d.byId = new Map(d.players.map(p => [p.id, p])); d.day = date(d.through); return d;
   })().catch(e => { file = null; throw e; });
   const place = (d, p) => (p.tied ? "Tied " : "") + nth(p.place) + " of " + d.count[p.pos] + " " + MANY[p.pos];
   // The one place a player's overall comes from. Player Comparison asks here with his id on the player list. Not rated means null: nothing is shown, never a 0.
-  window.nhlOverall = async id => { const d = await ratings(), p = d.byId.get(String(id)); return p ? { overall: p.overall, place: place(d, p), few: !!p.few, day: d.day } : null; };
+  window.nhlOverall = async id => { const d = await ratings(), p = d.byId.get(String(id)); return p ? { overall: p.overall, place: place(d, p), few: !!p.few, day: d.day, weekly: d.updates === "weekly" } : null; };
+
+  // The Trade Builder’s values come from the same weekly run, so it asks here how they are kept up to date.
+  window.nhlRatingsWeekly = async () => (await ratings()).updates === "weekly";
 
   async function load() {
     if (S.d) return;
     const d = await ratings(); S.d = d;
     $("olTeam").length = 1; for (const t of [...new Set(d.players.map(p => p.team))].sort()) $("olTeam").add(new Option((t + " " + (window.nhlTeam?.info(t).name || "")).trim(), t)); $("olTeam").value = S.tm;
     $("olDate").textContent = d.day;
+    if (d.updates === "weekly") $("olHow").textContent = "Updated every week during the season.";
+    if (d.defense) $("olDefense").textContent = " It covers games through " + date(d.defense) + ".";
   }
   // The track runs from 60 to 100, so its middle mark is 80, the middle regular.
   const row = p => '<li><button type="button" data-id="' + p.id + '">' + (window.nhlTeam ? window.nhlTeam.logo(p.team, 34) : "<span></span>") + '<span class="ol-who"><strong>' + esc(p.name) + "</strong>" + (p.few ? ' <span class="old-tag">Few games</span>' : "") + "<small>" + esc(p.team) + " · " + place(S.d, p) + '</small></span><span class="ol-num"><strong>' + p.overall + '</strong><span class="ol-line" aria-hidden="true"><i style="left:' + Math.min(100, Math.max(0, (p.overall - 60) * 2.5)) + '%"></i></span></span></button></li>';
