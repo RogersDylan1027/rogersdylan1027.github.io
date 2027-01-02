@@ -51,7 +51,7 @@
       (ok ? '<p class="tf-worth"><span>' + esc(first()) + (row(F.id).pos === "G" ? ' <span class="old-tag">Uncertain</span>' : "") + "<small>" + (g ? "What the rest of this season is worth to the " : "What he’s worth to the ") + esc(nick(F.team)) + "</small></span><strong>" + num(his()) + "</strong></p>" : "");
   }
   const ABOUT = [
-    () => "In past trades, teams paid about a quarter of what our values say a player is worth. That’s why these offers look low beside his number." + (gone() ? " Prices for a player who leaves are likely right, not proven." : ""),
+    () => gone() ? "In past trades, teams paid about a quarter of a player’s full worth, even for one about to leave. So offers for a star who leaves can look high beside this season’s number. These prices are likely right, not proven." : "In past trades, teams paid about a third of what our values say a player is worth. That’s why these offers look low beside his number.",
     () => "These come close to his full worth on our values. Past trades usually brought back much less, so they’re harder to get." + (gone() ? " Worth is an average. Picks and later seasons usually turn out below it and sometimes far above, so a side can match on worth and still be behind here." : ""),
     () => "The " + nick(F.team) + " add one piece of their own to get a better main piece back. Prices for these haven’t been tested against past trades, so take them as ideas."];
   // The same number the builder shows when the offer is opened. Offers loaded before it was added go without.

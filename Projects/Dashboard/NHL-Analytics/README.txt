@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.9.42
+0.9.43
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -1470,3 +1470,22 @@ VERSION 0.9.42 CHANGES
   season. From February on it's level.
 - The baselines in the accuracy panel don't get the drift.
 - Daily win chances, picks, Future games and every other tab are unchanged.
+
+Version 0.9.43: Skaters' trade values read again
+
+A skater's trade value now also counts his ice time, the games he's missed and where he was drafted. Young skaters go up and older ones go down.
+
+VERSION 0.9.43 CHANGES
+======================
+- Checked on past seasons, the new values were closer on who came out ahead: in 5 of 6 on 425 real trades over seven seasons, and in 8 of 10 on 507
+  real trades over three.
+- Skaters 24 and under go up 22% as a group. Those aged 30 to 32 go down 12%, and those 33 and over 31%. 806 of 827 skaters show a new number.
+- Anton Frondell goes from 269 to 471 and Connor Bedard from 488 to 665. Nikolaj Ehlers goes from 448 to 255 and Mark Stone from 479 to 307.
+- The very best skaters stay where they were, because the old way was closest for them. Goalies, prospects and picks keep their values too.
+- The trade finder's offers are made again from these values, with new prices: about a third of a player's worth if he stays and a quarter if he
+  leaves. It now covers 690 players. About 1 in 5 of the offers shown before is still there.
+- The first offer's price was closer to the real one in 10 of 11 past seasons. Its mix of pieces was not: right 25% of the time, against 28% before.
+- For a star who leaves this summer, the usual offers now often bring back more than the rest of this season is worth. Those prices are likely right,
+  not proven.
+- Games still run through December 22, 2026. The values load separately from this page.
+- No pick, win chance, overall, rank or other tab changes.
