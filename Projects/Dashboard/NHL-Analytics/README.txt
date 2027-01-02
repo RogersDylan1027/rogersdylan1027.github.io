@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.9.41
+0.9.43
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -1455,11 +1455,27 @@ VERSION 0.9.38 CHANGES
 - The percents load separately from this page, and the page itself works as before.
 - No pick, win chance, overall, rank or other tab changes.
 
-Version 0.9.41: Skaters' trade values read again
+Version 0.9.42: Playoff odds that leave room for change
+
+The Playoff Odds tab used to treat every team's strength as fixed until April. Now each simulated season lets it drift, because injuries, trades
+and form change teams.
+
+VERSION 0.9.42 CHANGES
+======================
+- Odds far from the end of the season are less sure of themselves: favorites come down a little and long shots go up a little.
+- Every date since 2013-14 is made again the same way, and so is the accuracy panel. Teams, dates, standings and History says are unchanged.
+- Tested on 12 past seasons. The range the simulation expects for a team's final points held the real total more often in all 12. That range is
+  in the data and not shown on the page yet.
+- The playoff odds themselves scored a little better, in 7 of the 12 seasons, so that part is likely and not proven. The gain is early in the
+  season. From February on it's level.
+- The baselines in the accuracy panel don't get the drift.
+- Daily win chances, picks, Future games and every other tab are unchanged.
+
+Version 0.9.43: Skaters' trade values read again
 
 A skater's trade value now also counts his ice time, the games he's missed and where he was drafted. Young skaters go up and older ones go down.
 
-VERSION 0.9.41 CHANGES
+VERSION 0.9.43 CHANGES
 ======================
 - Checked on past seasons, the new values were closer on who came out ahead: in 5 of 6 on 425 real trades over seven seasons, and in 8 of 10 on 507
   real trades over three.
