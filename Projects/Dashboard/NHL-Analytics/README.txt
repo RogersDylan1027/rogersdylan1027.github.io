@@ -1421,9 +1421,25 @@ VERSION 0.9.33 CHANGES
   When two teams look alike, the second one takes its second color. All 992 pairings were measured, in light and dark mode and for color blindness.
 - No value, percent, offer, pick, win chance or other tab changes.
 
+=======
+Version 0.9.34: Three-team trades
+
+A third team can join a trade in the Trade Builder, behind a switch that is off by default.
+
+VERSION 0.9.34 CHANGES
+======================
+- "Three-team trade" adds a third team. Each piece then asks where it goes, and nothing is worked out until every piece has a team.
+- Each team is judged on its own, on what it gets against what it sends, so each has its own number and its own bar. They don't add up to 100.
+  A team that only gets or only gives pieces has no number.
+- With the switch off, or with the third team empty, the page asks the server the same question as before and shows the same answer.
+- Turning the switch off keeps the third team and its pieces for the next time.
+- Third teams usually join to keep part of a player's salary. We don't have salaries, so that help doesn't show, and the page says so.
+- The finder stays with two teams. An offer opened from it can still get a third team by hand.
+- The sums stay on the server, for people signed in with access to NHL Analytics. No value, percent or other tab changes.
+
 Version 0.9.35: Organizations
 
 One club at a time: its players, its draft picks, its draftees, and who would likely come in when someone is out.
 
 VERSION 0.9.35 CHANGES
-===============
+========
