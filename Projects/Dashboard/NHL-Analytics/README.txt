@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.9.34
+0.9.38
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -1423,3 +1423,19 @@ VERSION 0.9.34 CHANGES
 - Third teams usually join to keep part of a player's salary. We don't have salaries, so that help doesn't show, and the page says so.
 - The finder stays with two teams. An offer opened from it can still get a third team by hand.
 - The sums stay on the server, for people signed in with access to NHL Analytics. No value, percent or other tab changes.
+
+Version 0.9.38: More accurate trade percents
+
+The Trade Builder's percents now count past players and picks the same way the values do, and miss by less.
+
+VERSION 0.9.38 CHANGES
+======================
+- Checked on 425 past trades, the new percents missed by less in all six seasons.
+- The average offer's percent moves 4.5 points, some up and some down. About 1 offer in 9 changes between ahead, about even and behind.
+- Of the surest offers, 90 or more for one side, 3 in 4 come down.
+- The ranges beside each side's worth are wider.
+- A player shown as 0 can still move a percent a little, because some players like him turned out to be worth something.
+- The surest percents still read about 10 points too sure, because teams know things this doesn't. None of them is the chance that a trade happens.
+- What players and picks are worth, the finder's offers and their order stay the same. Goalies' own ranges do too.
+- The percents load separately from this page, and the page itself works as before.
+- No pick, win chance, overall, rank or other tab changes.
