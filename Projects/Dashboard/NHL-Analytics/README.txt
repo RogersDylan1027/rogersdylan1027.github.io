@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.9.28
+0.9.33
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -1393,3 +1393,18 @@ VERSION 0.9.28 CHANGES
 - "Even on our values" explains why a side can match on worth and still be behind when the player leaves this summer.
 - The numbers load separately from this page. Until they're in, cards look as before.
 - Offers, their order, the trade values and every other tab are unchanged.
+
+Version 0.9.33: An easier Trade Builder
+
+Choosing teams, players and picks takes fewer taps, and the percent bars are in the teams' own colors.
+
+VERSION 0.9.33 CHANGES
+======================
+- Every team list on the Trade Builder goes by letter code, ANA to WSH, as on Games, Playoff Odds and Overalls.
+- On an iPhone, a menu could open again right after a pick. The page was making the menu again and putting the keyboard focus back on it.
+  The menus now stay in place, and the page never puts focus on one.
+- In the builder's list, a tap ticks a player, prospect or pick. Ticks stay while you search or switch between Players and Picks, and one button
+  adds them all. One side can still send 12 at most.
+- "Comes out ahead" bars, in the builder and on the offer cards, use the two teams' own colors, with a dot of the same color by each name.
+  When two teams look alike, the second one takes its second color. All 992 pairings were measured, in light and dark mode and for color blindness.
+- No value, percent, offer, pick, win chance or other tab changes.
