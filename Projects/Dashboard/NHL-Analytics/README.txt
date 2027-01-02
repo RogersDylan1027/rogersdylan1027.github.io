@@ -1,7 +1,7 @@
 NHL ANALYTICS PROJECT
 
 Current version
-0.9.36
+0.9.39
 
 Version 0.2.0: Roster Simulation & Admin Model Diagnostics
 
@@ -1424,9 +1424,40 @@ VERSION 0.9.34 CHANGES
 - The finder stays with two teams. An offer opened from it can still get a third team by hand.
 - The sums stay on the server, for people signed in with access to NHL Analytics. No value, percent or other tab changes.
 
-Version 0.9.36: Overalls and the Trade Builder say how they are kept up to date
+Version 0.9.37: Skaters' trade values corrected
 
-VERSION 0.9.36 CHANGES
+NHL skaters in the Trade Builder read too low, most by about a tenth. They now have the right values, and the trade finder's offers match.
+
+VERSION 0.9.37 CHANGES
+======================
+- A mistake made skaters lose value too fast as they get older. It was there since the Trade Builder opened on December 26, 2026.
+- Among skaters worth 30 or more, half go up by more than 10.7%. Connor McDavid goes from 1,528 to 1,699 and Nikita Kucherov from 794 to 859.
+  Players with few NHL games move less, and a handful fall by 1 to 3.
+- Goalies, prospects and picks keep their values, so next to skaters they're worth a little less than before.
+- Checked on six past seasons, the corrected values came closer to what players turned out to be worth in all six.
+- The trade finder's offers and percents are made again from these values. About a third of the offers change, and it now covers 619 players.
+- Games still run through December 22, 2026. The values load separately from this page, and the page itself works as before.
+- No pick, win chance, overall, rank or other tab changes.
+
+Version 0.9.38: More accurate trade percents
+
+The Trade Builder's percents now count past players and picks the same way the values do, and miss by less.
+
+VERSION 0.9.38 CHANGES
+======================
+- Checked on 425 past trades, the new percents missed by less in all six seasons.
+- The average offer's percent moves 4.7 points, some up and some down. About 1 offer in 8 changes between ahead, about even and behind.
+- Of the surest offers, 90 or more for one side, 3 in 4 come down.
+- The ranges beside each side's worth are wider.
+- A player shown as 0 can still move a percent a little, because some players like him turned out to be worth something.
+- The surest percents still read about 10 points too sure, because teams know things this doesn't. None of them is the chance that a trade happens.
+- What players and picks are worth, the finder's offers and their order stay the same. Goalies' own ranges do too.
+- The percents load separately from this page, and the page itself works as before.
+- No pick, win chance, overall, rank or other tab changes.
+
+Version 0.9.39: Overalls and the Trade Builder say how they are kept up to date
+
+VERSION 0.9.39 CHANGES
 ======================
 - Overalls shows how far its defense data goes, once the file carries that date.
 - Overalls and the Trade Builder say "updated every week during the season" once the weekly job writes the ratings file. Until then both still
