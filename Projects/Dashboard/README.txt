@@ -1,3 +1,43 @@
+Version 0.11.5: AI Account Manager
+
+My Dashboard · Version 0.11.5. Adds the AI Account Manager to Settings, visible
+only to Main Admin and enforced again in Supabase.
+
+New features
+- AI Account Manager section under Settings > Account Approvals & Roles (Main
+  Admin only). Each AI Helper has its own record, unique key and sign-in.
+- Per-helper permissions with optional expiry. New AI Helpers start with none.
+- Revoke access / Restore access. A revoked helper is locked out of My Dashboard
+  and every project at once, even if it still holds permissions.
+- Activity history: registrations, permission changes, revocations and actions
+  taken by AI Helpers. The history cannot be edited or deleted.
+
+Improvements
+- Reviewing job recommendations is now a permission granted per helper instead
+  of something every AI Helper account receives automatically. Nova and Codex
+  keep it, so nothing they do today changes.
+
+Bug fixes
+- Account Roles no longer shows AI Helpers as Regular with a role menu that
+  could demote them by mistake.
+
+Important changes and limitations
+- AI Helper accounts are created by Main Admin in Supabase Auth and use
+  @ai-helper.dashboard addresses; registering one here gives it the AI Helper
+  role with no permissions.
+- Nova's Jobs application access still uses its existing dedicated check.
+- Dashboard application permissions remain separate from GitHub and Supabase
+  developer access.
+- Requires the Supabase migration ai_account_manager (applied separately, on
+  Main Admin approval). Until it is applied the section reads "not available
+  yet" and everything else works as before.
+
+Files changed: index.html, login.html, dashboard-config.js, service-worker.js,
+manifest.webmanifest, dashboard-pwa.js, dashboard-account-access.js,
+Jobs/index.html (version label only), Documents/privacy.html, README.txt.
+FILES CHECKED · NO CHANGE REQUIRED: projects.json (no project added),
+Documents/tos.html (no new user obligations).
+
 Version 0.11.4: Jobs Supabase Navigation
 
 - Jobs now opens at /Projects/Dashboard/Jobs/ on the public Dashboard origin; removes the Tailscale redirect and private Jobs API dependency from this route.

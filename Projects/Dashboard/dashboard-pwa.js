@@ -1,4 +1,4 @@
-/* My Dashboard · PWA Runtime · Version 0.11.4 · Jobs Supabase Navigation · 2026-10-17 */
+/* My Dashboard · PWA Runtime · Version 0.11.5 · AI Account Manager · 2026-12-04 */
 (function () {
   "use strict";
   const config = window.DashboardConfig;

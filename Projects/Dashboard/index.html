@@ -9,9 +9,9 @@
     content="width=device-width, initial-scale=1.0"
   >
 
-  <title>My Dashboard · Version 0.11.4</title>
+  <title>My Dashboard · Version 0.11.5</title>
 
-  <!-- Version 0.11.4: Jobs Supabase Navigation · 2026-10-17 -->
+  <!-- Version 0.11.5: AI Account Manager · 2026-12-04 -->
 
   <meta
     name="description"
@@ -25,9 +25,9 @@
 
   <!-- Shared Dashboard configuration and authentication guard. -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <script src="./dashboard-config.js?v=0.11.4"></script>
+  <script src="./dashboard-config.js?v=0.11.5"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
-  <script src="./dashboard-entry.js?v=0.11.4"></script>
+  <script src="./dashboard-entry.js?v=0.11.5"></script>
 
   <style>
     * { box-sizing: border-box; }
@@ -1578,6 +1578,7 @@
     }
 
     const dashboardChangelog=[
+      {version:"0.11.5",title:"AI Account Manager",description:"My Dashboard: Adds the AI Account Manager to Settings, visible only to Main Admin and enforced again in Supabase. Each AI Helper (today Nova and Codex) now has its own record with a unique key, its own sign-in, individually granted permissions with optional expiry, a Revoke access switch that locks it out of My Dashboard and every project at once, and an activity history that records registrations, permission changes, revocations and the actions helpers take; the history cannot be edited or deleted. New AI Helpers start with no permissions. Improvement: reviewing job recommendations is now a permission granted per helper instead of something every AI Helper account receives automatically; Nova and Codex keep it, so nothing they do today changes. Bug fix: Account Roles no longer shows AI Helpers as Regular with a role menu that could demote them by mistake. Limitations: AI Helper accounts are still created by Main Admin in Supabase Auth and use @ai-helper.dashboard addresses; Nova's Jobs application access still uses its existing dedicated check. Dashboard application permissions remain separate from GitHub and Supabase developer access."},
       {version:"NHL Analytics 0.4.2",title:"Games History Expected Margin Fix",description:"Fixes a load-time crash (seen on iPhone Safari): the Games history Expected Difference now uses the same never-negative expectedMargin helper as the Today cards, falling back to the legacy 0.6 scale only for old rows with no projected score."},
       {version:"NHL Analytics 0.5.0",title:"Live vs Replay Overview",description:"Overview now has a Live record / Current model (replay) switch, a season and month selector, and computes every stat (moneyline accuracy, Brier, log loss, calibration, player-point record) from that one selection. The replay re-runs the current model walk-forward over every game since 2013-14 from small per-season files."},
       {version:"NHL Analytics 0.5.1",title:"Pick Results Restored, September Games Counted",description:"Overview lists every pick with its final score and a hit or miss mark, for the live record and the current-model replay back to 2013-14, with the current model's pick beside each live pick. The 2026-27 season started September 29, so those games are now counted (official finals replace the box-score matching); preseason games are listed but not scored."},
